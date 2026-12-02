@@ -1,0 +1,217 @@
+---
+const logos = [
+  { src: '/images/media/fox5-washington-dc-logo.webp', alt: 'FOX 5 Washington DC', width: 221, height: 96, class: 'h-8 max-w-24 sm:h-9 sm:max-w-[118px]' },
+  { src: '/images/media/fox7-austin-logo.webp', alt: 'FOX 7 Austin', width: 238, height: 96, class: 'h-8 max-w-24 sm:h-9 sm:max-w-[118px]' },
+  { src: '/images/media/kvue-abc-austin-logo.webp', alt: 'KVUE ABC Austin', width: 346, height: 72, class: 'h-[22px] max-w-[120px] sm:h-[26px] sm:max-w-[140px]' },
+  { src: '/images/media/fox4-kdfw-dallas-logo.webp', alt: 'FOX 4 KDFW Dallas', width: 230, height: 96, class: 'h-8 max-w-24 sm:h-9 sm:max-w-[118px]' },
+  { src: '/images/media/wfaa-8-abc-dallas-logo.webp', alt: 'WFAA 8 ABC Dallas', width: 216, height: 120, class: 'h-[38px] max-w-[84px] sm:h-11 sm:max-w-24' },
+];
+
+const play = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19.5 12 8 5.14z"/></svg>`;
+---
+
+<section class="border-b border-gold-500/20 bg-navy-950 py-5 text-ivory sm:py-[22px]" aria-label="As seen on">
+  <div class="shell flex flex-col items-stretch gap-3.5 min-[801px]:flex-row min-[801px]:items-center min-[801px]:gap-7">
+    <p class="shrink-0 text-center text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-300 min-[801px]:text-left">As seen on</p>
+    <div class="hidden min-h-7 w-px self-stretch bg-gold-500/35 min-[801px]:block" aria-hidden="true"></div>
+    <div class="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-7 gap-y-4 min-[801px]:justify-between">
+      {
+        logos.map((logo) => (
+          <img
+            src={logo.src}
+            alt={logo.alt}
+            width={logo.width}
+            height={logo.height}
+            class:list={['media-logo w-auto object-contain', logo.class]}
+            loading="lazy"
+            decoding="async"
+          />
+        ))
+      }
+      <a
+        class="text-base font-semibold tracking-[0.22em] text-cream/70 no-underline min-[801px]:text-lg"
+        href="https://wtop.com/episode/manifestation-coach-michelle-j-lamont/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WTOP
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="bg-navy-800 py-10 text-ivory sm:px-0 sm:py-16" aria-labelledby="media-title">
+  <div class="shell">
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">As featured on</p>
+    <h2 id="media-title" class="mt-2.5 font-serif text-[2rem] font-medium leading-[1.1] text-ivory min-[801px]:text-5xl">Michelle in the Media</h2>
+    <div class="mb-7 mt-[18px] h-px w-16 bg-gold-300 min-[801px]:mb-9" aria-hidden="true"></div>
+
+    <article class="grid overflow-hidden rounded-2xl border border-gold-500/55 bg-cream shadow-[0_12px_40px_rgba(0,0,0,0.18)] min-[801px]:grid-cols-[1.35fr_1fr]">
+      <div class="relative aspect-video overflow-hidden bg-navy-900 min-[801px]:aspect-auto min-[801px]:min-h-[340px]">
+        <img
+          src="/images/media/fox5dc-lion-lunch-hour-guest-host-thumb.webp"
+          alt="Michelle J. Lamont as guest co-host on FOX 5 DC LION Lunch Hour"
+          width="1280"
+          height="720"
+          class="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="media-play media-play-featured" aria-hidden="true">
+          <Fragment set:html={play} />
+        </span>
+        <span class="absolute bottom-3 right-3 rounded bg-navy-950/82 px-2 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-ivory">9:48</span>
+      </div>
+      <div class="flex flex-col justify-center px-5 py-5 min-[801px]:px-8 min-[801px]:py-7">
+        <p class="mb-3.5 inline-block self-start rounded-full border border-gold-500/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-ink">Featured</p>
+        <p class="text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-gold-ink">FOX 5 DC · March 10, 2023</p>
+        <h3 class="mt-2.5 font-serif text-[1.625rem] font-semibold leading-[1.15] text-navy-950 min-[801px]:text-4xl">Guest Co-Host,<br />LION Lunch Hour</h3>
+        <p class="mt-3 text-[13px] font-medium text-navy-700">9:48</p>
+        <a class="media-cta mt-[22px]" href="https://www.fox5dc.com/video/1191782" target="_blank" rel="noopener noreferrer">Watch the segment</a>
+      </div>
+    </article>
+
+    <div class="mt-4 grid gap-4 min-[801px]:mt-[22px] min-[801px]:grid-cols-3 min-[801px]:gap-[22px]">
+      <article class="flex flex-col overflow-hidden rounded-2xl border border-gold-500/55 bg-cream">
+        <div class="relative aspect-video overflow-hidden bg-navy-900">
+          <img
+            src="/images/media/fox5dc-lucky-girl-syndrome-thumb.webp"
+            alt="Michelle J. Lamont on FOX 5 DC talking Lucky Girl Syndrome"
+            width="960"
+            height="540"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="media-play media-play-card" aria-hidden="true"><Fragment set:html={play} /></span>
+          <span class="absolute bottom-3 right-3 rounded bg-navy-950/82 px-2 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-ivory">7:29</span>
+        </div>
+        <div class="flex flex-1 flex-col px-5 pb-[22px] pt-[18px]">
+          <p class="text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-gold-ink">FOX 5 DC · March 6, 2023</p>
+          <h3 class="mt-2.5 font-serif text-2xl font-semibold leading-[1.15] text-navy-950 min-[801px]:text-[1.375rem]">Lucky Girl Syndrome</h3>
+          <p class="mt-3 text-[13px] font-medium text-navy-700">7:29</p>
+          <a class="media-cta mt-5 min-[801px]:mt-auto" href="https://www.fox5dc.com/video/1189536" target="_blank" rel="noopener noreferrer">Watch the segment</a>
+        </div>
+      </article>
+
+      <article class="flex flex-col overflow-hidden rounded-2xl border border-gold-500/55 bg-cream">
+        <div class="relative aspect-video overflow-hidden bg-navy-900">
+          <img
+            src="/images/media/fox7austin-lucky-girl-syndrome-thumb.webp"
+            alt="Michelle J. Lamont on FOX 7 Austin talking Lucky Girl Syndrome"
+            width="756"
+            height="425"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="media-play media-play-card" aria-hidden="true"><Fragment set:html={play} /></span>
+          <span class="absolute bottom-3 right-3 rounded bg-navy-950/82 px-2 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-ivory">4:12</span>
+        </div>
+        <div class="flex flex-1 flex-col px-5 pb-[22px] pt-[18px]">
+          <p class="text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-gold-ink">FOX 7 Austin · March 15, 2023</p>
+          <h3 class="mt-2.5 font-serif text-2xl font-semibold leading-[1.15] text-navy-950 min-[801px]:text-[1.375rem]">Lucky Girl Syndrome</h3>
+          <p class="mt-3 text-[13px] font-medium text-navy-700">4:12</p>
+          <a class="media-cta mt-5 min-[801px]:mt-auto" href="https://www.fox7austin.com/video/1193827" target="_blank" rel="noopener noreferrer">Watch the segment</a>
+        </div>
+      </article>
+
+      <article class="flex flex-col overflow-hidden rounded-2xl border border-gold-500/55 bg-cream">
+        <div class="relative aspect-video overflow-hidden bg-navy-900">
+          <img
+            src="/images/media/kvue-lucky-girl-syndrome-thumb.webp"
+            alt="KVUE ABC Austin article on Michelle J. Lamont and Lucky Girl Syndrome"
+            width="960"
+            height="540"
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="flex flex-1 flex-col px-5 pb-[22px] pt-[18px]">
+          <p class="text-[11px] font-semibold uppercase leading-snug tracking-[0.16em] text-gold-ink">KVUE ABC Austin · February 27, 2023</p>
+          <h3 class="mt-2.5 font-serif text-2xl font-semibold leading-[1.15] text-navy-950 min-[801px]:text-[1.375rem]">Manifestation Coach on<br />Lucky Girl Syndrome</h3>
+          <a class="media-cta mt-5 min-[801px]:mt-auto" href="https://www.kvue.com/article/life/manifestation-coach-lucky-girl-syndrome-dreams/269-e85b5114-9b97-45b0-8bee-dd7db2b25d5f" target="_blank" rel="noopener noreferrer">Read the article</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .media-logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.7;
+  }
+
+  .media-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(243, 201, 105, 0.85);
+    border-radius: 999px;
+    background: rgba(11, 26, 51, 0.55);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+  }
+
+  .media-play :global(svg) {
+    display: block;
+    margin-left: 3px;
+    fill: #f3c969;
+  }
+
+  .media-play-featured {
+    width: 64px;
+    height: 64px;
+  }
+
+  .media-play-featured :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  .media-play-card {
+    width: 52px;
+    height: 52px;
+  }
+
+  .media-play-card :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (min-width: 801px) {
+    .media-play-featured {
+      width: 84px;
+      height: 84px;
+    }
+
+    .media-play-featured :global(svg) {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  .media-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: #f3c969;
+    color: #0b1a33;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>
