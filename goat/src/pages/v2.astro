@@ -1,353 +1,53 @@
 ---
-import { images } from '../data/goat';
-import { testimonials } from '../data/goat';
-import {
-  april,
-  bar,
-  close,
-  different,
-  fault,
-  footerLine,
-  further,
-  goatPrice,
-  guide,
-  hero,
-  honest,
-  included,
-  journey,
-  placeholderHref,
-  proof,
-  questions,
-} from '../data/v2';
-import ImageSlot from '../components/ImageSlot.astro';
-import V2Note from '../components/v2/V2Note.astro';
+import About from '../components/About.astro';
+import Curriculum from '../components/Curriculum.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import MeetMichelle from '../components/MeetMichelle.astro';
+import Pillars from '../components/Pillars.astro';
+import Schedule from '../components/Schedule.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Tiers from '../components/Tiers.astro';
+import TopBar from '../components/TopBar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const moods = [
-  { image: images.ownTheRoom, caption: 'Own the Room' },
-  { image: images.winterArc, caption: 'Winter Arc' },
-  { image: images.theCrown, caption: 'The Crown' },
-];
-
-const buttonClass =
-  'inline-flex min-h-12 items-center justify-center rounded-xl bg-gold-300 px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-navy-950 transition-colors hover:bg-gold-500';
+import {
+  about,
+  curriculum,
+  faq,
+  finalCta,
+  footer,
+  hero,
+  michelle,
+  pillars,
+  schedule,
+  testimonials,
+  tiers,
+  topBar,
+} from '../data/v2';
 ---
 
-<BaseLayout title="GOAT Your Greatest Year Ever | v2 draft" description="Draft comparison of the GOAT 2027 landing with Michelle's new copy. Not the public page.">
+<BaseLayout title="GOAT Your Greatest Year Ever | v2 draft" description="Draft comparison of the GOAT 2027 landing. Same layout as the current page, with Michelle's new copy.">
   <a
     href="/"
-    class="fixed bottom-3 left-3 z-50 max-w-[15rem] rounded-2xl border border-gold-500 bg-navy-950 px-3 py-2 text-ivory shadow-card"
+    class="fixed bottom-3 right-3 z-50 max-w-[8.5rem] rounded-xl border border-gold-500 bg-navy-950/95 px-2.5 py-1.5 text-ivory shadow-card"
   >
     <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-300">v2 draft</span>
     <span class="mt-1 block text-sm underline decoration-gold-300/70 underline-offset-4">Compare with the current page</span>
   </a>
-
-  <header id="top" class="sticky top-0 z-40 border-b border-gold-500/35 bg-navy-950/95 backdrop-blur-md">
-    <div class="shell flex flex-col items-center justify-between gap-3 py-3 sm:flex-row">
-      <a href="#top" class="inline-flex shrink-0 items-center rounded-sm">
-        <img src="/images/mjl-logo.svg" alt="Michelle J. Lamont" width="250" height="55" class="h-11 w-auto sm:h-[52px]" />
-      </a>
-      <p class="max-w-xl text-center text-[11px] font-medium uppercase leading-relaxed tracking-[0.12em] text-ivory sm:text-right sm:text-xs">
-        {bar.line}
-      </p>
-    </div>
-  </header>
-
-  <main id="main" class="pb-24">
-    <section class="hero-wash relative overflow-hidden text-ivory" aria-labelledby="v2-hero-title">
-      <div class="relative z-10 py-14 sm:py-20">
-        <div class="shell grid items-center gap-10 lg:grid-cols-12">
-          <div class="space-y-6 lg:col-span-7">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-300 sm:text-xs">GOAT Your Greatest Year Ever</p>
-            <h1 id="v2-hero-title" class="font-serif text-4xl font-medium leading-[1.05] text-ivory sm:text-5xl lg:text-6xl">
-              {hero.title}
-            </h1>
-            <p class="max-w-2xl text-base leading-relaxed text-ivory sm:text-lg">{hero.body}</p>
-            <div>
-              <a href={placeholderHref} class={buttonClass}>{hero.cta}</a>
-              <p class="mt-4 max-w-xl text-sm leading-relaxed text-gold-300">{hero.priceLine}</p>
-            </div>
-            <V2Note>
-              Program name is not settled. This page uses the landing title "GOAT Your Greatest Year Ever". The Dec 2 email names the product "GOAT Your 2027".
-            </V2Note>
-          </div>
-          <div class="lg:col-span-5">
-            <figure class="overflow-hidden rounded-2xl border-2 border-gold-500 shadow-card">
-              <ImageSlot image={images.michelle} priority class="aspect-[4/5]" />
-              <figcaption class="border-t border-gold-300/40 bg-navy-950 px-5 py-4 font-serif text-2xl text-ivory">
-                Michelle J. Lamont
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/20 bg-ivory py-10 text-ink sm:py-14" aria-label="Photo band">
-      <div class="shell grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {
-          moods.map((mood) => (
-            <figure class="space-y-2">
-              <ImageSlot image={mood.image} class="aspect-[4/3] rounded-xl border border-navy-800/10" />
-              <figcaption class="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-ink">{mood.caption}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-cream py-16 text-ink sm:py-24" aria-labelledby="honest-title">
-      <div class="shell max-w-3xl">
-        <h2 id="honest-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{honest.title}</h2>
-        <ul class="mt-8 space-y-4 text-base leading-relaxed sm:text-lg">
-          {honest.items.map((item) => (
-            <li class="flex gap-3">
-              <span class="mt-1 text-gold-ink" aria-hidden="true">&#10022;</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-8 font-serif text-2xl italic text-navy-800">{honest.close}</p>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-ivory py-16 text-ink sm:py-24" aria-labelledby="fault-title">
-      <div class="shell max-w-3xl space-y-5 text-base leading-relaxed sm:text-lg">
-        <h2 id="fault-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{fault.title}</h2>
-        {fault.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-cream py-16 text-ink sm:py-24" aria-labelledby="april-title">
-      <div class="shell grid items-center gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h2 id="april-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{april.title}</h2>
-          <ul class="mt-8 space-y-4 text-base leading-relaxed sm:text-lg">
-            {april.items.map((item) => (
-              <li class="flex gap-3">
-                <span class="mt-1 text-gold-ink" aria-hidden="true">&#10022;</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p class="mt-8 font-serif text-2xl italic text-navy-800">{april.close}</p>
-          <a href={placeholderHref} class:list={[buttonClass, 'mt-8']}>{april.cta}</a>
-        </div>
-        <div class="lg:col-span-5">
-          <ImageSlot image={images.heroBackground} class="aspect-[4/5] rounded-2xl border border-navy-800/10" />
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-ivory py-16 text-ink sm:py-24" aria-labelledby="different-title">
-      <div class="shell max-w-3xl">
-        <h2 id="different-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{different.title}</h2>
-        <p class="mt-6 text-base leading-relaxed sm:text-lg">{different.lead}</p>
-        <ul class="mt-6 space-y-4 text-base leading-relaxed sm:text-lg">
-          {different.items.map((item) => (
-            <li class="flex gap-3">
-              <span class="mt-1 text-gold-ink" aria-hidden="true">&#10022;</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <V2Note class="mt-8">
-          The new copy says "private group chat". The current page says Voxer. Confirm which channel is real before launch.
-        </V2Note>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-cream py-16 text-ink sm:py-24" aria-labelledby="journey-title">
-      <div class="shell">
-        <h2 id="journey-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{journey.title}</h2>
-        <ol class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {journey.months.map((month, index) => (
-            <li class="rounded-2xl border border-gold-500/40 bg-ivory px-4 py-5">
-              <span class="block font-serif text-3xl italic text-gold-ink">0{index + 1}</span>
-              <span class="mt-1 block text-sm font-semibold uppercase tracking-[0.14em] text-navy-950">{month}</span>
-            </li>
-          ))}
-        </ol>
-
-        <article class="mt-8 rounded-2xl border border-navy-800/10 bg-ivory p-6 shadow-card sm:p-8">
-          <h3 class="font-serif text-2xl font-medium text-navy-950 sm:text-3xl">{journey.kickoffTitle}</h3>
-          <p class="mt-3 text-base leading-relaxed">{journey.kickoffBody}</p>
-          <V2Note class="mt-4">Kickoff time is not confirmed. Do not invent a clock time.</V2Note>
-        </article>
-
-        <div class="mt-4 space-y-4">
-          {journey.weeks.map((week) => (
-            <article class="rounded-2xl border border-navy-800/10 bg-ivory p-6 shadow-card sm:p-8">
-              <h3 class="font-serif text-2xl font-medium text-navy-950 sm:text-3xl">{week.title}</h3>
-              <p class="mt-3 text-base leading-relaxed">{week.body}</p>
-              <ul class="mt-5 space-y-3">
-                {week.techniques.map((technique) => (
-                  <li>
-                    <p class="font-semibold text-navy-950">{technique.name}</p>
-                    <p class="text-sm leading-relaxed text-ink-soft">{technique.detail}</p>
-                  </li>
-                ))}
-              </ul>
-              {week.title.includes('GOAT Gate') && (
-                <V2Note class="mt-5">Saturday, February 6 class time is not confirmed. The date stays. The clock time stays TBA.</V2Note>
-              )}
-            </article>
-          ))}
-        </div>
-
-        <p class="mt-6 text-base italic text-navy-800">{journey.timeLine}</p>
-        <a href={placeholderHref} class:list={[buttonClass, 'mt-8']}>{journey.cta}</a>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-ivory py-16 text-ink sm:py-24" aria-labelledby="included-title">
-      <div class="shell max-w-3xl">
-        <h2 id="included-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{included.title}</h2>
-        <ul class="mt-8 space-y-4 text-base leading-relaxed sm:text-lg">
-          {included.items.map((item) => (
-            <li class="flex gap-3">
-              <span class="mt-1 text-gold-ink" aria-hidden="true">&#10022;</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <V2Note class="mt-8">
-          Early-bird bonus is not confirmed. The new draft says the first 10 people get a one-hour session ($333). The current page says the first 15 get 30 minutes ($111). The Dec 2 email does not mention a bonus. Leave this off the offer until Michelle chooses.
-        </V2Note>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/20 bg-cream py-16 text-ink sm:py-24" aria-labelledby="price-title">
-      <div class="shell max-w-3xl">
-        <h2 id="price-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{goatPrice.title}</h2>
-        <article class="relative mt-10 rounded-2xl border-2 border-gold-500 bg-navy-950 p-7 text-ivory shadow-card sm:p-10">
-          <p class="absolute -top-3.5 left-8 rounded-full bg-gold-300 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">{goatPrice.ribbon}</p>
-          <p class="absolute -top-3.5 right-8 rounded-full border border-gold-300 bg-navy-800 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300">{goatPrice.badge}</p>
-          <h3 class="mt-4 font-serif text-3xl font-medium text-gold-300">{goatPrice.presaleLabel}</h3>
-          <ul class="mt-4 space-y-2 text-base">
-            {goatPrice.presale.map((line) => <li>{line}</li>)}
-          </ul>
-          <a href={placeholderHref} class:list={[buttonClass, 'mt-8']}>{goatPrice.cta}</a>
-          <h3 class="mt-10 font-serif text-2xl font-medium text-ivory">{goatPrice.laterLabel}</h3>
-          <ul class="mt-4 space-y-2 text-base text-ivory">
-            {goatPrice.later.map((line) => <li>{line}</li>)}
-          </ul>
-          <p class="mt-8 text-sm font-semibold uppercase tracking-[0.14em] text-gold-300">{goatPrice.close}</p>
-        </article>
-        <p class="mt-4 text-sm text-ink-soft">These buttons are not connected to checkout.</p>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-ivory py-16 text-ink sm:py-24" aria-labelledby="further-title">
-      <div class="shell">
-        <h2 id="further-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{further.title}</h2>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed sm:text-lg">{further.lead}</p>
-        <div class="mt-10 grid gap-8 lg:grid-cols-2">
-          <article class="flex flex-col rounded-2xl border border-gold-500/40 bg-cream p-7 shadow-card sm:p-9">
-            <h3 class="font-serif text-3xl font-medium text-navy-950">{further.spotlight.title}</h3>
-            <p class="mt-3 text-base italic text-navy-800">{further.spotlight.kicker}</p>
-            <p class="mt-4 text-sm font-semibold text-navy-950">{further.spotlight.lead}</p>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed">
-              {further.spotlight.items.map((item) => (
-                <li>
-                  <strong class="text-navy-950">{item.name}.</strong> {item.text}
-                </li>
-              ))}
-            </ul>
-            <p class="mt-6 text-sm font-semibold text-navy-950">{further.spotlight.price}</p>
-            <a href={placeholderHref} class:list={[buttonClass, 'mt-6']}>{further.spotlight.cta}</a>
-          </article>
-          <article class="flex flex-col rounded-2xl border-2 border-gold-500 bg-navy-950 p-7 text-ivory shadow-card sm:p-9">
-            <h3 class="font-serif text-3xl font-medium text-gold-300">{further.legend.title}</h3>
-            <p class="mt-3 text-base italic text-gold-300">{further.legend.kicker}</p>
-            <p class="mt-4 text-sm font-semibold">{further.legend.lead}</p>
-            <ul class="mt-4 space-y-3 text-sm leading-relaxed">
-              {further.legend.items.map((item) => (
-                <li>
-                  <strong class="text-gold-300">{item.name}.</strong> {item.text}
-                </li>
-              ))}
-            </ul>
-            <p class="mt-6 text-sm font-semibold text-ivory">{further.legend.price}</p>
-            <a href={placeholderHref} class="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-gold-300 px-6 py-3 text-center text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-500">
-              {further.legend.cta}
-            </a>
-            <V2Note class="mt-4">Next Step Call booking link is not in yet. This button points to # and does not open a checkout.</V2Note>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-cream py-16 text-ink sm:py-24" aria-labelledby="proof-title">
-      <div class="shell">
-        <h2 id="proof-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{proof.title}</h2>
-        <V2Note class="mt-6 max-w-3xl">
-          Testimonials are not approved for this version. The four quotes below are the current page, kept only as a placeholder. Michelle still needs to choose 3 to 5, with a first name and a photo, about breakthroughs, confidence, money, or being seen.
-        </V2Note>
-        <div class="mt-8 grid gap-6 md:grid-cols-2">
-          {testimonials.items.map((item) => (
-            <figure class="rounded-2xl border border-navy-800/10 bg-ivory p-6 shadow-card sm:p-8">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-ink">{item.label}</p>
-              <blockquote class="mt-4 text-base leading-relaxed">
-                <p>{item.quote}</p>
-              </blockquote>
-              <figcaption class="mt-4 font-serif text-2xl text-navy-950">{item.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-ivory py-16 text-ink sm:py-24" aria-labelledby="guide-title">
-      <div class="shell grid items-center gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <ImageSlot image={images.michelle} class="aspect-[4/5] rounded-2xl border-2 border-gold-500" />
-        </div>
-        <div class="space-y-5 lg:col-span-7">
-          <h2 id="guide-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{guide.title}</h2>
-          {guide.paragraphs.map((paragraph) => <p class="text-base leading-relaxed sm:text-lg">{paragraph}</p>)}
-        </div>
-      </div>
-    </section>
-
-    <section class="border-b border-gold-500/15 bg-cream py-16 text-ink sm:py-24" aria-labelledby="questions-title">
-      <div class="shell max-w-3xl">
-        <h2 id="questions-title" class="font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{questions.title}</h2>
-        <div class="mt-8 space-y-3">
-          {questions.items.map((item, index) => (
-            <details class="faq-item overflow-hidden rounded-2xl border border-navy-800/10 bg-ivory" name="v2-faq" open={index === 0}>
-              <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-6 py-5">
-                <span class="font-serif text-2xl text-navy-950">{item.q}</span>
-                <span class="faq-plus text-2xl text-gold-ink" aria-hidden="true">+</span>
-              </summary>
-              <p class="px-6 pb-6 text-base leading-relaxed text-ink-soft">{item.a}</p>
-            </details>
-          ))}
-          <details class="faq-item overflow-hidden rounded-2xl border border-navy-800/10 bg-ivory" name="v2-faq">
-            <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-6 py-5">
-              <span class="font-serif text-2xl text-navy-950">What is the refund policy?</span>
-              <span class="faq-plus text-2xl text-gold-ink" aria-hidden="true">+</span>
-            </summary>
-            <div class="px-6 pb-6">
-              <V2Note>Refund policy is not confirmed. Do not publish "all sales are final" on this draft.</V2Note>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-navy-950 py-20 text-ivory sm:py-28" aria-labelledby="close-title">
-      <div class="shell max-w-3xl text-center">
-        <h2 id="close-title" class="font-serif text-4xl font-medium leading-tight sm:text-6xl">{close.title}</h2>
-        <p class="mt-6 text-base leading-relaxed sm:text-lg">{close.body}</p>
-        <p class="mt-4 font-serif text-2xl italic text-gold-300">{close.line}</p>
-        <a href={placeholderHref} class:list={[buttonClass, 'mt-8']}>{close.cta}</a>
-        <p class="mt-8 font-serif text-xl italic text-gold-300">{close.sign}</p>
-      </div>
-    </section>
+  <TopBar data={topBar} />
+  <main id="main">
+    <Hero data={hero} />
+    <Pillars data={pillars} />
+    <About data={about} />
+    <MeetMichelle data={michelle} />
+    <Curriculum data={curriculum} />
+    <Tiers data={tiers} />
+    <Schedule data={schedule} />
+    <Testimonials data={testimonials} />
+    <Faq data={faq} />
+    <FinalCta data={finalCta} />
   </main>
-
-  <footer class="border-t border-gold-500/30 bg-navy-950 py-10 text-center text-xs font-medium uppercase tracking-[0.14em] text-ivory">
-    <p>{footerLine}</p>
-  </footer>
+  <Footer data={footer} />
 </BaseLayout>

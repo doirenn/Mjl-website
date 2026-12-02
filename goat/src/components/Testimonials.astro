@@ -1,18 +1,24 @@
 ---
 import { testimonials } from '../data/goat';
+
+interface Props {
+  data?: typeof testimonials;
+}
+
+const copy = Astro.props.data ?? testimonials;
 ---
 
 <section class="border-b border-gold-500/20 bg-ivory py-20 text-ink sm:py-28" aria-labelledby="testimonials-title">
   <div class="shell">
     <div class="mx-auto mb-16 max-w-3xl text-center">
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{testimonials.eyebrow}</p>
-      <h2 id="testimonials-title" class="mt-3 font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{testimonials.title}</h2>
-      <p class="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{testimonials.intro}</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{copy.eyebrow}</p>
+      <h2 id="testimonials-title" class="mt-3 font-serif text-4xl font-medium text-navy-950 sm:text-5xl">{copy.title}</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">{copy.intro}</p>
     </div>
 
     <div class="grid gap-8 md:grid-cols-2">
       {
-        testimonials.items.map((item) => (
+        copy.items.map((item) => (
           <figure class="flex flex-col justify-between rounded-2xl border border-navy-800/10 bg-cream p-8 shadow-card sm:p-10">
             <div>
               <div class="mb-5 flex items-center justify-between gap-3">
