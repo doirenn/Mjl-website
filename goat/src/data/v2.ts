@@ -15,16 +15,16 @@ export const checkoutLinks = {
     six: '#', // 6 monthly payments of $129.50
   },
   spotlight: {
-    full: '#', // Pay in full $2,222
-    six: '#', // 6 monthly payments of $370.33
-    twelve: '#', // 12 monthly payments of $185.17
+    full: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942291', // Pay in full $2,222
+    six: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942295', // 6 monthly payments of $370.33
+    twelve: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942296', // 12 monthly payments of $185.17
   },
   legend: {
-    full: '#', // Pay in full $5,555
-    six: '#', // 6 monthly payments of $925.83
-    nine: '#', // 9 monthly payments of $617.22
-    twelve: '#', // 12 monthly payments of $462.92
-    eighteen: '#', // 18 monthly payments of $308.61
+    full: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942301', // Pay in full $5,555
+    six: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942303', // 6 monthly payments of $925.83
+    nine: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942304', // 9 monthly payments of $617.22
+    twelve: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942305', // 12 monthly payments of $462.92
+    eighteen: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942306', // 18 monthly payments of $308.61
   },
 };
 
