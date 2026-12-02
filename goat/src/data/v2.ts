@@ -15,11 +15,11 @@ export const topBar = {
 export const hero = {
   eyebrow: 'A 6-week live transformation',
   season: 'Starts January 10, 2027',
-  titleLead: 'You Were Never Meant to Be',
+  titleLead: 'You Were Never Meant to\u00A0Be',
   titleAccent: 'the Best-Kept Secret in the Room.',
   intro: [
     {
-      text: "GOAT Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
+      text: "G.O.A.T Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
     },
   ],
   tagline: 'Not for a year. For the rest of your life.',
@@ -30,9 +30,9 @@ export const hero = {
   ],
   cardKicker: '2027 IS YOUR YEAR',
   cardStatus: 'Presale Open',
-  cardTitle: 'GOAT Your Greatest Year Ever',
+  cardTitle: 'G.O.A.T Your Greatest Year Ever',
   cardBody:
-    'Presale runs through January 7, 2027 at 11:59 PM ET. On January 8 the price is $888. Product name [TBC].',
+    'Presale runs through January 7, 2027 at 11:59 PM ET. On January 8 the price is $888.',
   priceLabel: 'Presale Investment',
   price: '$777',
   priceAfter: '$888 after',
@@ -40,9 +40,9 @@ export const hero = {
   payFull: 'Pay in full $777 · 3 × $259 · 6 × $129.50',
   bonusLabel: 'Early-bird bonus:',
   bonusBody: '[TBC]',
-  cta: 'CLAIM MY GOAT SEAT',
+  cta: 'CLAIM MY G.O.A.T SEAT',
   checkoutUrl: href,
-  footnote: '25 seats. Kickoff January 10, 2027. Time [TBC].',
+  footnote: '25 seats. Kickoff January 10, 2027, 7 PM EST.',
   background: images.heroBackground,
 };
 
@@ -72,7 +72,7 @@ export const pillars = {
         'You\'re not lazy. You\'re not unlucky. And it isn\'t that it\'s "not your time."',
         'Somewhere along the way, a version of you was built to keep you safe. Your family shaped it. School graded it. Religion and society told it what to want and how loud it was allowed to be. And it did its job: it got you here.',
         "But safe means unseen. That version of you picks your words before you speak. It talks you out of the idea before anyone hears it. It shrinks you in every room. And it's so convincing, you think it's your personality.",
-        "Your brain defends that identity every single day, through every choice you make, because familiar feels safe, even when it's costing you everything. The good news is your brain can be rewired and your identity can be rebuilt. That's exactly what GOAT does.",
+        "Your brain defends that identity every single day, through every choice you make, because familiar feels safe, even when it's costing you everything. The good news is your brain can be rewired and your identity can be rebuilt. That's exactly what G.O.A.T does.",
       ]),
       footer: 'Your brain can be rewired. Your identity can be rebuilt.',
       image: images.pillarOpportunities,
@@ -95,10 +95,10 @@ export const pillars = {
 };
 
 export const about = {
-  eyebrow: 'Why GOAT',
-  title: "Why GOAT is different from every course you've tried",
+  eyebrow: 'Why G.O.A.T',
+  title: "Why G.O.A.T is different from every course you've tried",
   quote:
-    'Most transformation programs give you a pep talk and a planner. GOAT puts together what nobody else puts in one room.',
+    'Most transformation programs give you a pep talk and a planner. G.O.A.T puts together what nobody else puts in one room.',
   facts: [
     { label: 'Neuroscience', title: 'Identity', detail: 'So the change actually sticks' },
     { label: '2027', title: 'An 11 year', detail: 'A master number year' },
@@ -108,7 +108,7 @@ export const about = {
   paragraphs: [
     [
       {
-        text: 'Most transformation programs give you a pep talk and a planner. GOAT puts together what nobody else puts in one room:',
+        text: 'Most transformation programs give you a pep talk and a planner. G.O.A.T puts together what nobody else puts in one room:',
       },
     ],
     [{ text: 'The neuroscience of identity, so the change actually sticks.' }],
@@ -131,7 +131,7 @@ export const about = {
     [{ text: 'Only 25 people. You will be seen.' }],
   ],
   close: 'Only 25 people. You will be seen.',
-  cta: 'CLAIM MY GOAT SEAT',
+  cta: 'CLAIM MY G.O.A.T SEAT',
   checkoutUrl: href,
 };
 
@@ -142,12 +142,12 @@ export const michelle = {
   image: images.michelle,
   lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a TEDx speaker, a Yale-certified Happiness Expert, an author, and the host of Manifesting Miracles with Michelle J. Lamont. And every hurricane season, Fox Weather and CNN find me.",
   paragraphs: [],
-  quote: "I got here the hard way. Everything I'll teach you in GOAT is what I used to get here, so you can skip the years of struggling.",
+  quote: "I got here the hard way. Everything I'll teach you in G.O.A.T is what I used to get here, so you can skip the years of struggling.",
 };
 
 export const curriculum = {
   eyebrow: 'The curriculum',
-  title: 'The GOAT Journey',
+  title: 'The G.O.A.T Journey',
   intro:
     'January, February, March, April. All live classes are Tuesdays and Thursdays at 7 PM ET, except Saturday, February 6.',
   chapters: [
@@ -155,9 +155,9 @@ export const curriculum = {
       number: '00',
       label: 'Kickoff',
       title: 'Sunday, January 10',
-      aside: 'Time [TBC]',
+      aside: '7 PM EST',
       detail:
-        'Meet your GOAT group, get your accountability buddy, and step into the private group chat. Kickoff time [TBC].',
+        'Meet your G.O.A.T group, get your accountability buddy, and step into the private group chat. Kickoff is Sunday, January 10, 2027 at 7:00 PM EST.',
     },
     {
       number: '01',
@@ -170,10 +170,10 @@ export const curriculum = {
     {
       number: '02',
       label: 'Week Two',
-      title: 'Name Your GOAT',
+      title: 'Name Your G.O.A.T',
       aside: 'January 19 and 21',
       detail:
-        'Meet the highest version of you, give it a name, and write the laws it lives by. Decode your 2027 numerology and the area of life your year activates. Techniques: The Alter Ego Codex. The GOAT Constitution. The Master Year Code. The Profection Map. The Character Resonance Scan. Mirror Imprinting.',
+        'Meet the highest version of you, give it a name, and write the laws it lives by. Decode your 2027 numerology and the area of life your year activates. Techniques: The Alter Ego Codex. The G.O.A.T Constitution. The Master Year Code. The Profection Map. The Character Resonance Scan. Mirror Imprinting.',
     },
     {
       number: '03',
@@ -186,10 +186,10 @@ export const curriculum = {
     {
       number: '04',
       label: 'Week Four',
-      title: 'Take Up Space and The GOAT Gate',
+      title: 'Take Up Space and The G.O.A.T Gate',
       aside: 'February 2 and 6',
       detail:
-        'Learn the formula for making luck find you and how to own any room. Then on Lunar New Year, the first day of the Year of the Goat, we cross over together. Techniques: Luck Surface Expansion (L = D × T). The Room Command Method. Spotlight Conditioning. The GOAT Gate Ceremony. Saturday, February 6 time [TBC].',
+        'Learn the formula for making luck find you and how to own any room. Then on Lunar New Year, the first day of the Year of the Goat, we cross over together. Techniques: Luck Surface Expansion (L = D × T). The Room Command Method. Spotlight Conditioning. The G.O.A.T Gate Ceremony. Saturday, February 6 time [TBC].',
     },
     {
       number: '05',
@@ -205,7 +205,7 @@ export const curriculum = {
       title: 'Problem to Pipeline',
       aside: 'April 6, 8, 13, 15',
       detail:
-        'While everyone else has quit, you come back. Turn every setback into fuel, speak your future in your own name, and step fully into your GOAT. Techniques: The Emotion Decoder. Name Command. Pipeline Conversion. The Coronation.',
+        'While everyone else has quit, you come back. Turn every setback into fuel, speak your future in your own name, and step fully into your G.O.A.T. Techniques: The Emotion Decoder. Name Command. Pipeline Conversion. The Coronation.',
     },
   ],
 };
@@ -215,7 +215,7 @@ const got = (strong: string, rest: string) => ({ strong, rest });
 export const tiers = {
   eyebrow: 'Enrollment options',
   title: 'Claim your seat',
-  intro: 'Want to go further? GOAT starts your transformation. These two options keep you in it all year.',
+  intro: 'Want to go further? G.O.A.T starts your transformation. These two options keep you in it all year.',
   items: [
     {
       id: 'tier1',
@@ -224,7 +224,7 @@ export const tiers = {
       featured: true,
       badge: 'Only 25 seats',
       level: 'Level 01',
-      title: 'GOAT Your Greatest Year Ever',
+      title: 'G.O.A.T Your Greatest Year Ever',
       price: '$777',
       priceSuffix: 'presale',
       struck: '$888',
@@ -236,11 +236,11 @@ export const tiers = {
         got('', '2 recorded video lessons and 3 recorded audio lessons'),
         got('', '4 workbooks, one for each month from January through April'),
         got('', 'Four months in a private group chat with me, January through April. Channel [TBC].'),
-        got('', 'An accountability buddy from your GOAT group'),
+        got('', 'An accountability buddy from your G.O.A.T group'),
       ],
       bonusLabel: 'Early-bird bonus:',
       bonusBody: '[TBC]',
-      cta: 'CLAIM MY GOAT SEAT',
+      cta: 'CLAIM MY G.O.A.T SEAT',
     },
     {
       id: 'tier2',
@@ -249,7 +249,7 @@ export const tiers = {
       featured: false,
       badge: '10 seats',
       level: 'Level 02 · Year-long',
-      title: 'GOAT Spotlight',
+      title: 'G.O.A.T Spotlight',
       price: '$2,222',
       priceSuffix: '',
       struck: '',
@@ -260,7 +260,7 @@ export const tiers = {
         got('The Spotlight Circle.', ' A monthly group coaching call with me, February through December.'),
         got('The Quarterly Recalibration.', ' A two-day intensive every quarter to reset your identity, goals, and energy.'),
         got('The Signal Check.', ' A private 30-minute check-in with me every quarter.'),
-        got('The GOAT Rhythm.', ' Morning and evening routines that keep your new identity running.'),
+        got('The G.O.A.T Rhythm.', ' Morning and evening routines that keep your new identity running.'),
         got('The Spotlight Candle.', ' Your name spoken into my candle every month for visibility, opportunity, and fortune.'),
         got('The Inner Circle.', ' A small circle capped at 10 people, the same faces all year.'),
       ],
@@ -275,7 +275,7 @@ export const tiers = {
       featured: false,
       badge: 'Only 4 seats',
       level: 'Level 03 · One on one',
-      title: 'GOAT Legend',
+      title: 'G.O.A.T Legend',
       price: '$5,555',
       priceSuffix: '',
       struck: '',
@@ -284,7 +284,7 @@ export const tiers = {
       checkoutUrl: href,
       inclusions: [
         got('Legend Sessions.', ' A private one-hour session with me every month for 12 months.'),
-        got('The Legend Blueprint.', ' Your 2027 numerology, your chart\'s focus for the year, and your own GOAT Constitution.'),
+        got('The Legend Blueprint.', ' Your 2027 numerology, your chart\'s focus for the year, and your own G.O.A.T Constitution.'),
         got('The Legend Rhythm.', ' Morning and evening routines designed around your life.'),
         got('The Personal Name Ward.', ' Set with me, one on one.'),
         got('The Legend Review.', ' Every quarter we look at your results and raise the target.'),
@@ -300,10 +300,12 @@ export const tiers = {
 export const schedule = {
   ...liveSchedule,
   title: 'The schedule',
-  kickoffBadge: 'Time [TBC]',
+  kickoffBadge: '7 PM EST',
+  gateTitle: 'Tuesday, February 2 & Saturday, February 6 \u2014 The G.O.A.T Gate',
+  gateEmphasis: 'The G.O.A.T Gate',
   gateTime: '[TBC]',
   gateBody:
-    'The GOAT Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4. Class time [TBC].',
+    'The G.O.A.T Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4. Class time [TBC].',
   integrationTitle: 'Recorded video and audio lessons, plus a workbook each month',
   integrationBody:
     'Recorded video and audio lessons, a workbook each month, and the group chat while you put it all to work in real life. Channel [TBC].',
@@ -312,7 +314,7 @@ export const schedule = {
   notes: [
     { label: 'Private group chat [TBC]:', text: ' January through April. Confirm whether this stays Voxer.' },
     {
-      label: 'After GOAT:',
+      label: 'After G.O.A.T:',
       text: ' Spotlight keeps a monthly group call from February to December, a two-day intensive every quarter, and a private 30-minute check-in every quarter. Legend adds a private hour every month for 12 months. 10 Spotlight seats. 4 Legend seats.',
     },
   ],
@@ -332,7 +334,7 @@ export const faq = {
     {
       question: 'Is this the same as MMA?',
       answer:
-        'No. MMA is where you get 1% better every week in community. GOAT is a small, private, four-month transformation with me. Different room, different depth.',
+        'No. MMA is where you get 1% better every week in community. G.O.A.T is a small, private, four-month transformation with me. Different room, different depth.',
     },
     {
       question: "What if I can't make a class live?",
@@ -368,14 +370,14 @@ export const faq = {
 export const finalCta = {
   eyebrow: '2027 is your year',
   title: 'Two versions of you will walk into 2027.',
-  lead: 'Your GOAT year starts January 10.',
+  lead: 'Your G.O.A.T year starts January 10.',
   presale:
     'One waits for permission. One takes up space. Only one of them gets the life you keep picturing. Presale is $777, or 6 payments of $129.50, through January 7, 2027 at 11:59 PM ET. Then the price goes up to $888.',
   bonusLabel: 'Early-bird bonus:',
   bonusBody: '[TBC]',
   quote: 'Everything is always working out for you.',
   quoteName: 'Michelle J. Lamont',
-  cta: 'CLAIM MY GOAT SEAT',
+  cta: 'CLAIM MY G.O.A.T SEAT',
   checkoutUrl: href,
   refunds: '[TBC]',
 };
