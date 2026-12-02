@@ -2,11 +2,18 @@
 import { tiers } from '../data/goat';
 import CtaLink from './CtaLink.astro';
 
+type PayOption = { label: string; url: string };
+
+type TierItem = (typeof tiers.items)[number] & {
+  plans?: PayOption[];
+  bonusHighlight?: string;
+};
+
 interface Props {
-  data?: typeof tiers;
+  data?: Omit<typeof tiers, 'items'> & { items: TierItem[] };
 }
 
-const copy = Astro.props.data ?? tiers;
+const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { items: TierItem[] };
 ---
 
 <section id="tiers" class="border-b border-gold-500/20 bg-navy-900 py-20 text-ivory sm:py-28" aria-labelledby="tiers-title">
@@ -58,8 +65,26 @@ const copy = Astro.props.data ?? tiers;
                       </span>
                     )}
                   </p>
-                  {tier.priceNote && (
-                    <p class:list={['mt-2 text-xs leading-relaxed', dark ? 'text-ivory' : 'text-ink-soft']}>{tier.priceNote}</p>
+                  {tier.plans && tier.plans.length > 0 ? (
+                    <label class="mt-4 block" for={`${tier.id}-pay`}>
+                      <span class:list={['mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
+                        Choose your payment option
+                      </span>
+                      <select
+                        id={`${tier.id}-pay`}
+                        data-pay-select
+                        data-pay-target={`${tier.id}-cta`}
+                        class="min-h-12 w-full rounded-xl border border-gold-500/70 bg-cream px-3.5 py-3 text-base text-navy-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
+                      >
+                        {tier.plans.map((plan) => (
+                          <option value={plan.url}>{plan.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : (
+                    tier.priceNote && (
+                      <p class:list={['mt-2 text-xs leading-relaxed', dark ? 'text-ivory' : 'text-ink-soft']}>{tier.priceNote}</p>
+                    )
                   )}
                 </div>
 
@@ -78,17 +103,29 @@ const copy = Astro.props.data ?? tiers;
                   ))}
                 </ul>
 
-                {tier.bonusLabel && (
-                  <div class:list={['mt-6 rounded-xl border p-4 text-xs leading-relaxed', dark ? 'border-gold-300/40 bg-white/5 text-ivory' : 'border-gold-500/50 bg-cream text-navy-950']}>
-                    <strong class:list={['mb-1 block uppercase tracking-wider', dark ? 'text-gold-300' : 'text-gold-ink']}>{tier.bonusLabel}</strong>{' '}
-                    {tier.bonusBody}
+                {tier.bonusHighlight ? (
+                  <div class="mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
+                    <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
+                      {tier.bonusLabel}
+                    </p>
+                    <p class="mt-3 text-sm leading-relaxed">{tier.bonusBody}</p>
+                    <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed">
+                      {tier.bonusHighlight}
+                    </p>
                   </div>
+                ) : (
+                  tier.bonusLabel && (
+                    <div class:list={['mt-6 rounded-xl border p-4 text-xs leading-relaxed', dark ? 'border-gold-300/40 bg-white/5 text-ivory' : 'border-gold-500/50 bg-cream text-navy-950']}>
+                      <strong class:list={['mb-1 block uppercase tracking-wider', dark ? 'text-gold-300' : 'text-gold-ink']}>{tier.bonusLabel}</strong>{' '}
+                      {tier.bonusBody}
+                    </div>
+                  )
                 )}
               </div>
 
               <CtaLink
                 id={`${tier.id}-cta`}
-                href={tier.checkoutUrl}
+                href={tier.plans?.[0]?.url ?? tier.checkoutUrl}
                 variant={dark ? 'gold' : tier.featured ? 'gold' : 'outline'}
                 class="mt-8 w-full"
               >

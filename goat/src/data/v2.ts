@@ -1,6 +1,60 @@
-import { images, schedule as liveSchedule, testimonials as liveQuotes } from './goat';
+import { images, schedule as liveSchedule } from './goat';
 
 const href = '#';
+
+/**
+ * Enlaces de pago de Thinkific para /v2.
+ * Reemplaza cada '#' con la URL del producto.
+ * El botón de la tarjeta abre la opción seleccionada.
+ * Al cargar, queda marcada la opción de pago completo.
+ */
+export const checkoutLinks = {
+  goat: {
+    full: '#', // Pay in full $777
+    three: '#', // 3 monthly payments of $259
+    six: '#', // 6 monthly payments of $129.50
+  },
+  spotlight: {
+    full: '#', // Pay in full $2,222
+    six: '#', // 6 monthly payments of $370.33
+    twelve: '#', // 12 monthly payments of $185.17
+  },
+  legend: {
+    full: '#', // Pay in full $5,555
+    six: '#', // 6 monthly payments of $925.83
+    nine: '#', // 9 monthly payments of $617.22
+    twelve: '#', // 12 monthly payments of $462.92
+    eighteen: '#', // 18 monthly payments of $308.61
+  },
+};
+
+const pay = (label: string, url: string) => ({ label, url });
+
+const goatPlans = [
+  pay('Pay in full $777', checkoutLinks.goat.full),
+  pay('3 monthly payments of $259', checkoutLinks.goat.three),
+  pay('6 monthly payments of $129.50', checkoutLinks.goat.six),
+];
+
+const spotlightPlans = [
+  pay('Pay in full $2,222', checkoutLinks.spotlight.full),
+  pay('6 monthly payments of $370.33', checkoutLinks.spotlight.six),
+  pay('12 monthly payments of $185.17', checkoutLinks.spotlight.twelve),
+];
+
+const legendPlans = [
+  pay('Pay in full $5,555', checkoutLinks.legend.full),
+  pay('6 monthly payments of $925.83', checkoutLinks.legend.six),
+  pay('9 monthly payments of $617.22', checkoutLinks.legend.nine),
+  pay('12 monthly payments of $462.92', checkoutLinks.legend.twelve),
+  pay('18 monthly payments of $308.61', checkoutLinks.legend.eighteen),
+];
+
+const earlyBird = {
+  bonusLabel: 'Early-Bird Bonus',
+  bonusBody: 'The first 10 people to enroll get a free 1:1 session with Michelle.',
+  bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
+};
 
 const bullet = (items: string[]) => items.join(' • ');
 
@@ -38,11 +92,11 @@ export const hero = {
   price: '$777',
   priceAfter: '$888 after',
   priceWindow: 'Through Jan 7, 11:59 PM ET',
-  payFull: 'Pay in full $777 · 3 × $259 · 6 × $129.50',
-  bonusLabel: 'Early-bird bonus:',
-  bonusBody: '[TBC]',
+  payFull: '',
+  plans: goatPlans,
+  ...earlyBird,
   cta: 'CLAIM MY G.O.A.T SEAT',
-  checkoutUrl: href,
+  checkoutUrl: checkoutLinks.goat.full,
   footnote: '25 seats. Kickoff January 10, 2027, 7 PM EST.',
   background: images.heroBackground,
 };
@@ -103,7 +157,7 @@ export const about = {
   facts: [
     { label: 'Neuroscience', title: 'Identity', detail: 'So the change actually sticks' },
     { label: '2027', title: 'An 11 year', detail: 'A master number year' },
-    { label: 'With me', title: 'Four months', detail: 'Private group chat [TBC]' },
+    { label: 'With me', title: 'Four months', detail: 'Private group chat' },
     { label: 'The room', title: 'Only 25', detail: 'You will be seen' },
   ],
   paragraphs: [
@@ -125,7 +179,7 @@ export const about = {
     ],
     [
       {
-        text: 'Four months in a private group chat with me. Not a replay library. Me, in your pocket, while you actually do it. Channel [TBC].',
+        text: 'Four months in a private group chat with me. Not a replay library. Me, in your pocket, while you actually do it.',
       },
     ],
     [{ text: 'We come back in April, right when most people quit on their goals.' }],
@@ -190,7 +244,7 @@ export const curriculum = {
       title: 'Take Up Space and The G.O.A.T Gate',
       aside: 'February 2 and 6',
       detail:
-        'Learn the formula for making luck find you and how to own any room. Then on Lunar New Year, the first day of the Year of the Goat, we cross over together. Techniques: Luck Surface Expansion (L = D × T). The Room Command Method. Spotlight Conditioning. The G.O.A.T Gate Ceremony. Saturday, February 6 time [TBC].',
+        'Learn the formula for making luck find you and how to own any room. Then on Lunar New Year, the first day of the Year of the Goat, we cross over together. Techniques: Luck Surface Expansion (L = D × T). The Room Command Method. Spotlight Conditioning. The G.O.A.T Gate Ceremony.',
     },
     {
       number: '05',
@@ -229,18 +283,17 @@ export const tiers = {
       price: '$777',
       priceSuffix: 'presale',
       struck: '$888',
-      priceNote:
-        'Presale through January 7, 2027 at 11:59 PM ET: $777 paid in full, 3 monthly payments of $259, or 6 monthly payments of $129.50. Starting January 8, 2027: $888 paid in full, 3 monthly payments of $296, or 6 monthly payments of $148.',
-      checkoutUrl: href,
+      priceNote: '',
+      plans: goatPlans,
+      checkoutUrl: checkoutLinks.goat.full,
       inclusions: [
         got('12 live classes', ' plus a live kickoff, with replays'),
         got('', '2 recorded video lessons and 3 recorded audio lessons'),
         got('', '4 workbooks, one for each month from January through April'),
-        got('', 'Four months in a private group chat with me, January through April. Channel [TBC].'),
+        got('', 'Four months in a private group chat with me, January through April.'),
         got('', 'An accountability buddy from your G.O.A.T group'),
       ],
-      bonusLabel: 'Early-bird bonus:',
-      bonusBody: '[TBC]',
+      ...earlyBird,
       cta: 'CLAIM MY G.O.A.T SEAT',
     },
     {
@@ -254,9 +307,9 @@ export const tiers = {
       price: '$2,222',
       priceSuffix: '',
       struck: '',
-      priceNote:
-        "For people who don't want a great January. They want a great year. $2,222 paid in full, 6 monthly payments of $370.33, or 12 monthly payments of $185.17.",
-      checkoutUrl: href,
+      priceNote: '',
+      plans: spotlightPlans,
+      checkoutUrl: checkoutLinks.spotlight.full,
       inclusions: [
         got('The Spotlight Circle.', ' A monthly group coaching call with me, February through December.'),
         got('The Quarterly Recalibration.', ' A two-day intensive every quarter to reset your identity, goals, and energy.'),
@@ -280,9 +333,9 @@ export const tiers = {
       price: '$5,555',
       priceSuffix: '',
       struck: '',
-      priceNote:
-        'For people ready to be personally guided all year. $5,555 paid in full, 6 monthly payments of $925.83, 9 monthly payments of $617.22, 12 monthly payments of $462.92, or 18 monthly payments of $308.61.',
-      checkoutUrl: href,
+      priceNote: '',
+      plans: legendPlans,
+      checkoutUrl: checkoutLinks.legend.full,
       inclusions: [
         got('Legend Sessions.', ' A private one-hour session with me every month for 12 months.'),
         got('The Legend Blueprint.', ' Your 2027 numerology, your chart\'s focus for the year, and your own G.O.A.T Constitution.'),
@@ -301,31 +354,25 @@ export const tiers = {
 export const schedule = {
   ...liveSchedule,
   title: 'The schedule',
+  timeNote: [{ text: 'Live classes are at 7 PM ET.' }],
   kickoffBadge: '7 PM EST',
   gateTitle: 'Tuesday, February 2 & Saturday, February 6 \u2014 The G.O.A.T Gate',
   gateEmphasis: 'The G.O.A.T Gate',
-  gateTime: '[TBC]',
+  gateTime: '',
   gateBody:
-    'The G.O.A.T Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4. Class time [TBC].',
+    'The G.O.A.T Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4.',
   integrationTitle: 'Recorded video and audio lessons, plus a workbook each month',
   integrationBody:
-    'Recorded video and audio lessons, a workbook each month, and the group chat while you put it all to work in real life. Channel [TBC].',
+    'Recorded video and audio lessons, a workbook each month, and the group chat while you put it all to work in real life.',
   comebackKicker: 'April · Problem to Pipeline',
   comebackBody: 'Live classes at 7 PM ET. While everyone else has quit, you come back.',
   notes: [
-    { label: 'Private group chat [TBC]:', text: ' January through April. Confirm whether this stays Voxer.' },
+    { label: 'Private group chat:', text: ' January through April.' },
     {
       label: 'After G.O.A.T:',
       text: ' Spotlight keeps a monthly group call from February to December, a two-day intensive every quarter, and a private 30-minute check-in every quarter. Legend adds a private hour every month for 12 months. 10 Spotlight seats. 4 Legend seats.',
     },
   ],
-};
-
-export const testimonials = {
-  ...liveQuotes,
-  eyebrow: 'Client proof',
-  title: 'Real people, real shifts',
-  intro: '[TBC] 3 to 5 member testimonials, with first name and photo. The quotes below are the current page, held here until Michelle chooses them.',
 };
 
 export const faq = {
@@ -361,10 +408,6 @@ export const faq = {
       question: 'Are there payment plans?',
       answer: 'Yes. Choose 3 or 6 monthly payments, starting at $129.50.',
     },
-    {
-      question: 'What is the refund policy?',
-      answer: '[TBC]',
-    },
   ],
 };
 
@@ -374,13 +417,13 @@ export const finalCta = {
   lead: 'Your G.O.A.T year starts January 10.',
   presale:
     'One waits for permission. One takes up space. Only one of them gets the life you keep picturing. Presale is $777, or 6 payments of $129.50, through January 7, 2027 at 11:59 PM ET. Then the price goes up to $888.',
-  bonusLabel: 'Early-bird bonus:',
-  bonusBody: '[TBC]',
+  bonusLabel: '',
+  bonusBody: '',
   quote: 'Everything is always working out for you.',
   quoteName: 'Michelle J. Lamont',
   cta: 'CLAIM MY G.O.A.T SEAT',
-  checkoutUrl: href,
-  refunds: '[TBC]',
+  checkoutUrl: checkoutLinks.goat.full,
+  refunds: '',
 };
 
 export const footer = {

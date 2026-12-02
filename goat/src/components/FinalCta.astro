@@ -19,10 +19,12 @@ const copy = Astro.props.data ?? finalCta;
         <p>
           <strong class="text-gold-300">{copy.lead}</strong> {copy.presale}
         </p>
-        <p class="rounded-xl border border-gold-500 bg-ivory p-4 text-sm text-navy-950 sm:text-base">
-          <strong class="uppercase tracking-wider text-gold-ink">{copy.bonusLabel}</strong>{' '}
-          {copy.bonusBody}
-        </p>
+        {copy.bonusLabel && (
+          <p class="rounded-xl border border-gold-500 bg-ivory p-4 text-sm text-navy-950 sm:text-base">
+            <strong class="uppercase tracking-wider text-gold-ink">{copy.bonusLabel}</strong>{' '}
+            {copy.bonusBody}
+          </p>
+        )}
       </div>
 
       <figure class="mx-auto my-10 max-w-xl border-y border-ivory/25 py-5">
@@ -33,7 +35,7 @@ const copy = Astro.props.data ?? finalCta;
       </figure>
 
       <CtaLink href={copy.checkoutUrl} class="px-12">{copy.cta}</CtaLink>
-      <p class="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-ivory">{copy.refunds}</p>
+      {copy.refunds && <p class="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-ivory">{copy.refunds}</p>}
     </div>
   </div>
 </section>
