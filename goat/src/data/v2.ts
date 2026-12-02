@@ -15,8 +15,9 @@ export const topBar = {
 export const hero = {
   eyebrow: 'A 6-week live transformation',
   season: 'Starts January 10, 2027',
-  titleLead: 'You Were Never Meant to\u00A0Be',
-  titleAccent: 'the Best-Kept Secret in the Room.',
+  titleLead: 'G.O.A.T 2027:',
+  titleAccent: 'You Were Never Meant to Be the Best-Kept Secret in the Room.',
+  accentClass: 'text-3xl sm:text-4xl lg:text-5xl',
   intro: [
     {
       text: "G.O.A.T Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",

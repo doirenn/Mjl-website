@@ -35,7 +35,7 @@ const backgroundReady = imageIsReady(copy.background);
 
         <h1 id="hero-title" class="text-5xl font-medium leading-[1.02] tracking-tight text-ivory sm:text-6xl lg:text-7xl">
           {copy.titleLead}
-          <span class="mt-1 block text-balance font-normal italic text-gold-300">{copy.titleAccent}</span>
+          <span class:list={['mt-1 block text-balance font-normal italic text-gold-300', 'accentClass' in copy && copy.accentClass]}>{copy.titleAccent}</span>
         </h1>
 
         <RichText parts={copy.intro} surface="dark" class="max-w-2xl text-base leading-relaxed text-ivory sm:text-lg" />
