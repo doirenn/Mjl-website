@@ -8,6 +8,12 @@ const logos = [
 ];
 
 const play = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19.5 12 8 5.14z"/></svg>`;
+
+interface Props {
+  showCards?: boolean;
+}
+
+const { showCards = true } = Astro.props;
 ---
 
 <section class="border-b border-gold-500/20 bg-navy-950 py-5 text-ivory sm:py-[22px]" aria-label="As seen on">
@@ -40,6 +46,7 @@ const play = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72
   </div>
 </section>
 
+{showCards && (
 <section class="bg-navy-800 py-10 text-ivory sm:px-0 sm:py-16" aria-labelledby="media-title">
   <div class="shell">
     <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">As featured on</p>
@@ -137,6 +144,7 @@ const play = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72
     </div>
   </div>
 </section>
+)}
 
 <style>
   .media-logo {

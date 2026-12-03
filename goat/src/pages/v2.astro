@@ -22,6 +22,7 @@ import {
   michelle,
   pillars,
   schedule,
+  showMediaCards,
   tiers,
   topBar,
 } from '../data/v2';
@@ -46,10 +47,10 @@ import {
       <Hero data={hero} />
       <Pillars data={pillars} />
       <About data={about} />
-      <MeetMichelle data={michelle} />
-      <Media />
-      <Curriculum data={curriculum} />
       <Tiers data={tiers} />
+      <MeetMichelle data={michelle} />
+      <Media showCards={showMediaCards} />
+      <Curriculum data={curriculum} />
       <Schedule data={schedule} />
       <Faq data={faq} />
       <FinalCta data={finalCta} />

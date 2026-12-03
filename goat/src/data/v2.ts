@@ -1,7 +1,5 @@
 import { images, schedule as liveSchedule } from './goat';
 
-const href = '#';
-
 /**
  * Enlaces de pago de Thinkific para /v2.
  * Reemplaza cada '#' con la URL del producto.
@@ -56,28 +54,29 @@ const earlyBird = {
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
-const bullet = (items: string[]) => items.join(' • ');
+export const showMediaCards = false;
 
 export const topBar = {
   brand: 'Michelle J. Lamont',
   seats: 'Only 25 seats',
   kickoff: 'Starts Jan 10, 2027',
   presale: 'Presale $777',
-  checkoutUrl: href,
+  checkoutUrl: checkoutLinks.goat.full,
 };
 
 export const hero = {
-  eyebrow: 'A 6-week live transformation',
+  eyebrow: 'A live transformation starting January 10th',
   season: 'Starts January 10, 2027',
   titleLead: 'G.O.A.T 2027:',
   titleAccent: 'You Were Never Meant to Be the Best-Kept Secret in the Room.',
   accentClass: 'text-3xl sm:text-4xl lg:text-5xl',
   intro: [
     {
-      text: "G.O.A.T Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
+      text: "G.O.A.T. Your 2027 is a live transformation. When you join, you're not signing up for a course, you're stepping into an experience. G.O.A.T Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
     },
   ],
   tagline: 'Not for a year. For the rest of your life.',
+  programTagline: 'Make the Spotlight Find You',
   moods: [
     { image: images.ownTheRoom, caption: 'Own the Room' },
     { image: images.winterArc, caption: 'Winter Arc' },
@@ -107,47 +106,49 @@ export const hero = {
 };
 
 export const pillars = {
-  eyebrow: 'Read this first',
-  titleLead: 'Be honest.',
-  titleAccent: 'Picture who you are by April.',
+  eyebrow: 'Get excited',
+  titleLead: '2027. Greatest of all time. Here we go!',
+  titleAccent: '',
+  explain:
+    "Not only is 2027 the year of the goat, but G.O.A.T. means the greatest of all time. So it's the perfect launch to create the spotlight on you.",
   items: [
     {
       number: '01',
       title: 'Be honest. Does this sound like you?',
-      body: bullet([
+      body: [
         "You're the one everyone calls for advice, but you're not the one getting the opportunity.",
         'You have an idea you\'ve been "about to start" for years.',
         "You walk into rooms you've earned and somehow make yourself smaller.",
         "You've watched people with half your talent get the spotlight, the clients, and the money.",
         "You start every January on fire, and by March you're back to the old you.",
         "You're doing everything right and still waiting for your life to start.",
-      ]),
+      ],
       footer: 'If you nodded even once, keep reading. This was built for you.',
       image: images.pillarSpotlight,
     },
     {
       number: '02',
       title: "It's not your fault. But it is your move.",
-      body: bullet([
+      body: [
         'You\'re not lazy. You\'re not unlucky. And it isn\'t that it\'s "not your time."',
         'Somewhere along the way, a version of you was built to keep you safe. Your family shaped it. School graded it. Religion and society told it what to want and how loud it was allowed to be. And it did its job: it got you here.',
         "But safe means unseen. That version of you picks your words before you speak. It talks you out of the idea before anyone hears it. It shrinks you in every room. And it's so convincing, you think it's your personality.",
         "Your brain defends that identity every single day, through every choice you make, because familiar feels safe, even when it's costing you everything. The good news is your brain can be rewired and your identity can be rebuilt. That's exactly what G.O.A.T does.",
-      ]),
+      ],
       footer: 'Your brain can be rewired. Your identity can be rebuilt.',
       image: images.pillarOpportunities,
     },
     {
       number: '03',
       title: 'Picture who you are by April.',
-      body: bullet([
+      body: [
         'You walk into a room, and the energy shifts.',
         'You say the idea out loud, and people lean in.',
         'Opportunities find you that you never applied for.',
         'You ask for more, and you get it.',
         "You make decisions from who you're becoming, not who you've been.",
         'People say your name, and it means something.',
-      ]),
+      ],
       footer: "This isn't a plan for 2027. It's who you'll be for the rest of your life.",
       image: images.pillarGreatest,
     },
@@ -156,7 +157,7 @@ export const pillars = {
 
 export const about = {
   eyebrow: 'Why G.O.A.T',
-  title: "Why G.O.A.T is different from every course you've tried",
+  title: "Why G.O.A.T is different from every experience you've tried",
   quote:
     'Most transformation programs give you a pep talk and a planner. G.O.A.T puts together what nobody else puts in one room.',
   facts: [
@@ -192,7 +193,7 @@ export const about = {
   ],
   close: 'Only 25 people. You will be seen.',
   cta: 'CLAIM MY G.O.A.T SEAT',
-  checkoutUrl: href,
+  checkoutUrl: checkoutLinks.goat.full,
 };
 
 export const michelle = {
@@ -200,9 +201,9 @@ export const michelle = {
   captionKicker: 'Your guide',
   name: 'Michelle J. Lamont',
   image: images.michelle,
-  lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a TEDx speaker, a Yale-certified Happiness Expert, an author, and the host of Manifesting Miracles with Michelle J. Lamont. And every hurricane season, Fox Weather and CNN find me.",
+  lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a professional speaker, transformation coach, an author, dog mom, and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 5% podcast, digital streaming and on YouTube.",
   paragraphs: [],
-  quote: "I got here the hard way. Everything I'll teach you in G.O.A.T is what I used to get here, so you can skip the years of struggling.",
+  quote: 'Get ready, because this live experience is about to revolutionize the way that you show up in life.',
 };
 
 export const curriculum = {
@@ -308,7 +309,7 @@ export const tiers = {
       featured: false,
       badge: '10 seats',
       level: 'Level 02 · Year-long',
-      title: 'G.O.A.T Next Level',
+      title: 'Next Level',
       price: '$2,222',
       priceSuffix: '',
       struck: '',
@@ -316,11 +317,8 @@ export const tiers = {
       plans: spotlightPlans,
       checkoutUrl: checkoutLinks.spotlight.full,
       inclusions: [
-        got('The Spotlight Circle.', ' A monthly group coaching call with me, February through December.'),
-        got('The Quarterly Recalibration.', ' A two-day intensive every quarter to reset your identity, goals, and energy.'),
+        got('The Spotlight Circle.', ' A quarterly group coaching day with me, four times a year, February through December.'),
         got('The Signal Check.', ' A private 30-minute check-in with me every quarter.'),
-        got('The G.O.A.T Rhythm.', ' Morning and evening routines that keep your new identity running.'),
-        got('The Spotlight Candle.', ' Your name spoken into my candle every month for visibility, opportunity, and fortune.'),
         got('The Inner Circle.', ' A small circle capped at 10 people, the same faces all year.'),
       ],
       bonusLabel: '',
@@ -334,7 +332,7 @@ export const tiers = {
       featured: false,
       badge: 'Only 4 seats',
       level: 'Level 03 · One on one',
-      title: 'G.O.A.T Legend',
+      title: 'Legend',
       price: '$5,555',
       priceSuffix: '',
       struck: '',
@@ -342,16 +340,17 @@ export const tiers = {
       plans: legendPlans,
       checkoutUrl: checkoutLinks.legend.full,
       inclusions: [
-        got('Legend Sessions.', ' A private one-hour session with me every month for 12 months.'),
-        got('The Legend Blueprint.', ' Your 2027 numerology, your chart\'s focus for the year, and your own G.O.A.T Constitution.'),
-        got('The Legend Rhythm.', ' Morning and evening routines designed around your life.'),
-        got('The Personal Name Ward.', ' Set with me, one on one.'),
+        got('Legend Sessions.', ' Two private sessions with me each month for 12 months: one for 45 minutes or an hour (a good one), and one for 30 minutes (a touchstone).'),
         got('The Legend Review.', ' Every quarter we look at your results and raise the target.'),
+        got('Legend Mastermind Circle.', ' Our four of us meet quarterly, February through December, to expand and grow your focus.'),
+        got('Private one-on-one Voxer communication (private chat).', ''),
+        got('', 'A two-day intensive retreat with Michelle. (Frequency to confirm: twice a year or quarterly.)'),
         got('Four Seats Only.', ' Only 4 seats.'),
       ],
-      bonusLabel: '',
+      bonusLabel: 'Welcome Zoom',
       bonusBody: '',
-      cta: 'Book your Next Step Call',
+      bonusHighlight: 'Instant one-on-one, one-hour welcome Zoom with Michelle. Nobody else gets that.',
+      cta: 'CLAIM MY LEGEND SEAT',
     },
   ],
 };
@@ -375,7 +374,7 @@ export const schedule = {
     { label: 'Private group chat:', text: ' January through April.' },
     {
       label: 'After G.O.A.T:',
-      text: ' Next Level keeps a monthly group call from February to December, a two-day intensive every quarter, and a private 30-minute check-in every quarter. Legend adds a private hour every month for 12 months. 10 Next Level seats. 4 Legend seats.',
+      text: ' Next Level keeps a quarterly Spotlight Circle (one day, four times a year) and a private 30-minute check-in every quarter, February through December. Legend includes two private sessions each month, the Legend Mastermind Circle quarterly, private Voxer, and a two-day intensive (frequency to confirm). 10 Next Level seats. 4 Legend seats.',
     },
   ],
 };
