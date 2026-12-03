@@ -5,9 +5,10 @@ import { seo } from '../data/goat';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title = seo.title, description = seo.description } = Astro.props;
+const { title = seo.title, description = seo.description, noindex = true } = Astro.props;
 const image = new URL(seo.ogImage, seo.canonical).href;
 ---
 
@@ -18,7 +19,7 @@ const image = new URL(seo.ogImage, seo.canonical).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={seo.canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0B1A33" />

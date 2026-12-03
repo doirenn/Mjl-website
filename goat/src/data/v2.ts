@@ -135,6 +135,7 @@ export const pillars = {
   titleLead: '2027 Greatest of all time.',
   titleAccent: 'Here we go!',
   titleBreak: true,
+  hideNumbers: true,
   explainLead: 'Not only is 2027 the year of the goat, but G.O.A.T. means the greatest of all time.',
   explainRest: "So it's the perfect launch to create the spotlight on you.",
   items: [

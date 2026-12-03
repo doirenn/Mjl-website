@@ -14,6 +14,7 @@ interface Props {
     explainLead?: string;
     explainRest?: string;
     titleBreak?: boolean;
+    hideNumbers?: boolean;
   };
 }
 
@@ -23,6 +24,7 @@ const copy = (Astro.props.data ?? pillars) as Omit<typeof pillars, 'items'> & {
   explainLead?: string;
   explainRest?: string;
   titleBreak?: boolean;
+  hideNumbers?: boolean;
 };
 ---
 
@@ -57,9 +59,11 @@ const copy = (Astro.props.data ?? pillars) as Omit<typeof pillars, 'items'> & {
           <article class="flex flex-col overflow-hidden rounded-2xl border border-navy-800/10 bg-cream shadow-card">
             <div class="relative">
               <ImageSlot image={item.image} fit={'imageFit' in item && item.imageFit === 'contain' ? 'contain' : 'cover'} class="aspect-[4/5]" />
-              <p class="absolute top-4 left-4 rounded-full bg-ivory px-3 py-1 text-xs font-semibold tracking-[0.18em] text-navy-950">
-                {item.number}
-              </p>
+              {!copy.hideNumbers && (
+                <p class="absolute top-4 left-4 rounded-full bg-ivory px-3 py-1 text-xs font-semibold tracking-[0.18em] text-navy-950">
+                  {item.number}
+                </p>
+              )}
             </div>
             <div class="flex flex-1 flex-col justify-between p-7 sm:p-8">
               <div>

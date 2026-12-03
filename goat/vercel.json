@@ -1,0 +1,35 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
+      "destination": "/v2"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
+      "destination": "/robots-official.txt"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/v2",
+      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v2/",
+      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(.*)\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
+}
