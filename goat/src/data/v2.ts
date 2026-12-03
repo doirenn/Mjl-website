@@ -245,7 +245,7 @@ export const michelle = {
   name: 'Michelle J. Lamont',
   image: shot('meet-michelle-arm-up.webp', 'Michelle J. Lamont on the beach in a blue dress, one arm raised in the sunlight'),
   imagePosition: 'top' as const,
-  lead: "I'm Michelle J. Lamont. I'm a professional speaker, transformation coach, an author, dog mom, creator of the Manifesting Miracles Academy and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
+  lead: "I'm Michelle J. Lamont. I'm a professional speaker, transformation coach, an author, dog mom, creator of the Manifesting Miracles Academy and the host of award-winning Manifesting Miracles Podcast, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
   paragraphs: [],
   quote: 'Get ready, because this live experience is about to revolutionize the way that you show up in life.',
 };
@@ -387,6 +387,7 @@ export const tiers = {
       checkoutUrl: checkoutLinks.spotlight.full,
       inclusions: [
         got('Everything in G.O.A.T., plus:', ''),
+        got('', 'You will be in a 10-person private group with 4 one-on-one sessions with Michelle in 2027.'),
         got('The Spotlight Circle.', ' A quarterly group coaching day with me, four times a year, February through December.'),
         got('The Signal Check.', ' A private 30-minute check-in with me every quarter.'),
         got('The Inner Circle.', ' A small circle capped at 10 people, the same faces all year.'),
