@@ -28,7 +28,7 @@ import {
 } from '../data/v2';
 ---
 
-<BaseLayout title="G.O.A.T Your Greatest Year Ever | v2 draft" description="Draft comparison of the G.O.A.T 2027 landing. Same layout as the current page, with Michelle's new copy.">
+<BaseLayout title="G.O.A.T. Your Greatest Year Ever | v2 draft" description="Draft comparison of the G.O.A.T. 2027 landing. Same layout as the current page, with Michelle's new copy.">
   <script is:inline>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('v2-motion-on');
@@ -104,13 +104,32 @@ import {
 
 <style is:global>
   .v2-hero-bg {
-    object-position: 68% center;
+    object-position: right center;
+    transform: scaleX(-1);
   }
 
-  @media (min-width: 1024px) {
-    .v2-hero-bg {
-      object-position: right center;
-    }
+  .v2-motion h1,
+  .v2-motion h2,
+  .v2-motion h3 {
+    text-wrap: balance;
+  }
+
+  .v2-motion p {
+    text-wrap: pretty;
+  }
+
+  .v2-motion .text-ink-soft {
+    color: #162033;
+  }
+
+  .v2-motion [aria-labelledby='schedule-title'] .text-xs {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .v2-motion [aria-labelledby='schedule-title'] .text-sm {
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -10,12 +10,18 @@ interface Props {
   data?: Omit<typeof pillars, 'items'> & {
     items: PillarItem[];
     explain?: string;
+    explainLead?: string;
+    explainRest?: string;
+    titleBreak?: boolean;
   };
 }
 
 const copy = (Astro.props.data ?? pillars) as Omit<typeof pillars, 'items'> & {
   items: PillarItem[];
   explain?: string;
+  explainLead?: string;
+  explainRest?: string;
+  titleBreak?: boolean;
 };
 ---
 
@@ -23,11 +29,25 @@ const copy = (Astro.props.data ?? pillars) as Omit<typeof pillars, 'items'> & {
   <div class="shell">
     <div class="mx-auto mb-16 max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{copy.eyebrow}</p>
-      <h2 id="pillars-title" class="mt-3 font-serif text-4xl font-medium text-navy-950 sm:text-5xl">
-        {copy.titleLead}{copy.titleAccent ? ' ' : ''}
-        {copy.titleAccent && <span class="italic font-normal text-gold-ink">{copy.titleAccent}</span>}
+      <h2 id="pillars-title" class="mt-3 text-balance font-serif text-4xl font-medium text-navy-950 sm:text-5xl">
+        {copy.titleBreak ? (
+          <>
+            <span class="block">{copy.titleLead}</span>
+            <span class="mt-1 block whitespace-nowrap italic font-normal text-gold-ink">{copy.titleAccent}</span>
+          </>
+        ) : (
+          <>
+            {copy.titleLead}{copy.titleAccent ? ' ' : ''}
+            {copy.titleAccent && <span class="italic font-normal text-gold-ink">{copy.titleAccent}</span>}
+          </>
+        )}
       </h2>
-      {copy.explain && <p class="mt-5 text-base leading-relaxed text-ink-soft sm:text-lg">{copy.explain}</p>}
+      {copy.explainLead && (
+        <p class="mx-auto mt-5 max-w-4xl text-base leading-relaxed text-navy-950 sm:text-lg">
+          <span class="md:block md:whitespace-nowrap">{copy.explainLead}</span>
+          <span class="md:block">{copy.explainRest}</span>
+        </p>
+      )}
     </div>
 
     <div class="grid gap-8 md:grid-cols-3 lg:gap-10">

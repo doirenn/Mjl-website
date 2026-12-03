@@ -67,26 +67,31 @@ export const topBar = {
 export const hero = {
   eyebrow: 'A live transformation starting January 10th',
   season: 'Starts January 10, 2027',
-  titleLead: 'G.O.A.T 2027:',
+  titleLead: 'G.O.A.T. 2027:',
   titleAccent: 'You Were Never Meant to Be the Best-Kept Secret in the Room.',
   accentClass: 'text-3xl sm:text-4xl lg:text-5xl',
   intro: [
     {
-      text: "G.O.A.T. Your 2027 is a live transformation. When you join, you're not signing up for a course, you're stepping into an experience. G.O.A.T Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
+      text: "G.O.A.T. Your 2027 is a live transformation. When you join, you're not signing up for a course, you're stepping into an experience. G.O.A.T. Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
     },
   ],
   tagline: 'Not for a year. For the rest of your life.',
   programTagline: 'Make the Spotlight Find You',
   moods: [
-    { image: images.ownTheRoom, caption: 'Own the Room' },
-    { image: images.winterArc, caption: 'Winter Arc' },
-    { image: images.theCrown, caption: 'The Crown' },
+    { image: images.ownTheRoom, caption: 'G.O.A.T. 2027', href: checkoutLinks.goat.full },
+    { image: images.winterArc, caption: 'Next Level', href: checkoutLinks.spotlight.full },
+    { image: images.theCrown, caption: 'Legend', href: checkoutLinks.legend.full },
   ],
   cardKicker: '2027 IS YOUR YEAR',
   cardStatus: 'Presale Open',
-  cardTitle: 'G.O.A.T Your Greatest Year Ever',
-  cardBody:
-    'Presale runs through January 7, 2027 at 11:59 PM ET. On January 8 the price is $888.',
+  cardStart: 'Starts January 10, 2027 · 7 PM ET',
+  cardTitleLines: ['G.O.A.T.', 'Your Greatest Year Ever'],
+  cardTitle: 'G.O.A.T. Your Greatest Year Ever',
+  cardBodyLines: [
+    'Presale runs through January 7, 2027 at 11:59 PM ET.',
+    'Starting January 8, the price is $888.',
+  ],
+  cardBody: 'Presale runs through January 7, 2027 at 11:59 PM ET. Starting January 8, the price is $888.',
   priceLabel: 'Presale Investment',
   price: '$777',
   priceAfter: '$888 after',
@@ -94,7 +99,7 @@ export const hero = {
   payFull: '',
   plans: goatPlans,
   ...earlyBird,
-  cta: 'CLAIM MY G.O.A.T SEAT',
+  cta: 'CLAIM MY G.O.A.T. SEAT',
   checkoutUrl: checkoutLinks.goat.full,
   footnote: '25 seats. Kickoff January 10, 2027, 7 PM EST.',
   background: {
@@ -107,10 +112,11 @@ export const hero = {
 
 export const pillars = {
   eyebrow: 'Get excited',
-  titleLead: '2027. Greatest of all time. Here we go!',
-  titleAccent: '',
-  explain:
-    "Not only is 2027 the year of the goat, but G.O.A.T. means the greatest of all time. So it's the perfect launch to create the spotlight on you.",
+  titleLead: '2027 Greatest of all time.',
+  titleAccent: 'Here we go!',
+  titleBreak: true,
+  explainLead: 'Not only is 2027 the year of the goat, but G.O.A.T. means the greatest of all time.',
+  explainRest: "So it's the perfect launch to create the spotlight on you.",
   items: [
     {
       number: '01',
@@ -133,7 +139,7 @@ export const pillars = {
         'You\'re not lazy. You\'re not unlucky. And it isn\'t that it\'s "not your time."',
         'Somewhere along the way, a version of you was built to keep you safe. Your family shaped it. School graded it. Religion and society told it what to want and how loud it was allowed to be. And it did its job: it got you here.',
         "But safe means unseen. That version of you picks your words before you speak. It talks you out of the idea before anyone hears it. It shrinks you in every room. And it's so convincing, you think it's your personality.",
-        "Your brain defends that identity every single day, through every choice you make, because familiar feels safe, even when it's costing you everything. The good news is your brain can be rewired and your identity can be rebuilt. That's exactly what G.O.A.T does.",
+        "Your brain defends that identity every single day, through every choice you make, because familiar feels safe, even when it's costing you everything. The good news is your brain can be rewired and your identity can be rebuilt. That's exactly what G.O.A.T. does.",
       ],
       footer: 'Your brain can be rewired. Your identity can be rebuilt.',
       image: images.pillarOpportunities,
@@ -156,43 +162,56 @@ export const pillars = {
 };
 
 export const about = {
-  eyebrow: 'Why G.O.A.T',
-  title: "Why G.O.A.T is different from every experience you've tried",
+  eyebrow: 'Why G.O.A.T.',
+  title: "Why G.O.A.T. is different from every experience you've tried",
   quote:
-    'Most transformation programs give you a pep talk and a planner. G.O.A.T puts together what nobody else puts in one room.',
+    'Most transformation programs give you a pep talk and a planner. G.O.A.T. puts together what nobody else puts in one room.',
   facts: [
     { label: 'Neuroscience', title: 'Identity', detail: 'So the change actually sticks' },
     { label: '2027', title: 'An 11 year', detail: 'A master number year' },
     { label: 'With me', title: 'Four months', detail: 'Private group chat' },
     { label: 'The room', title: 'Only 25', detail: 'You will be seen' },
   ],
+  markStrong: true,
   paragraphs: [
     [
       {
-        text: 'Most transformation programs give you a pep talk and a planner. G.O.A.T puts together what nobody else puts in one room:',
-      },
-    ],
-    [{ text: 'The neuroscience of identity, so the change actually sticks.' }],
-    [
-      {
-        text: 'Your 2027 astrology and numerology, so you know exactly where your year wants you to grow. 2027 is an 11, a master number year.',
+        text: 'Most transformation programs give you a pep talk and a planner. G.O.A.T. puts together what nobody else puts in one room:',
       },
     ],
     [
-      {
-        text: "Techniques you won't find anywhere else: contracts with the universe, warding your name, the Alter Ego Codex, and more.",
-      },
+      { text: 'The ' },
+      { text: 'neuroscience of identity', tone: 'strong' },
+      { text: ', so the change actually sticks.' },
     ],
     [
-      {
-        text: 'Four months in a private group chat with me. Not a replay library. Me, in your pocket, while you actually do it.',
-      },
+      { text: 'Your ' },
+      { text: '2027 astrology and numerology', tone: 'strong' },
+      { text: ', so you know exactly where your year wants you to grow. 2027 is ' },
+      { text: 'an 11, a master number year', tone: 'strong' },
+      { text: '.' },
     ],
-    [{ text: 'We come back in April, right when most people quit on their goals.' }],
-    [{ text: 'Only 25 people. You will be seen.' }],
+    [
+      { text: "Techniques you won't find anywhere else: " },
+      { text: 'contracts with the universe', tone: 'strong' },
+      { text: ', ' },
+      { text: 'warding your name', tone: 'strong' },
+      { text: ', ' },
+      { text: 'the Alter Ego Codex', tone: 'strong' },
+      { text: ', and more.' },
+    ],
+    [
+      { text: 'Four months in a private group chat with me', tone: 'strong' },
+      { text: '. Not a replay library. Me, in your pocket, while you actually do it.' },
+    ],
+    [
+      { text: 'We come back in ' },
+      { text: 'April', tone: 'strong' },
+      { text: ', right when most people quit on their goals.' },
+    ],
   ],
   close: 'Only 25 people. You will be seen.',
-  cta: 'CLAIM MY G.O.A.T SEAT',
+  cta: 'CLAIM MY G.O.A.T. SEAT',
   checkoutUrl: checkoutLinks.goat.full,
 };
 
@@ -201,16 +220,16 @@ export const michelle = {
   captionKicker: 'Your guide',
   name: 'Michelle J. Lamont',
   image: images.michelle,
-  lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a professional speaker, transformation coach, an author, dog mom, and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 5% podcast, digital streaming and on YouTube.",
+  lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a professional speaker, transformation coach, an author, dog mom, and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
   paragraphs: [],
   quote: 'Get ready, because this live experience is about to revolutionize the way that you show up in life.',
 };
 
 export const curriculum = {
   eyebrow: 'The curriculum',
-  title: 'The G.O.A.T Journey',
+  title: 'The G.O.A.T. Journey',
   intro:
-    'January, February, March, April. All live classes are Tuesdays and Thursdays at 7 PM ET, except Saturday, February 6.',
+    'January, February, March, April.\nAll live classes are Tuesdays and Thursdays at 7 PM ET, except Saturday, February 6.',
   chapters: [
     {
       number: '00',
@@ -218,55 +237,80 @@ export const curriculum = {
       title: 'Sunday, January 10',
       aside: '7 PM EST',
       detail:
-        'Meet your G.O.A.T group, get your accountability buddy, and step into the private group chat. Kickoff is Sunday, January 10, 2027 at 7:00 PM EST.',
+        'Meet your G.O.A.T. group, get your accountability buddy, and step into the private group chat. Kickoff is Sunday, January 10, 2027 at 7:00 PM EST.',
     },
     {
       number: '01',
       label: 'Week One',
       title: 'The Old Self Autopsy',
       aside: 'January 12 and 14',
-      detail:
-        "Find out exactly how your old identity has been protecting itself, trace where every belief came from, map the life you actually want, and hold a funeral for the version of you that's done. Techniques: The Defense Audit. The Inheritance Map. The Survival Proof. The Dream Blueprint. The Ordinary Wednesday Test. The Neural Rewiring Protocol. The Character Funeral.",
+      summary:
+        "Find out exactly how your old identity has been protecting itself, trace where every belief came from, map the life you actually want, and hold a funeral for the version of you that's done.",
+      techniques: [
+        'The Defense Audit',
+        'The Inheritance Map',
+        'The Survival Proof',
+        'The Dream Blueprint',
+        'The Ordinary Wednesday Test',
+        'The Neural Rewiring Protocol',
+        'The Character Funeral',
+      ],
     },
     {
       number: '02',
       label: 'Week Two',
-      title: 'Name Your G.O.A.T',
+      title: 'Name Your G.O.A.T.',
       aside: 'January 19 and 21',
-      detail:
-        'Meet the highest version of you, give it a name, and write the laws it lives by. Decode your 2027 numerology and the area of life your year activates. Techniques: The Alter Ego Codex. The G.O.A.T Constitution. The Master Year Code. The Profection Map. The Character Resonance Scan. Mirror Imprinting.',
+      summary:
+        'Meet the highest version of you, give it a name, and write the laws it lives by. Decode your 2027 numerology and the area of life your year activates.',
+      techniques: [
+        'The Alter Ego Codex',
+        'The G.O.A.T. Constitution',
+        'The Master Year Code',
+        'The Profection Map',
+        'The Character Resonance Scan',
+        'Mirror Imprinting',
+      ],
     },
     {
       number: '03',
       label: 'Week Three',
       title: 'Ward and Contract',
       aside: 'January 26 and 28',
-      detail:
-        'Stop begging the universe and start making deals with it. Every practice runs on joy, not need. Techniques: Universal Contracts. The Name Ward. Portal Timing. Quantum State Scripts. Frequency Games.',
+      summary: 'Stop begging the universe and start making deals with it. Every practice runs on joy, not need.',
+      techniques: ['Universal Contracts', 'The Name Ward', 'Portal Timing', 'Quantum State Scripts', 'Frequency Games'],
     },
     {
       number: '04',
       label: 'Week Four',
-      title: 'Take Up Space and The G.O.A.T Gate',
+      title: 'Take Up Space and The G.O.A.T. Gate',
       aside: 'February 2 and 6',
-      detail:
-        'Learn the formula for making luck find you and how to own any room. Then on Lunar New Year, the first day of the Year of the Goat, we cross over together. Techniques: Luck Surface Expansion (L = D × T). The Room Command Method. Spotlight Conditioning. The G.O.A.T Gate Ceremony.',
+      summary:
+        'Learn the formula for making luck find you and how to own any room. Then on Lunar New Year, the first day of the Year of the Goat, we cross over together.',
+      techniques: [
+        'Luck Surface Expansion (L = D × T)',
+        'The Room Command Method',
+        'Spotlight Conditioning',
+        'The G.O.A.T. Gate Ceremony',
+      ],
     },
     {
       number: '05',
       label: 'Live It',
       title: 'February and March',
       aside: 'Recorded lessons',
-      detail:
-        'Recorded video and audio lessons, a workbook each month, and me in the group chat while you put it all to work in real life. Techniques: Goal Ignition. The Expansion Filter. Unreasonable Belief Training.',
+      summary:
+        'Recorded video and audio lessons, a workbook each month, and me in the group chat while you put it all to work in real life.',
+      techniques: ['Goal Ignition', 'The Expansion Filter', 'Unreasonable Belief Training'],
     },
     {
       number: '06',
       label: 'April',
       title: 'Problem to Pipeline',
       aside: 'April 6, 8, 13, 15',
-      detail:
-        'While everyone else has quit, you come back. Turn every setback into fuel, speak your future in your own name, and step fully into your G.O.A.T. Techniques: The Emotion Decoder. Name Command. Pipeline Conversion. The Coronation.',
+      summary:
+        'While everyone else has quit, you come back. Turn every setback into fuel, speak your future in your own name, and step fully into your G.O.A.T.',
+      techniques: ['The Emotion Decoder', 'Name Command', 'Pipeline Conversion', 'The Coronation'],
     },
   ],
 };
@@ -276,7 +320,7 @@ const got = (strong: string, rest: string) => ({ strong, rest });
 export const tiers = {
   eyebrow: 'Enrollment options',
   title: 'Claim your seat',
-  intro: 'Want to go further? G.O.A.T starts your transformation. These two options keep you in it all year.',
+  intro: 'Want to go further? G.O.A.T. starts your transformation.\nThese two options keep you in it all year.',
   items: [
     {
       id: 'tier1',
@@ -285,7 +329,7 @@ export const tiers = {
       featured: true,
       badge: 'Only 25 seats',
       level: 'Level 01',
-      title: 'G.O.A.T Your Greatest Year Ever',
+      title: 'G.O.A.T. Your Greatest Year Ever',
       price: '$777',
       priceSuffix: 'presale',
       struck: '$888',
@@ -297,10 +341,10 @@ export const tiers = {
         got('', '2 recorded video lessons and 3 recorded audio lessons'),
         got('', '4 workbooks, one for each month from January through April'),
         got('', 'Four months in a private group chat with me, January through April.'),
-        got('', 'An accountability buddy from your G.O.A.T group'),
+        got('', 'An accountability buddy from your G.O.A.T. group'),
       ],
       ...earlyBird,
-      cta: 'CLAIM MY G.O.A.T SEAT',
+      cta: 'CLAIM MY G.O.A.T. SEAT',
     },
     {
       id: 'tier2',
@@ -317,6 +361,7 @@ export const tiers = {
       plans: spotlightPlans,
       checkoutUrl: checkoutLinks.spotlight.full,
       inclusions: [
+        got('Everything in G.O.A.T., plus:', ''),
         got('The Spotlight Circle.', ' A quarterly group coaching day with me, four times a year, February through December.'),
         got('The Signal Check.', ' A private 30-minute check-in with me every quarter.'),
         got('The Inner Circle.', ' A small circle capped at 10 people, the same faces all year.'),
@@ -340,6 +385,7 @@ export const tiers = {
       plans: legendPlans,
       checkoutUrl: checkoutLinks.legend.full,
       inclusions: [
+        got('Everything in G.O.A.T., plus:', ''),
         got('Legend Sessions.', ' Two private sessions with me each month for 12 months: one for 45 minutes or an hour (a good one), and one for 30 minutes (a touchstone).'),
         got('The Legend Review.', ' Every quarter we look at your results and raise the target.'),
         got('Legend Mastermind Circle.', ' Our four of us meet quarterly, February through December, to expand and grow your focus.'),
@@ -360,11 +406,11 @@ export const schedule = {
   title: 'The schedule',
   timeNote: [{ text: 'Live classes are at 7 PM ET.' }],
   kickoffBadge: '7 PM EST',
-  gateTitle: 'Tuesday, February 2 & Saturday, February 6 \u2014 The G.O.A.T Gate',
-  gateEmphasis: 'The G.O.A.T Gate',
+  gateTitle: 'Tuesday, February 2 & Saturday, February 6 \u2014 The G.O.A.T. Gate',
+  gateEmphasis: 'The G.O.A.T. Gate',
   gateTime: '',
   gateBody:
-    'The G.O.A.T Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4.',
+    'The G.O.A.T. Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4.',
   integrationTitle: 'Recorded video and audio lessons, plus a workbook each month',
   integrationBody:
     'Recorded video and audio lessons, a workbook each month, and the group chat while you put it all to work in real life.',
@@ -373,7 +419,7 @@ export const schedule = {
   notes: [
     { label: 'Private group chat:', text: ' January through April.' },
     {
-      label: 'After G.O.A.T:',
+      label: 'After G.O.A.T.:',
       text: ' Next Level keeps a quarterly Spotlight Circle (one day, four times a year) and a private 30-minute check-in every quarter, February through December. Legend includes two private sessions each month, the Legend Mastermind Circle quarterly, private Voxer, and a two-day intensive (frequency to confirm). 10 Next Level seats. 4 Legend seats.',
     },
   ],
@@ -386,7 +432,7 @@ export const faq = {
     {
       question: 'Is this the same as MMA?',
       answer:
-        'No. MMA is where you get 1% better every week in community. G.O.A.T is a small, private, four-month transformation with me. Different room, different depth.',
+        'No. MMA is where you get 1% better every week in community. G.O.A.T. is a small, private, four-month transformation with me. Different room, different depth.',
     },
     {
       question: "What if I can't make a class live?",
@@ -417,15 +463,15 @@ export const faq = {
 
 export const finalCta = {
   eyebrow: '2027 is your year',
-  title: 'Two versions of you will walk into 2027.',
-  lead: 'Your G.O.A.T year starts January 10.',
+  title: 'Two versions of you\nwill walk into 2027.',
+  lead: 'Your G.O.A.T. year starts January 10.',
   presale:
     'One waits for permission. One takes up space. Only one of them gets the life you keep picturing. Presale is $777, or 6 payments of $129.50, through January 7, 2027 at 11:59 PM ET. Then the price goes up to $888.',
   bonusLabel: '',
   bonusBody: '',
   quote: 'Everything is always working out for you.',
   quoteName: 'Michelle J. Lamont',
-  cta: 'CLAIM MY G.O.A.T SEAT',
+  cta: 'CLAIM MY G.O.A.T. SEAT',
   checkoutUrl: checkoutLinks.goat.full,
   refunds: '',
 };

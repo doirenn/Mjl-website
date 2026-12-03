@@ -21,7 +21,11 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
     <div class="mx-auto mb-16 max-w-2xl text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">{copy.eyebrow}</p>
       <h2 id="tiers-title" class="mt-3 font-serif text-4xl font-medium text-ivory sm:text-5xl lg:text-6xl">{copy.title}</h2>
-      <p class="mt-3 text-base text-ivory sm:text-lg">{copy.intro}</p>
+      <p class="mt-3 text-base text-ivory sm:text-lg">
+        {copy.intro.split('\n').map((line) => (
+          <span class="block text-balance sm:whitespace-nowrap">{line}</span>
+        ))}
+      </p>
     </div>
 
     <div class="grid items-stretch gap-8 pt-4 lg:grid-cols-3">
@@ -32,7 +36,7 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
             <article
               id={tier.anchor}
               class:list={[
-                'relative flex scroll-mt-28 flex-col justify-between rounded-2xl p-8 sm:p-9',
+                'relative flex h-full scroll-mt-28 flex-col justify-between rounded-2xl p-8 sm:p-9',
                 dark
                   ? 'border-2 border-gold-500 bg-navy-950 text-ivory shadow-card'
                   : 'border border-gold-500/30 bg-ivory text-ink shadow-card',
@@ -105,32 +109,34 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
                 )}
               </div>
 
-              {tier.plans && tier.plans.length > 0 && (
-                <label class="mt-6 block" for={`${tier.id}-pay`}>
-                  <span class:list={['mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
-                    Choose your payment option
-                  </span>
-                  <select
-                    id={`${tier.id}-pay`}
-                    data-pay-select
-                    data-pay-target={`${tier.id}-cta`}
-                    class="min-h-12 w-full rounded-xl border border-gold-500/70 bg-cream px-3.5 py-3 text-base text-navy-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
-                  >
-                    {tier.plans.map((plan) => (
-                      <option value={plan.url}>{plan.label}</option>
-                    ))}
-                  </select>
-                </label>
-              )}
+              <div class="mt-8">
+                {tier.plans && tier.plans.length > 0 && (
+                  <label class="mb-4 block" for={`${tier.id}-pay`}>
+                    <span class:list={['mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
+                      Choose your payment option
+                    </span>
+                    <select
+                      id={`${tier.id}-pay`}
+                      data-pay-select
+                      data-pay-target={`${tier.id}-cta`}
+                      class="min-h-12 w-full rounded-xl border border-gold-500/70 bg-cream px-3.5 py-3 text-base text-navy-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500"
+                    >
+                      {tier.plans.map((plan) => (
+                        <option value={plan.url}>{plan.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
 
-              <CtaLink
-                id={`${tier.id}-cta`}
-                href={tier.plans?.[0]?.url ?? tier.checkoutUrl}
-                variant={dark ? 'gold' : tier.featured ? 'gold' : 'outline'}
-                class="mt-8 w-full"
-              >
-                {tier.cta}
-              </CtaLink>
+                <CtaLink
+                  id={`${tier.id}-cta`}
+                  href={tier.plans?.[0]?.url ?? tier.checkoutUrl}
+                  variant={dark ? 'gold' : tier.featured ? 'gold' : 'outline'}
+                  class="w-full"
+                >
+                  {tier.cta}
+                </CtaLink>
+              </div>
             </article>
           );
         })

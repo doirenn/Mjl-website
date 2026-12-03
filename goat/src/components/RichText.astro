@@ -5,10 +5,15 @@ interface Props {
   parts: Inline[];
   class?: string;
   surface?: 'light' | 'dark';
+  mark?: boolean;
 }
 
-const { parts, class: className = '', surface = 'light' } = Astro.props;
-const strongClass = surface === 'dark' ? 'font-semibold text-gold-300' : 'font-semibold text-gold-ink';
+const { parts, class: className = '', surface = 'light', mark = false } = Astro.props;
+const strongClass = mark
+  ? 'rounded-sm bg-gold-300/45 px-1 font-semibold text-navy-950'
+  : surface === 'dark'
+    ? 'font-semibold text-gold-300'
+    : 'font-semibold text-gold-ink';
 const italicClass =
   surface === 'dark'
     ? 'font-serif text-xl italic text-gold-300'
