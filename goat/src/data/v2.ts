@@ -58,7 +58,7 @@ const shot = (file: string, alt: string) => ({
 
 const earlyBird = {
   bonusLabel: 'Early-Bird Bonus',
-  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle.',
+  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. ($111 Value)',
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
@@ -387,13 +387,13 @@ export const tiers = {
       checkoutUrl: checkoutLinks.spotlight.full,
       inclusions: [
         got('Everything in G.O.A.T., plus:', ''),
-        got('', 'You will be in a 10-person private group with 4 one-on-one sessions with Michelle in 2027.'),
         got('The Spotlight Circle.', ' A quarterly group coaching day with me, four times a year, February through December.'),
         got('The Signal Check.', ' A private 30-minute check-in with me every quarter.'),
         got('The Inner Circle.', ' A small circle capped at 10 people, the same faces all year.'),
       ],
       bonusLabel: '',
       bonusBody: '',
+      bonusHighlight: 'You will be in a 10-person private group with 4 one-on-one sessions with Michelle in 2027.',
       cta: 'CLAIM MY NEXT LEVEL SEAT',
     },
     {
@@ -492,7 +492,7 @@ export const finalCta = {
   title: 'Two versions of you\nwill walk into 2027.',
   lead: 'Your G.O.A.T. year starts January 10.',
   presale:
-    'One waits for permission. One takes up space and is ready to G.O.A.T. their year. Presale is $777, or 6 payments of $129.50, through January 7, 2027 at 11:59 PM ET. Then the price goes up to $888.',
+    'One waits for permission. One takes up space and is ready to G.O.A.T. their year. Presale is $777, or 6 payments of $129.',
   bonusLabel: '',
   bonusBody: '',
   quote: 'Everything is always working out for you.',

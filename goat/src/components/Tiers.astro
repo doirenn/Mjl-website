@@ -36,7 +36,7 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
             <article
               id={tier.anchor}
               class:list={[
-                'relative flex h-full scroll-mt-28 flex-col justify-between rounded-2xl p-8 sm:p-9',
+                'relative flex scroll-mt-28 flex-col rounded-2xl p-8 sm:p-9 lg:h-full',
                 dark
                   ? 'border-2 border-gold-500 bg-navy-950 text-ivory shadow-card'
                   : 'border border-gold-500/30 bg-ivory text-ink shadow-card',
@@ -54,7 +54,7 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
                 </p>
               )}
 
-              <div>
+              <div class="lg:flex-1">
                 <p class:list={['mt-2 block text-xs font-semibold uppercase tracking-[0.18em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
                   {tier.level}
                 </p>
@@ -89,7 +89,7 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
                   ))}
                 </ul>
 
-                {tier.bonusHighlight ? (
+                {tier.bonusHighlight && tier.bonusLabel ? (
                   <div class="mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.bonusLabel}
@@ -109,7 +109,12 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
                 )}
               </div>
 
-              <div class="mt-8">
+              <div class="mt-6">
+                {tier.bonusHighlight && !tier.bonusLabel && (
+                  <div class="mb-4 rounded-xl border border-gold-500 bg-cream p-4 text-sm font-semibold leading-relaxed text-navy-950">
+                    {tier.bonusHighlight}
+                  </div>
+                )}
                 {tier.plans && tier.plans.length > 0 && (
                   <label class="mb-4 block" for={`${tier.id}-pay`}>
                     <span class:list={['mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
