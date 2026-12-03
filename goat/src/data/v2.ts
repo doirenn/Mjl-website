@@ -58,7 +58,7 @@ const shot = (file: string, alt: string) => ({
 
 const earlyBird = {
   bonusLabel: 'Early-Bird Bonus',
-  bonusBody: 'The first 10 people to enroll get a free 1:1 session with Michelle.',
+  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle.',
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
