@@ -14,7 +14,7 @@ const copy = Astro.props.data ?? michelle;
   <div class="shell grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
     <div class="lg:col-span-5">
       <figure class="overflow-hidden rounded-2xl border-2 border-gold-500 shadow-card">
-        <ImageSlot image={copy.image} class="aspect-[4/5]" />
+        <ImageSlot image={copy.image} position={'imagePosition' in copy && copy.imagePosition === 'top' ? 'top' : 'center'} class="aspect-[4/5]" />
         <figcaption class="border-t border-gold-300/50 bg-navy-950 px-6 py-4">
           <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-300">{copy.captionKicker}</span>
           <span class="font-serif text-2xl text-ivory">{copy.name}</span>

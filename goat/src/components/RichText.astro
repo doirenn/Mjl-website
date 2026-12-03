@@ -10,7 +10,7 @@ interface Props {
 
 const { parts, class: className = '', surface = 'light', mark = false } = Astro.props;
 const strongClass = mark
-  ? 'rounded-sm bg-gold-300/45 px-1 font-semibold text-navy-950'
+  ? 'font-semibold text-navy-950'
   : surface === 'dark'
     ? 'font-semibold text-gold-300'
     : 'font-semibold text-gold-ink';

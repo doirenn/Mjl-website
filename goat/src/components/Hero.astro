@@ -65,7 +65,11 @@ const backgroundReady = imageIsReady(copy.background);
               const href = 'href' in mood ? String(mood.href || '') : '';
               const figure = (
                 <>
-                  <ImageSlot image={mood.image} priority class="min-h-32 rounded-xl border border-gold-300/30 sm:aspect-[4/3] sm:min-h-0" />
+                  <ImageSlot
+                    image={mood.image}
+                    priority
+                    class={href ? 'aspect-video rounded-xl border border-gold-300/30' : 'min-h-32 rounded-xl border border-gold-300/30 sm:aspect-[4/3] sm:min-h-0'}
+                  />
                   <span class:list={['block text-[10px] font-medium uppercase tracking-[0.16em] text-gold-300 sm:text-xs', href ? 'text-center underline decoration-gold-300/80 underline-offset-4' : '']}>
                     {mood.caption}
                     {href && (

@@ -48,6 +48,14 @@ const legendPlans = [
   pay('18 monthly payments of $308.61', checkoutLinks.legend.eighteen),
 ];
 
+const shot = (file: string, alt: string) => ({
+  src: `/images/v2/${file}`,
+  suggestedSrc: `/images/v2/${file}`,
+  alt,
+  placeholder: alt,
+  sourceUrl: '',
+});
+
 const earlyBird = {
   bonusLabel: 'Early-Bird Bonus',
   bonusBody: 'The first 10 people to enroll get a free 1:1 session with Michelle.',
@@ -78,9 +86,21 @@ export const hero = {
   tagline: 'Not for a year. For the rest of your life.',
   programTagline: 'Make the Spotlight Find You',
   moods: [
-    { image: images.ownTheRoom, caption: 'G.O.A.T. 2027', href: checkoutLinks.goat.full },
-    { image: images.winterArc, caption: 'Next Level', href: checkoutLinks.spotlight.full },
-    { image: images.theCrown, caption: 'Legend', href: checkoutLinks.legend.full },
+    {
+      image: shot('hero-card-goat.webp', 'Michelle on the beach in a blue dress, arm raised, with the words G.O.A.T. Your 2027'),
+      caption: 'G.O.A.T. 2027',
+      href: checkoutLinks.goat.full,
+    },
+    {
+      image: shot('hero-card-next-level.webp', 'Michelle on the beach in a blue dress, with the words Next Level'),
+      caption: 'Next Level',
+      href: checkoutLinks.spotlight.full,
+    },
+    {
+      image: shot('hero-card-legend.webp', 'Michelle in a blue dress beside a gold mirror on the beach, with the word Legend'),
+      caption: 'Legend',
+      href: checkoutLinks.legend.full,
+    },
   ],
   cardKicker: '2027 IS YOUR YEAR',
   cardStatus: 'Presale Open',
@@ -130,7 +150,8 @@ export const pillars = {
         "You're doing everything right and still waiting for your life to start.",
       ],
       footer: 'If you nodded even once, keep reading. This was built for you.',
-      image: images.pillarSpotlight,
+      image: shot('card01-latina-mic.webp', 'A Latina woman speaking into a microphone, with the words Be honest. Does this sound like you?'),
+      imageFit: 'contain' as const,
     },
     {
       number: '02',
@@ -142,7 +163,8 @@ export const pillars = {
         "Your brain defends that identity every single day, through every choice you make, because familiar feels safe, even when it's costing you everything. The good news is your brain can be rewired and your identity can be rebuilt. That's exactly what G.O.A.T. does.",
       ],
       footer: 'Your brain can be rewired. Your identity can be rebuilt.',
-      image: images.pillarOpportunities,
+      image: shot('card02-grupal-brindis.webp', 'A group toasting together, with the words It is not your fault. But it is your move.'),
+      imageFit: 'contain' as const,
     },
     {
       number: '03',
@@ -156,7 +178,8 @@ export const pillars = {
         'People say your name, and it means something.',
       ],
       footer: "This isn't a plan for 2027. It's who you'll be for the rest of your life.",
-      image: images.pillarGreatest,
+      image: shot('card03-black-woman-stage.webp', 'A Black woman on stage, with the words Picture who you are by April.'),
+      imageFit: 'contain' as const,
     },
   ],
 };
@@ -219,7 +242,8 @@ export const michelle = {
   eyebrow: "Who's guiding you",
   captionKicker: 'Your guide',
   name: 'Michelle J. Lamont',
-  image: images.michelle,
+  image: shot('meet-michelle-arm-up.webp', 'Michelle J. Lamont on the beach in a blue dress, one arm raised in the sunlight'),
+  imagePosition: 'top' as const,
   lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a professional speaker, transformation coach, an author, dog mom, and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
   paragraphs: [],
   quote: 'Get ready, because this live experience is about to revolutionize the way that you show up in life.',
@@ -393,9 +417,9 @@ export const tiers = {
         got('', 'A two-day intensive retreat with Michelle. (Frequency to confirm: twice a year or quarterly.)'),
         got('Four Seats Only.', ' Only 4 seats.'),
       ],
-      bonusLabel: 'Welcome Zoom',
+      bonusLabel: 'Welcome One-on-One',
       bonusBody: '',
-      bonusHighlight: 'Instant one-on-one, one-hour welcome Zoom with Michelle. Nobody else gets that.',
+      bonusHighlight: 'Your private, one-hour welcome Zoom with Michelle, booked the moment you join. Reserved only for Legend.',
       cta: 'CLAIM MY LEGEND SEAT',
     },
   ],
