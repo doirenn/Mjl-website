@@ -10,6 +10,7 @@ type PayOption = { label: string; url: string };
 type HeroCopy = typeof hero & {
   plans?: PayOption[];
   bonusHighlight?: string;
+  backgroundClass?: string;
 };
 
 interface Props {
@@ -28,7 +29,7 @@ const backgroundReady = imageIsReady(copy.background);
       <img
         src={copy.background.src}
         alt=""
-        class="absolute inset-0 h-full w-full object-cover opacity-25"
+        class:list={['absolute inset-0 h-full w-full object-cover opacity-25', copy.backgroundClass]}
         decoding="async"
       />
     )

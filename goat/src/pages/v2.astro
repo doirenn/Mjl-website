@@ -102,6 +102,16 @@ import {
 </BaseLayout>
 
 <style is:global>
+  .v2-hero-bg {
+    object-position: 68% center;
+  }
+
+  @media (min-width: 1024px) {
+    .v2-hero-bg {
+      object-position: right center;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html.v2-motion-on .v2-motion section {
       opacity: 0;

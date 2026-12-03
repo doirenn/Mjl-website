@@ -98,7 +98,12 @@ export const hero = {
   cta: 'CLAIM MY G.O.A.T SEAT',
   checkoutUrl: checkoutLinks.goat.full,
   footnote: '25 seats. Kickoff January 10, 2027, 7 PM EST.',
-  background: images.heroBackground,
+  background: {
+    ...images.heroBackground,
+    src: '/images/hero-green.webp',
+    suggestedSrc: '/images/hero-green.webp',
+  },
+  backgroundClass: 'v2-hero-bg',
 };
 
 export const pillars = {
