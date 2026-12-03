@@ -1,34 +1,35 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
-      "destination": "/v2"
+      "source": "/v2",
+      "destination": "/",
+      "permanent": true
     },
+    {
+      "source": "/v2/",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     {
       "source": "/robots.txt",
       "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
       "destination": "/robots-official.txt"
     }
   ],
-  "redirects": [
-    {
-      "source": "/v2",
-      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/v2/",
-      "has": [{ "type": "host", "value": "goat.michellejlamont.com" }],
-      "destination": "/",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "(.*)\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/original",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/original/",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
