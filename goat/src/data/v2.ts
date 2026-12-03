@@ -245,7 +245,7 @@ export const michelle = {
   name: 'Michelle J. Lamont',
   image: shot('meet-michelle-arm-up.webp', 'Michelle J. Lamont on the beach in a blue dress, one arm raised in the sunlight'),
   imagePosition: 'top' as const,
-  lead: "I'm Michelle J. Lamont. In 2021 I started over from zero: new city, no family, no connections. Today I'm a professional speaker, transformation coach, an author, dog mom, and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
+  lead: "I'm Michelle J. Lamont. I'm a professional speaker, transformation coach, an author, dog mom, creator of the Manifesting Miracles Academy and the host of award-winning Manifesting Miracles, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
   paragraphs: [],
   quote: 'Get ready, because this live experience is about to revolutionize the way that you show up in life.',
 };
@@ -411,7 +411,7 @@ export const tiers = {
       checkoutUrl: checkoutLinks.legend.full,
       inclusions: [
         got('Everything in G.O.A.T., plus:', ''),
-        got('Legend Sessions.', ' Two private sessions with me each month for 12 months: one for 45 minutes or an hour (a good one), and one for 30 minutes (a touchstone).'),
+        got('Legend Sessions.', ' Two private sessions with me each month for 12 months: One Deep Dive (up to an hour), and one for 30 minutes (a touchstone).'),
         got('The Legend Review.', ' Every quarter we look at your results and raise the target.'),
         got('Legend Mastermind Circle.', ' Our four of us meet quarterly, February through December, to expand and grow your focus.'),
         got('Private one-on-one Voxer communication (private chat).', ''),
@@ -469,7 +469,7 @@ export const faq = {
     },
     {
       question: 'Is it too late for me to start over?',
-      answer: "I started over from zero in 2021. It's not too late for you.",
+      answer: "It's not too late for you.",
     },
     {
       question: 'What if I fall off?',
@@ -491,7 +491,7 @@ export const finalCta = {
   title: 'Two versions of you\nwill walk into 2027.',
   lead: 'Your G.O.A.T. year starts January 10.',
   presale:
-    'One waits for permission. One takes up space. Only one of them gets the life you keep picturing. Presale is $777, or 6 payments of $129.50, through January 7, 2027 at 11:59 PM ET. Then the price goes up to $888.',
+    'One waits for permission. One takes up space and is ready to G.O.A.T. their year. Presale is $777, or 6 payments of $129.50, through January 7, 2027 at 11:59 PM ET. Then the price goes up to $888.',
   bonusLabel: '',
   bonusBody: '',
   quote: 'Everything is always working out for you.',
