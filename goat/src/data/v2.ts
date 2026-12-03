@@ -10,9 +10,9 @@ const href = '#';
  */
 export const checkoutLinks = {
   goat: {
-    full: '#', // Pay in full $777
-    three: '#', // 3 monthly payments of $259
-    six: '#', // 6 monthly payments of $129.50
+    full: 'https://manifestingmiracles.thinkific.com/enroll/3949598?price_id=4926493', // Pay in full $777
+    three: 'https://manifestingmiracles.thinkific.com/enroll/3949598?price_id=4926496', // 3 monthly payments of $259
+    six: 'https://manifestingmiracles.thinkific.com/enroll/3949598?price_id=4926495', // 6 monthly payments of $129.50
   },
   spotlight: {
     full: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942291', // Pay in full $2,222
