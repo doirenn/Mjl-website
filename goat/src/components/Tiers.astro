@@ -7,6 +7,11 @@ type PayOption = { label: string; url: string };
 type TierItem = (typeof tiers.items)[number] & {
   plans?: PayOption[];
   bonusHighlight?: string;
+  earlyBirdBox?: {
+    bonusLabel: string;
+    bonusBody: string;
+    bonusHighlight: string;
+  };
 };
 
 interface Props {
@@ -36,7 +41,8 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
             <article
               id={tier.anchor}
               class:list={[
-                'relative flex scroll-mt-28 flex-col rounded-2xl p-8 sm:p-9 lg:h-full',
+                'relative flex scroll-mt-28 flex-col rounded-2xl p-8 sm:p-9',
+                tier.earlyBirdBox ? 'self-start' : 'lg:h-full',
                 dark
                   ? 'border-2 border-gold-500 bg-navy-950 text-ivory shadow-card'
                   : 'border border-gold-500/30 bg-ivory text-ink shadow-card',
@@ -54,7 +60,7 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
                 </p>
               )}
 
-              <div class="lg:flex-1">
+              <div class:list={[!tier.earlyBirdBox && 'lg:flex-1']}>
                 <p class:list={['mt-2 block text-xs font-semibold uppercase tracking-[0.18em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
                   {tier.level}
                 </p>
@@ -109,7 +115,18 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & { item
                 )}
               </div>
 
-              <div class="mt-6">
+              <div class:list={[!tier.earlyBirdBox && 'mt-6']}>
+                {tier.earlyBirdBox && (
+                  <div class="mb-4 mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
+                    <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
+                      {tier.earlyBirdBox.bonusLabel}
+                    </p>
+                    {tier.earlyBirdBox.bonusBody && <p class="mt-3 text-sm leading-relaxed">{tier.earlyBirdBox.bonusBody}</p>}
+                    <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed">
+                      {tier.earlyBirdBox.bonusHighlight}
+                    </p>
+                  </div>
+                )}
                 {tier.bonusHighlight && !tier.bonusLabel && (
                   <div class="mb-4 rounded-xl border border-gold-500 bg-cream p-4 text-sm font-semibold leading-relaxed text-navy-950">
                     {tier.bonusHighlight}

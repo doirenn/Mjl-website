@@ -393,6 +393,7 @@ export const tiers = {
       ],
       bonusLabel: '',
       bonusBody: '',
+      earlyBirdBox: earlyBird,
       bonusHighlight: 'You will be in a 10-person private group with 4 one-on-one sessions with Michelle in 2027.',
       cta: 'CLAIM MY NEXT LEVEL SEAT',
     },
