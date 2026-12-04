@@ -1,0 +1,93 @@
+---
+import { pillars } from '../data/goat';
+import ImageSlot from './ImageSlot.astro';
+
+type PillarItem = Omit<(typeof pillars.items)[number], 'body'> & {
+  body: string | string[];
+  imageFit?: 'cover' | 'contain';
+};
+
+interface Props {
+  data?: Omit<typeof pillars, 'items'> & {
+    items: PillarItem[];
+    explain?: string;
+    explainLead?: string;
+    explainRest?: string;
+    titleBreak?: boolean;
+    hideNumbers?: boolean;
+  };
+}
+
+const copy = (Astro.props.data ?? pillars) as Omit<typeof pillars, 'items'> & {
+  items: PillarItem[];
+  explain?: string;
+  explainLead?: string;
+  explainRest?: string;
+  titleBreak?: boolean;
+  hideNumbers?: boolean;
+};
+---
+
+<section class="border-b border-gold-500/20 bg-ivory py-20 text-ink sm:py-28" aria-labelledby="pillars-title">
+  <div class="shell">
+    <div class="mx-auto mb-16 max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{copy.eyebrow}</p>
+      <h2 id="pillars-title" class="mt-3 text-balance font-serif text-4xl font-medium text-navy-950 sm:text-5xl">
+        {copy.titleBreak ? (
+          <>
+            <span class="block">{copy.titleLead}</span>
+            <span class="mt-1 block whitespace-nowrap italic font-normal text-gold-ink">{copy.titleAccent}</span>
+          </>
+        ) : (
+          <>
+            {copy.titleLead}{copy.titleAccent ? ' ' : ''}
+            {copy.titleAccent && <span class="italic font-normal text-gold-ink">{copy.titleAccent}</span>}
+          </>
+        )}
+      </h2>
+      {copy.explainLead && (
+        <p class="mx-auto mt-5 max-w-4xl text-base leading-relaxed text-navy-950 sm:text-lg">
+          <span class="md:block md:whitespace-nowrap">{copy.explainLead}</span>
+          <span class="md:block">{copy.explainRest}</span>
+        </p>
+      )}
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3 lg:gap-10">
+      {
+        copy.items.map((item) => (
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-navy-800/10 bg-cream shadow-card">
+            <div class="relative">
+              <ImageSlot image={item.image} fit={'imageFit' in item && item.imageFit === 'contain' ? 'contain' : 'cover'} class="aspect-[4/5]" />
+              {!copy.hideNumbers && (
+                <p class="absolute top-4 left-4 rounded-full bg-ivory px-3 py-1 text-xs font-semibold tracking-[0.18em] text-navy-950">
+                  {item.number}
+                </p>
+              )}
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-7 sm:p-8">
+              <div>
+                <h3 class="font-serif text-3xl font-medium text-navy-950">{item.title}</h3>
+                {Array.isArray(item.body) ? (
+                  <ul class="mt-4 space-y-3.5 text-sm sm:text-base">
+                    {item.body.map((line) => (
+                      <li class="flex items-start gap-3">
+                        <span class="mt-0.5 text-gold-ink" aria-hidden="true">&#10022;</span>
+                        <span class="leading-relaxed text-ink">{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">{item.body}</p>
+                )}
+              </div>
+              <p class="mt-6 border-t border-gold-500/40 pt-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+                {item.footer}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
