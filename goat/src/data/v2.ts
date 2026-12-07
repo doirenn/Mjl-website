@@ -245,8 +245,14 @@ export const michelle = {
   name: 'Michelle J. Lamont',
   image: shot('meet-michelle-arm-up.webp', 'Michelle J. Lamont on the beach in a blue dress, one arm raised in the sunlight'),
   imagePosition: 'top' as const,
-  lead: "I'm Michelle J. Lamont. I'm a professional speaker, transformation coach, an author, dog mom, creator of the Manifesting Miracles Academy and the host of award-winning Manifesting Miracles Podcast, with 1.3 million downloads, a top 0.5% podcast, digital streaming and on YouTube.",
-  paragraphs: [],
+  lead: 'I\u2019m Michelle J. Lamont: TEDx speaker, author, former red carpet TV publicist, and creator of Manifesting Miracles Academy. My award-winning podcast, Manifesting Miracles, has 1.3 million downloads and ranks in the top 0.5% of podcasts. And every hurricane season, national TV finds me.',
+  paragraphs: [
+    [
+      {
+        text: 'I didn\u2019t get here by chasing the spotlight. I got here by becoming the person it finds. In G.O.A.T. Your 2027, I\u2019ll show you exactly how.',
+      },
+    ],
+  ],
   quote: 'Get ready, because this live experience is about to revolutionize the way that you show up in life.',
 };
 
@@ -345,7 +351,9 @@ const got = (strong: string, rest: string) => ({ strong, rest });
 export const tiers = {
   eyebrow: 'Enrollment options',
   title: 'Claim your seat',
-  intro: 'Want to go further? G.O.A.T. starts your transformation.\nThese two options keep you in it all year.',
+  intro: 'Choose how you want to G.O.A.T. your 2027.',
+  between:
+    'Want to go further? G.O.A.T. starts your transformation. These two options keep you in it all year.',
   items: [
     {
       id: 'tier1',
@@ -417,7 +425,7 @@ export const tiers = {
         got('The Legend Review.', ' Every quarter we look at your results and raise the target.'),
         got('Legend Mastermind Circle.', ' Our four of us meet quarterly, February through December, to expand and grow your focus.'),
         got('Private one-on-one Voxer communication (private chat).', ''),
-        got('', 'A two-day intensive retreat with Michelle. (Frequency to confirm: twice a year or quarterly.)'),
+        got('', 'A two-day intensive retreat with Michelle.'),
         got('Four Seats Only.', ' Only 4 seats.'),
       ],
       bonusLabel: 'Live 1-on-1 with Michelle',
