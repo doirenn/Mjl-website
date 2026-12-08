@@ -58,7 +58,7 @@ const shot = (file: string, alt: string) => ({
 
 const earlyBird = {
   bonusLabel: 'Early-Bird Bonus',
-  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. ($111 Value)',
+  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. (Only 7 left) ($111 Value)',
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
@@ -429,7 +429,7 @@ export const tiers = {
         got('The Legend Review.', ' Every quarter we look at your results and raise the target.'),
         got('Legend Mastermind Circle.', ' Our four of us meet quarterly, February through December, to expand and grow your focus.'),
         got('Private one-on-one Voxer communication (private chat).', ''),
-        got('', 'A two-day intensive retreat with Michelle.'),
+        got('', 'A two-day intensive digital retreat with Michelle.'),
         got('Four Seats Only.', ' Only 4 seats.'),
       ],
       bonusLabel: 'Live 1-on-1 with Michelle',
@@ -449,7 +449,7 @@ export const schedule = {
   gateEmphasis: 'The G.O.A.T. Gate',
   gateTime: '',
   gateBody:
-    'The G.O.A.T. Gate: Lunar New Year, the first day of the Year of the Goat. This Saturday class replaces Thursday, February 4.',
+    'The G.O.A.T. Gate: Lunar New Year, the first day of the Year of the Goat (Asian New Year). This Saturday class replaces Thursday, February 4.',
   integrationTitle: 'Recorded video and audio lessons, plus a workbook each month',
   integrationBody:
     'Recorded video and audio lessons, a workbook each month, and the group chat while you put it all to work in real life.',

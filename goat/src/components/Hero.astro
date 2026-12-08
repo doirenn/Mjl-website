@@ -154,7 +154,17 @@ const backgroundReady = imageIsReady(copy.background);
                   <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                     {copy.bonusLabel}
                   </p>
-                  <p class="mt-3 text-sm leading-relaxed text-navy-950">{copy.bonusBody}</p>
+                  <p class="mt-3 text-sm leading-relaxed text-navy-950">
+                    {copy.bonusBody.includes('(Only 7 left)') ? (
+                      <>
+                        {copy.bonusBody.split('(Only 7 left)')[0]}
+                        <strong class="font-bold">(Only 7 left)</strong>
+                        {copy.bonusBody.split('(Only 7 left)')[1]}
+                      </>
+                    ) : (
+                      copy.bonusBody
+                    )}
+                  </p>
                   <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed text-navy-950">
                     {bonusHighlight}
                   </p>
