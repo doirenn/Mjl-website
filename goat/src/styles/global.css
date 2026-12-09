@@ -207,15 +207,16 @@ body.mk-f .v2-motion #checkout-tier3 > p.absolute {
   border-top-right-radius: 11px;
 }
 
-.mk-eb-out {
+/* .mk-clip .mk-rib is display:block, so the hide rule has to be more specific. */
+.mk-clip .mk-rib.mk-eb-out {
   display: none;
 }
 
-.mk-eb-sold .mk-eb-left {
+.mk-clip.mk-eb-sold .mk-rib.mk-eb-left {
   display: none;
 }
 
-.mk-eb-sold .mk-eb-out {
+.mk-clip.mk-eb-sold .mk-rib.mk-eb-out {
   display: block;
 }
 
