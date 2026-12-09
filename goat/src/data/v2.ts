@@ -62,6 +62,17 @@ const earlyBird = {
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
+// Ribbon counts. Change the labels here. This is the only place those numbers are set.
+// earlyBirdSoldOut: set to true when the 10 bonus spots are gone.
+// That adds the class mk-eb-sold, which hides the "7 LEFT" ribbon and shows the two-line SOLD / OUT ribbon.
+export const seatMarks = {
+  goat: '22 LEFT',
+  nextLevel: '10 LEFT',
+  legend: '4 LEFT',
+  earlyBird: '7 LEFT',
+  earlyBirdSoldOut: false,
+};
+
 export const showMediaCards = false;
 
 export const topBar = {
@@ -128,6 +139,7 @@ export const hero = {
     suggestedSrc: '/images/hero-green.webp',
   },
   backgroundClass: 'v2-hero-bg',
+  ribbons: seatMarks,
 };
 
 export const pillars = {
@@ -351,6 +363,7 @@ const got = (strong: string, rest: string) => ({ strong, rest });
 export const tiers = {
   eyebrow: 'Enrollment options',
   title: 'Claim your seat',
+  ribbons: seatMarks,
   intro: 'Choose how you want to G.O.A.T. your 2027.',
   between:
     'Want to go further? G.O.A.T. starts your transformation. These two options keep you in it all year.',

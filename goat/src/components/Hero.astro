@@ -2,6 +2,7 @@
 import { hero } from '../data/goat';
 import { imageIsReady } from '../lib/image';
 import CtaLink from './CtaLink.astro';
+import SeatRibbon from './SeatRibbon.astro';
 import ImageSlot from './ImageSlot.astro';
 import RichText from './RichText.astro';
 
@@ -15,6 +16,10 @@ type HeroCopy = typeof hero & {
   cardStart?: string;
   cardTitleLines?: string[];
   cardBodyLines?: string[];
+  ribbons?: {
+    earlyBird: string;
+    earlyBirdSoldOut: boolean;
+  };
 };
 
 interface Props {
@@ -145,7 +150,10 @@ const backgroundReady = imageIsReady(copy.background);
           </div>
 
           {bonusHighlight ? (
-            <div class="mt-6 rounded-xl border border-gold-500 bg-cream p-4">
+            <div class="mk-eb-rel mt-6 rounded-xl border border-gold-500 bg-cream p-4">
+              {copy.ribbons && (
+                <SeatRibbon uid="heroeb" kind="early" label={copy.ribbons.earlyBird} soldOut={copy.ribbons.earlyBirdSoldOut} />
+              )}
               <div class="flex items-start gap-3">
                 <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>

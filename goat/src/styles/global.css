@@ -134,6 +134,91 @@ summary {
   list-style: none;
 }
 
+/* Approved seat ribbons and claim-card colors. Scoped to the live page. */
+.v2-motion #checkout-tier2 {
+  background-color: #f6e1e4;
+}
+
+.v2-motion #tier1-cta,
+.v2-motion #tier2-cta,
+.v2-motion #tier3-cta,
+.v2-motion #tier1-cta:hover,
+.v2-motion #tier2-cta:hover,
+.v2-motion #tier3-cta:hover {
+  background-color: #f3c969;
+  color: #0b1a33;
+  border-color: #f3c969;
+}
+
+/* E: gold seat pill moved to the horizontal center of each tier card */
+.v2-motion #checkout-tier1 > p.absolute,
+.v2-motion #checkout-tier2 > p.absolute,
+.v2-motion #checkout-tier3 > p.absolute {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+}
+
+/* F: seat pills stay in their original left position when body has mk-f */
+body.mk-f .v2-motion #checkout-tier1 > p.absolute,
+body.mk-f .v2-motion #checkout-tier2 > p.absolute,
+body.mk-f .v2-motion #checkout-tier3 > p.absolute {
+  left: 2rem !important;
+  transform: none;
+}
+
+/* corner ribbon clip: inside the card border, follows the rounded corner */
+.mk-clip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mk-clip-card {
+  width: 170px;
+  height: 170px;
+  border-top-right-radius: 14px;
+}
+
+.mk-clip .mk-rib {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+@media (max-width: 1023px) {
+  .mk-clip-card .mk-rib {
+    transform: scale(0.78);
+    transform-origin: top right;
+  }
+}
+
+.mk-eb-rel {
+  position: relative;
+}
+
+.mk-clip-eb {
+  width: 110px;
+  height: 110px;
+  border-top-right-radius: 11px;
+}
+
+.mk-eb-out {
+  display: none;
+}
+
+.mk-eb-sold .mk-eb-left {
+  display: none;
+}
+
+.mk-eb-sold .mk-eb-out {
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

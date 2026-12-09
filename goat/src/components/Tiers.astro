@@ -1,6 +1,7 @@
 ---
 import { tiers } from '../data/goat';
 import CtaLink from './CtaLink.astro';
+import SeatRibbon from './SeatRibbon.astro';
 
 type PayOption = { label: string; url: string };
 
@@ -21,7 +22,18 @@ interface Props {
 const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & {
   items: TierItem[];
   between?: string;
+  ribbons?: {
+    goat: string;
+    nextLevel: string;
+    legend: string;
+    earlyBird: string;
+    earlyBirdSoldOut: boolean;
+  };
 };
+
+const ribbonById: Record<string, string> = copy.ribbons
+  ? { tier1: copy.ribbons.goat, tier2: copy.ribbons.nextLevel, tier3: copy.ribbons.legend }
+  : {};
 ---
 
 <section id="tiers" class="border-b border-gold-500/20 bg-navy-900 py-20 text-ivory sm:py-28" aria-labelledby="tiers-title">
@@ -52,6 +64,7 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & {
                 tier.featured && 'border-2 border-gold-500',
               ]}
             >
+              {ribbonById[tier.id] && <SeatRibbon uid={tier.id} kind="card" label={ribbonById[tier.id]} />}
               {tier.badge && (
                 <p
                   class:list={[
@@ -99,7 +112,10 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & {
                 </ul>
 
                 {tier.bonusHighlight && tier.bonusLabel ? (
-                  <div class="mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
+                  <div class:list={['mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950', tier.bonusLabel === 'Early-Bird Bonus' && 'mk-eb-rel']}>
+                    {copy.ribbons && tier.bonusLabel === 'Early-Bird Bonus' && (
+                      <SeatRibbon uid={`${tier.id}eb`} kind="early" label={copy.ribbons.earlyBird} soldOut={copy.ribbons.earlyBirdSoldOut} />
+                    )}
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.bonusLabel}
                     </p>
@@ -132,7 +148,10 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & {
 
               <div class:list={[!tier.earlyBirdBox && 'mt-6']}>
                 {tier.earlyBirdBox && (
-                  <div class="mb-4 mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
+                  <div class="mk-eb-rel mb-4 mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
+                    {copy.ribbons && (
+                      <SeatRibbon uid={`${tier.id}box`} kind="early" label={copy.ribbons.earlyBird} soldOut={copy.ribbons.earlyBirdSoldOut} />
+                    )}
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.earlyBirdBox.bonusLabel}
                     </p>
