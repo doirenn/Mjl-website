@@ -87,7 +87,7 @@ const ribbonById: Record<string, string> = copy.ribbons
                     <span class:list={['font-serif text-5xl font-medium', dark ? 'text-gold-300' : 'text-navy-950']}>{tier.price}</span>
                     {tier.priceSuffix && (
                       <span class="text-sm text-ink-soft">
-                        presale / <span class="line-through">{tier.struck}</span> after
+                        <span class="line-through">{tier.struck}</span> after
                       </span>
                     )}
                   </p>
