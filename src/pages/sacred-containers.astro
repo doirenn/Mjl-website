@@ -6,18 +6,15 @@ import {
   fit,
   intro,
   levels,
-  sacredAnnouncement,
-  sacredCtas,
   sacredFooter,
   sacredHero,
   sacredSeo,
   stories,
   voxer,
-  whyNow,
-} from '../data/sacred-containers';
+  whyNow } from '../data/sacred-containers';
 ---
 
-<BaseLayout title={sacredSeo.title} description={sacredSeo.description} ogImage={sacredSeo.ogImage} ogAlt={sacredSeo.ogAlt} announcement={sacredAnnouncement} headerCtas={sacredCtas} footer={sacredFooter}>
+<BaseLayout title={sacredSeo.title} description={sacredSeo.description} ogImage={sacredSeo.ogImage} ogAlt={sacredSeo.ogAlt} footer={sacredFooter}>
   <section class="relative pt-16 pb-24 overflow-hidden sunset-gradient">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left">

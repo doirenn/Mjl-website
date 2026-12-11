@@ -1,18 +1,8 @@
 ---
-import { brand, mainNav, type Announcement } from '../data/site';
+import { defaultAnnouncement, defaultHeaderCtas, mainNav } from '../data/site';
 
-interface Cta {
-  href: string;
-  label: string;
-  className: string;
-}
-
-interface Props {
-  announcement?: Announcement | null;
-  ctas: Cta[];
-}
-
-const { announcement, ctas } = Astro.props;
+const announcement = defaultAnnouncement;
+const ctas = defaultHeaderCtas;
 ---
 
 {announcement && (
@@ -51,13 +41,14 @@ const { announcement, ctas } = Astro.props;
 <header class="sticky top-0 z-50 transition-all duration-300 glass-card border-b border-purple-100/60 shadow-sm" id="mainHeader">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 xl:px-4 2xl:px-8">
     <div class="flex items-center justify-between gap-2 sm:gap-4 h-16 sm:h-20">
-      <a href="/" class="flex flex-col min-w-0 group/logo">
-        <span class="font-serif text-lg sm:text-2xl 2xl:text-3xl leading-tight font-bold tracking-tight text-brand-deepPurple group-hover/logo:text-brand-amethyst transition-colors">
-          {brand.name}
-        </span>
-        <span class="text-[10px] tracking-[0.25em] font-semibold text-brand-sunsetPeach uppercase">
-          {brand.mark}
-        </span>
+      <a href="/" class="shrink-0" aria-label="Michelle J. Lamont">
+        <img
+          src="/images/mjl-logo.svg"
+          alt="Michelle J. Lamont"
+          width="250"
+          height="55"
+          class="h-8 sm:h-10 w-auto"
+        />
       </a>
 
       <nav class="hidden xl:flex items-center gap-2 2xl:gap-5" aria-label="Primary">

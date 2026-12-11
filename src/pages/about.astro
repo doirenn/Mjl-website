@@ -2,10 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmbedSlot from '../components/EmbedSlot.astro';
 import {
-  aboutAnnouncement,
   aboutBooking,
   aboutClose,
-  aboutCtas,
   aboutFooter,
   aboutHero,
   aboutSeo,
@@ -13,8 +11,7 @@ import {
   offerings,
   pillars,
   praise,
-  story,
-} from '../data/about';
+  story } from '../data/about';
 ---
 
 <BaseLayout
@@ -22,8 +19,6 @@ import {
   description={aboutSeo.description}
   ogImage={aboutSeo.ogImage}
   ogAlt={aboutSeo.ogAlt}
-  announcement={aboutAnnouncement}
-  headerCtas={aboutCtas}
   footer={aboutFooter}
 >
   <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden sunset-gradient">

@@ -7,16 +7,13 @@ import {
   formats,
   production,
   reel,
-  speakingAnnouncement,
-  speakingCtas,
   speakingFooter,
   speakingHero,
   speakingSeo,
-  topics,
-} from '../data/speaking';
+  topics } from '../data/speaking';
 ---
 
-<BaseLayout title={speakingSeo.title} description={speakingSeo.description} ogImage={speakingSeo.ogImage} ogAlt={speakingSeo.ogAlt} announcement={speakingAnnouncement} headerCtas={speakingCtas} footer={speakingFooter}>
+<BaseLayout title={speakingSeo.title} description={speakingSeo.description} ogImage={speakingSeo.ogImage} ogAlt={speakingSeo.ogAlt} footer={speakingFooter}>
   <section class="py-20 sunset-gradient">
     <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
       <div class="space-y-4">

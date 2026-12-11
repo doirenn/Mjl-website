@@ -4,17 +4,15 @@ import {
   discovery,
   explain,
   shareForm,
-  storiesCtas,
   storiesFooter,
   storiesSeo,
   storyFaqs,
   storyFilters,
   storyItems,
-  storyStats,
-} from '../data/success-stories';
+  storyStats } from '../data/success-stories';
 ---
 
-<BaseLayout title={storiesSeo.title} description={storiesSeo.description} announcement={null} headerCtas={storiesCtas} footer={storiesFooter}>
+<BaseLayout title={storiesSeo.title} description={storiesSeo.description} footer={storiesFooter}>
   <section class="py-20 sunset-gradient">
     <div class="max-w-5xl mx-auto px-4 text-center space-y-4">
       <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand-sunsetPeach">Real</p>

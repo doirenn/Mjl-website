@@ -9,14 +9,11 @@ import {
   host,
   listenerPraise,
   platforms,
-  podcastAnnouncement,
   podcastClose,
-  podcastCtas,
   podcastFooter,
   podcastHero,
   podcastSeo,
-  quoteBand,
-} from '../data/podcast';
+  quoteBand } from '../data/podcast';
 ---
 
 <BaseLayout
@@ -24,8 +21,6 @@ import {
   description={podcastSeo.description}
   ogImage={podcastSeo.ogImage}
   ogAlt={podcastSeo.ogAlt}
-  announcement={podcastAnnouncement}
-  headerCtas={podcastCtas}
   footer={podcastFooter}
 >
   <section class="relative pt-16 pb-24 overflow-hidden spiritual-gradient text-white">

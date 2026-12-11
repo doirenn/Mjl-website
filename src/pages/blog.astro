@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { articles, blogAudio, blogAudit, blogCtas, blogFilters, blogFooter, blogSeo } from '../data/blog';
+import { articles, blogAudio, blogAudit, blogFilters, blogFooter, blogSeo } from '../data/blog';
 const featured = articles.find((article) => article.featured);
 const rest = articles.filter((article) => !article.featured);
 ---
 
-<BaseLayout title={blogSeo.title} description={blogSeo.description} announcement={null} headerCtas={blogCtas} footer={blogFooter}>
+<BaseLayout title={blogSeo.title} description={blogSeo.description} footer={blogFooter}>
   <section class="py-16 sunset-gradient text-center">
     <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand-sunsetPeach">Quantum Teachings & Articles</p>
     <h1 class="font-serif text-5xl font-bold text-brand-deepPurple mt-2">Manifestation Blog for Abundance</h1>

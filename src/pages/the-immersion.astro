@@ -3,9 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EmbedSlot from '../components/EmbedSlot.astro';
 import {
   day,
-  immersionAnnouncement,
   immersionApply,
-  immersionCtas,
   immersionFooter,
   immersionHero,
   immersionSeo,
@@ -15,11 +13,10 @@ import {
   proof,
   receive,
   sound,
-  who,
-} from '../data/the-immersion';
+  who } from '../data/the-immersion';
 ---
 
-<BaseLayout title={immersionSeo.title} description={immersionSeo.description} ogImage={immersionSeo.ogImage} ogAlt={immersionSeo.ogAlt} announcement={immersionAnnouncement} headerCtas={immersionCtas} footer={immersionFooter}>
+<BaseLayout title={immersionSeo.title} description={immersionSeo.description} ogImage={immersionSeo.ogImage} ogAlt={immersionSeo.ogAlt} footer={immersionFooter}>
   <section class="relative min-h-[70vh] flex items-end overflow-hidden">
     <img src={immersionHero.image.src} alt={immersionHero.image.alt} class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-t from-brand-deepPurple via-brand-deepPurple/55 to-brand-deepPurple/20"></div>

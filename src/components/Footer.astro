@@ -1,5 +1,5 @@
 ---
-import { brand, footer, socialPlaceholders } from '../data/site';
+import { footer, socialPlaceholders } from '../data/site';
 
 export interface FooterContent {
   mark?: string;
@@ -29,9 +29,14 @@ const content: FooterContent = Astro.props.content ?? {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
       <div class="lg:col-span-5 space-y-4">
-        <a href="/" class="inline-block">
-          <span class="font-serif text-2xl font-bold tracking-tight text-white">{brand.name}</span>
-          <span class="block text-[10px] tracking-[0.25em] font-semibold text-brand-sunsetPeach uppercase">{content.mark ?? brand.mark}</span>
+        <a href="/" class="inline-block" aria-label="Michelle J. Lamont">
+          <img
+            src="/images/mjl-logo.svg"
+            alt="Michelle J. Lamont"
+            width="250"
+            height="55"
+            class="h-9 w-auto"
+          />
         </a>
         <p class="text-xs text-purple-200 max-w-sm leading-relaxed">{content.blurb}</p>
         <div class="flex space-x-4 pt-2">

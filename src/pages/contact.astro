@@ -3,8 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EmbedSlot from '../components/EmbedSlot.astro';
 import {
   audit,
-  contactAnnouncement,
-  contactCtas,
   contactFaqs,
   contactFooter,
   contactHero,
@@ -12,11 +10,10 @@ import {
   departments,
   hours,
   meet,
-  messageForm,
-} from '../data/contact';
+  messageForm } from '../data/contact';
 ---
 
-<BaseLayout title={contactSeo.title} description={contactSeo.description} ogImage={contactSeo.ogImage} ogAlt={contactSeo.ogAlt} announcement={contactAnnouncement} headerCtas={contactCtas} footer={contactFooter}>
+<BaseLayout title={contactSeo.title} description={contactSeo.description} ogImage={contactSeo.ogImage} ogAlt={contactSeo.ogAlt} footer={contactFooter}>
   <section class="relative py-20 overflow-hidden">
     <img src={contactHero.image.src} alt={contactHero.image.alt} class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-brand-deepPurple/70"></div>

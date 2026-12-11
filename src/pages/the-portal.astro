@@ -6,19 +6,16 @@ import {
   included,
   legal,
   plans,
-  portalAnnouncement,
   portalApply,
-  portalCtas,
   portalFooter,
   portalHero,
   portalIntro,
   portalSeo,
   sound,
-  stages,
-} from '../data/the-portal';
+  stages } from '../data/the-portal';
 ---
 
-<BaseLayout title={portalSeo.title} description={portalSeo.description} ogImage={portalSeo.ogImage} ogAlt={portalSeo.ogAlt} announcement={portalAnnouncement} headerCtas={portalCtas} footer={portalFooter}>
+<BaseLayout title={portalSeo.title} description={portalSeo.description} ogImage={portalSeo.ogImage} ogAlt={portalSeo.ogAlt} footer={portalFooter}>
   <section class="relative min-h-[70vh] flex items-end overflow-hidden">
     <img src={portalHero.image.src} alt={portalHero.image.alt} class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-t from-brand-deepPurple via-brand-deepPurple/55 to-transparent"></div>

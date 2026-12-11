@@ -2,9 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmbedSlot from '../components/EmbedSlot.astro';
 import {
-  academyAnnouncement,
   academyClose,
-  academyCtas,
   academyFaqs,
   academyFooter,
   academyHero,
@@ -13,8 +11,7 @@ import {
   memberStories,
   monthly,
   pricing,
-  whySection,
-} from '../data/academy';
+  whySection } from '../data/academy';
 ---
 
 <BaseLayout
@@ -22,8 +19,6 @@ import {
   description={academySeo.description}
   ogImage={academySeo.ogImage}
   ogAlt={academySeo.ogAlt}
-  announcement={academyAnnouncement}
-  headerCtas={academyCtas}
   footer={academyFooter}
 >
   <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-32 bg-[#faf6ff] overflow-hidden">

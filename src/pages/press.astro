@@ -5,16 +5,13 @@ import {
   bios,
   hooks,
   photos,
-  pressAnnouncement,
-  pressCtas,
   pressFooter,
   pressHero,
   pressRequest,
-  pressSeo,
-} from '../data/press';
+  pressSeo } from '../data/press';
 ---
 
-<BaseLayout title={pressSeo.title} description={pressSeo.description} ogImage={pressSeo.ogImage} ogAlt={pressSeo.ogAlt} announcement={pressAnnouncement} headerCtas={pressCtas} footer={pressFooter}>
+<BaseLayout title={pressSeo.title} description={pressSeo.description} ogImage={pressSeo.ogImage} ogAlt={pressSeo.ogAlt} footer={pressFooter}>
   <section class="py-20 sunset-gradient">
     <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
       <div class="space-y-4">
