@@ -164,13 +164,12 @@ export const pillars = {
       ],
       footer: 'If you nodded even once, keep reading. This was built for you.',
       image: {
-        src: '/images/michelle-rooftop.webp',
-        suggestedSrc: '/images/michelle-rooftop.webp',
-        alt: 'Michelle J. Lamont smiling on a rooftop at sunset',
-        placeholder: 'Michelle J. Lamont smiling on a rooftop at sunset',
+        src: '/images/michelle-hero-full.webp',
+        suggestedSrc: '/images/michelle-hero-full.webp',
+        alt: 'Michelle J. Lamont, G.O.A.T. 2027 Your Greatest Year Ever, Make the Spotlight Find You, 25 Seats, Kickoff January 10, 2027',
+        placeholder: 'Michelle J. Lamont, G.O.A.T. 2027 Your Greatest Year Ever, Make the Spotlight Find You, 25 Seats, Kickoff January 10, 2027',
         sourceUrl: '',
       },
-      imageFit: 'cover' as const,
       poster: true,
     },
     {

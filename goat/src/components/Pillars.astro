@@ -59,21 +59,22 @@ const copy = (Astro.props.data ?? pillars) as Omit<typeof pillars, 'items'> & {
         copy.items.map((item) => (
           <article class="flex flex-col overflow-hidden rounded-2xl border border-navy-800/10 bg-cream shadow-card">
             <div class="relative">
-              <ImageSlot
-                image={item.image}
-                fit={item.poster ? 'cover' : 'imageFit' in item && item.imageFit === 'contain' ? 'contain' : 'cover'}
-                imgClass={item.poster ? 'mk-michelle-hero' : ''}
-                class="aspect-[4/5]"
-              />
-              {item.poster && (
-                <div class="mk-poster">
-                  <p class="mk-poster-kicker">Michelle J. Lamont</p>
-                  <p class="mk-poster-title">G.O.A.T. 2027</p>
-                  <p class="mk-poster-sub">Your Greatest Year Ever</p>
-                  <span class="mk-poster-rule" aria-hidden="true"></span>
-                  <p class="mk-poster-line">Make the Spotlight Find You</p>
-                  <p class="mk-poster-meta">25 seats · Kickoff January 10, 2027</p>
-                </div>
+              {item.poster ? (
+                <img
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width="1815"
+                  height="2272"
+                  class="mk-michelle-full"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <ImageSlot
+                  image={item.image}
+                  fit={'imageFit' in item && item.imageFit === 'contain' ? 'contain' : 'cover'}
+                  class="aspect-[4/5]"
+                />
               )}
               {!copy.hideNumbers && (
                 <p class="absolute top-4 left-4 rounded-full bg-ivory px-3 py-1 text-xs font-semibold tracking-[0.18em] text-navy-950">

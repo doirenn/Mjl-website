@@ -355,78 +355,8 @@ body.mk-f .v2-motion #checkout-tier3 > p.absolute {
   }
 }
 
-.mk-michelle-hero {
-  object-position: center 42%;
-}
-
-.mk-poster {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.35rem 1rem 0.85rem;
-  text-align: center;
-  background: linear-gradient(to top, #0b1a33 0%, #0b1a33 72%, rgba(11, 26, 51, 0) 100%);
-}
-
-.mk-poster-kicker,
-.mk-poster-meta {
-  margin: 0;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #c9a227;
-}
-
-.mk-poster-title {
-  margin: 0.35rem 0 0;
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  font-size: 2rem;
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: 0.02em;
-  color: #f7f3e8;
-}
-
-.mk-poster-sub {
-  margin: 0.2rem 0 0;
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 500;
-  color: #c9a227;
-}
-
-.mk-poster-rule {
+.mk-michelle-full {
   display: block;
-  width: 3.5rem;
-  height: 1px;
-  margin: 0.55rem 0;
-  background: #c9a227;
-}
-
-.mk-poster-line {
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: #f7f3e8;
-}
-
-.mk-poster-meta {
-  margin-top: 0.55rem;
-}
-
-@media (min-width: 1280px) {
-  .mk-michelle-hero {
-    object-position: center 46%;
-  }
-
-  .mk-poster-title {
-    font-size: 2.15rem;
-  }
+  width: 100%;
+  height: auto;
 }
