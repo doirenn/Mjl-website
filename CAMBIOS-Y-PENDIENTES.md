@@ -400,3 +400,15 @@ Se revisaron las 12 paginas en 375 px, 768 px y 1280 px. Tambien se recorrieron 
 13. En todas: las fuentes y los iconos se cargan desde Google Fonts y cdnjs. Responden, pero el sitio depende de esas dos redes.
 14. En todas: no hay enlaces externos rotos que reemplazar. Los `#placeholder` se dejan asi a proposito.
 15. `robots.txt` nombra `https://mjl-website.vercel.app/sitemap-index.xml`. Hoy esa direccion responde 404 porque el sitio publicado sigue siendo el HTML anterior. En esta rama el archivo si existe en `/sitemap-index.xml`. No se cambio ningun dominio.
+
+## Webinar /heal-your-money-wound
+
+Pagina nueva, solo en esta rama. No esta en el menu del encabezado, ni en el pie, ni en ninguna otra pagina. El texto es el del mockup aprobado. El encabezado y el pie son los del resto del sitio.
+
+Pendiente en esta pagina:
+
+1. El video sigue como caja 16:9 con el texto `[Video del webinar aquí]`.
+2. El formulario es visual: nombre, correo y el boton `[placeholder] Watch now`. El titulo del formulario es `[placeholder] Form heading, e.g. get instant access`. No envia datos.
+3. La foto de Michelle en la pizarra es un recuadro con `[placeholder] Image` y el texto "Michelle at the whiteboard, 3D / 4D / 5D board visible".
+4. "Start My 2-Week Free Trial" apunta a `#placeholder` y muestra `[placeholder] button link (Thinkific trial)`.
+5. "Join Manifesting Miracles Academy" apunta a `#placeholder` y muestra `[placeholder] button link (Academy)`.
