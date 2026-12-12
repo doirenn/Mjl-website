@@ -1,0 +1,196 @@
+---
+import About from '../components/About.astro';
+import Curriculum from '../components/Curriculum.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import GoatTestimonials from '../components/GoatTestimonials.astro';
+import Hero from '../components/Hero.astro';
+import Media from '../components/Media.astro';
+import MeetMichelle from '../components/MeetMichelle.astro';
+import Pillars from '../components/Pillars.astro';
+import Schedule from '../components/Schedule.astro';
+import Tiers from '../components/Tiers.astro';
+import TopBar from '../components/TopBar.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  about,
+  curriculum,
+  faq,
+  finalCta,
+  footer,
+  hero,
+  michelle,
+  pillars,
+  schedule,
+  showMediaCards,
+  tiers,
+  topBar,
+} from '../data/v2';
+---
+
+<BaseLayout
+  noindex={false}
+  title="G.O.A.T. Your Greatest Year Ever | Michelle J. Lamont"
+  description="A live transformation with Michelle J. Lamont. G.O.A.T. Your Greatest Year Ever starts January 10, 2027."
+>
+  <script is:inline>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('v2-motion-on');
+    }
+  </script>
+  <div class="v2-motion">
+    <TopBar data={topBar} />
+    <main id="main">
+      <Hero data={hero} />
+      <Pillars data={pillars} />
+      <About data={about} />
+      <GoatTestimonials />
+      <Tiers data={tiers} />
+      <MeetMichelle data={michelle} />
+      <Media showCards={showMediaCards} />
+      <Curriculum data={curriculum} />
+      <Schedule data={schedule} />
+      <Faq data={faq} />
+      <FinalCta data={finalCta} />
+    </main>
+    <Footer data={footer} />
+  </div>
+  <script>
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const bindPays = () => {
+      document.querySelectorAll('[data-pay-select]').forEach((node) => {
+        if (!(node instanceof HTMLSelectElement) || node.dataset.bound === '1') return;
+        node.dataset.bound = '1';
+        const link = document.getElementById(node.getAttribute('data-pay-target') || '');
+        if (!(link instanceof HTMLAnchorElement)) return;
+        const sync = () => {
+          if (node.value) link.href = node.value;
+        };
+        node.addEventListener('change', sync);
+        sync();
+      });
+    };
+
+    const bindReveal = () => {
+      if (reduced) return;
+      const root = document.querySelector('.v2-motion');
+      if (!root) return;
+      const sections = root.querySelectorAll('section:not(.is-in)');
+      if (!sections.length) return;
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      );
+      sections.forEach((section) => io.observe(section));
+    };
+
+    bindPays();
+    bindReveal();
+    document.addEventListener('astro:page-load', () => {
+      bindPays();
+      bindReveal();
+    });
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .v2-hero-bg {
+    object-position: right center;
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 767px) {
+    .hero-tier-cards {
+      display: none;
+    }
+  }
+
+  .v2-motion h1,
+  .v2-motion h2,
+  .v2-motion h3 {
+    text-wrap: balance;
+  }
+
+  .v2-motion p {
+    text-wrap: pretty;
+  }
+
+  .v2-motion .text-ink-soft {
+    color: #162033;
+  }
+
+  .v2-motion [aria-labelledby='schedule-title'] .text-xs {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .v2-motion [aria-labelledby='schedule-title'] .text-sm {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.v2-motion-on .v2-motion section {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    html.v2-motion-on .v2-motion section.is-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    html.v2-motion-on .v2-motion article.rounded-2xl {
+      transition: transform 0.28s ease;
+    }
+
+    html.v2-motion-on .v2-motion article.rounded-2xl:hover {
+      transform: translateY(-4px);
+    }
+
+    html.v2-motion-on .v2-motion a.bg-gold-300 {
+      position: relative;
+      overflow: hidden;
+      animation: v2-glow 3.8s ease-in-out infinite;
+    }
+
+    html.v2-motion-on .v2-motion a.bg-gold-300::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.45) 50%, transparent 62%);
+      transform: translateX(-130%);
+      animation: v2-shimmer 4.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes v2-shimmer {
+    0%,
+    58% {
+      transform: translateX(-130%);
+    }
+    100% {
+      transform: translateX(130%);
+    }
+  }
+
+  @keyframes v2-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(201, 162, 74, 0);
+    }
+    50% {
+      box-shadow: 0 0 18px 1px rgba(201, 162, 74, 0.45);
+    }
+  }
+</style>

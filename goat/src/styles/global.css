@@ -1,0 +1,366 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "@fontsource/cormorant-garamond/latin-500-italic.css";
+@import "@fontsource/cormorant-garamond/latin-600-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  --color-navy-950: #0b1a33;
+  --color-navy-900: #10233f;
+  --color-navy-800: #13294b;
+  --color-navy-700: #1c3a66;
+  --color-gold-300: #f3c969;
+  --color-gold-500: #c9a227;
+  --color-gold-ink: #6b5310;
+  --color-ivory: #f7f3e8;
+  --color-ivory-deep: #efe8d6;
+  --color-cream: #fbf6ec;
+  --color-ink: #0b1a33;
+  --color-ink-soft: #3e4e68;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
+  :focus-visible {
+    outline: 2px solid #f3c969;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #c9a227;
+    color: #0b1a33;
+  }
+}
+
+.shell {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    width: min(100% - 4rem, 80rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    width: min(100% - 6rem, 80rem);
+  }
+}
+
+.hero-wash {
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(243, 201, 105, 0.18), transparent 55%),
+    radial-gradient(700px 480px at 100% 100%, rgba(201, 162, 39, 0.14), transparent 46%),
+    linear-gradient(165deg, #0b1a33 0%, #13294b 62%, #0b1a33 100%);
+}
+
+.shadow-card {
+  box-shadow: 0 24px 50px -28px rgba(11, 26, 51, 0.55);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 80;
+  transform: translateY(-140%);
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: #f3c969;
+  color: #0b1a33;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.pulse-dot {
+  animation: goat-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes goat-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.faq-plus {
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary {
+  list-style: none;
+}
+
+/* Approved seat ribbons and claim-card colors. Scoped to the live page. */
+.v2-motion #checkout-tier2 {
+  background-color: #f6e1e4;
+}
+
+.v2-motion #tier1-cta,
+.v2-motion #tier2-cta,
+.v2-motion #tier3-cta,
+.v2-motion #tier1-cta:hover,
+.v2-motion #tier2-cta:hover,
+.v2-motion #tier3-cta:hover {
+  background-color: #f3c969;
+  color: #0b1a33;
+  border-color: #f3c969;
+}
+
+/* Seat pills sit on the left so they stay clear of the top-right ribbon. */
+.v2-motion #checkout-tier1 > p.absolute,
+.v2-motion #checkout-tier2 > p.absolute,
+.v2-motion #checkout-tier3 > p.absolute {
+  left: 1.25rem !important;
+  right: auto !important;
+  transform: none;
+}
+
+/* F: seat pills stay in their original left position when body has mk-f */
+body.mk-f .v2-motion #checkout-tier1 > p.absolute,
+body.mk-f .v2-motion #checkout-tier2 > p.absolute,
+body.mk-f .v2-motion #checkout-tier3 > p.absolute {
+  left: 2rem !important;
+  transform: none;
+}
+
+/* corner ribbon clip: inside the card border, follows the rounded corner */
+.mk-clip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mk-clip-card {
+  width: 170px;
+  height: 170px;
+  border-top-right-radius: 14px;
+}
+
+.mk-clip .mk-rib {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+@media (max-width: 1023px) {
+  .mk-clip-card .mk-rib {
+    transform: scale(0.78);
+    transform-origin: top right;
+  }
+}
+
+.mk-eb-rel {
+  position: relative;
+}
+
+.mk-eb-copy {
+  padding-right: 5.25rem;
+}
+
+.mk-clip-eb {
+  width: 110px;
+  height: 110px;
+  border-top-right-radius: 11px;
+}
+
+/* .mk-clip .mk-rib is display:block, so the hide rule has to be more specific. */
+.mk-clip .mk-rib.mk-eb-out {
+  display: none;
+}
+
+.mk-clip.mk-eb-sold .mk-rib.mk-eb-left {
+  display: none;
+}
+
+.mk-clip.mk-eb-sold .mk-rib.mk-eb-out {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.mk-t {
+  background: #f7f1e6;
+  color: #0b1a33;
+  padding: 5rem 0;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+}
+
+.mk-t-head {
+  max-width: 42rem;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.mk-t-eye {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c9a227;
+}
+
+.mk-t-title {
+  margin: 0.75rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  color: #0b1a33;
+}
+
+.mk-t-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.mk-t-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  border-radius: 1rem;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: #fffbf3;
+  padding: 1.75rem;
+  box-shadow: 0 16px 40px -24px rgba(11, 26, 51, 0.45);
+}
+
+.mk-t-qm {
+  width: 2.6rem;
+  height: 2rem;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'><path fill='%23c9a227' d='M27 4C15 8 6 18 6 30c0 8 5 14 12 14 6 0 11-5 11-11 0-6-4-10-10-10-1 0-2 0-3 .3C18 17 23 11 29 8zM60 4C48 8 39 18 39 30c0 8 5 14 12 14 6 0 11-5 11-11 0-6-4-10-10-10-1 0-2 0-3 .3C51 17 56 11 62 8z'/></svg>") no-repeat left center/contain;
+}
+
+.mk-t-card blockquote {
+  margin: 1rem 0 0;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: #0b1a33;
+}
+
+.mk-t-card blockquote p {
+  margin: 0;
+}
+
+.mk-t-cap {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.mk-t-rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: #c9a227;
+}
+
+.mk-t-name {
+  display: block;
+  margin-top: 0.85rem;
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0b1a33;
+}
+
+.mk-t-result {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #6b5310;
+}
+
+@media (min-width: 640px) {
+  .mk-t {
+    padding: 7rem 0;
+  }
+
+  .mk-t-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .mk-t-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mk-t-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.mk-michelle-full {
+  display: block;
+  width: 100%;
+  height: auto;
+}
