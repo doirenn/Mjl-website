@@ -150,13 +150,13 @@ summary {
   border-color: #f3c969;
 }
 
-/* E: gold seat pill moved to the horizontal center of each tier card */
+/* Seat pills sit on the left so they stay clear of the top-right ribbon. */
 .v2-motion #checkout-tier1 > p.absolute,
 .v2-motion #checkout-tier2 > p.absolute,
 .v2-motion #checkout-tier3 > p.absolute {
-  left: 50% !important;
+  left: 1.25rem !important;
   right: auto !important;
-  transform: translateX(-50%);
+  transform: none;
 }
 
 /* F: seat pills stay in their original left position when body has mk-f */
@@ -199,6 +199,10 @@ body.mk-f .v2-motion #checkout-tier3 > p.absolute {
 
 .mk-eb-rel {
   position: relative;
+}
+
+.mk-eb-copy {
+  padding-right: 5.25rem;
 }
 
 .mk-clip-eb {

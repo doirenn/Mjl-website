@@ -58,18 +58,18 @@ const shot = (file: string, alt: string) => ({
 
 const earlyBird = {
   bonusLabel: 'Early-Bird Bonus',
-  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. (Only 7 left) ($111 Value)',
+  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. (Only 6 left) ($111 Value)',
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
 // Ribbon counts. Change the labels here. This is the only place those numbers are set.
 // earlyBirdSoldOut: set to true when the 10 bonus spots are gone.
-// That adds the class mk-eb-sold, which hides the "7 LEFT" ribbon and shows the two-line SOLD / OUT ribbon.
+// That adds the class mk-eb-sold, which hides the "6 LEFT" ribbon and shows the two-line SOLD / OUT ribbon.
 export const seatMarks = {
   goat: '22 LEFT',
-  nextLevel: '10 LEFT',
+  nextLevel: '9 LEFT',
   legend: '4 LEFT',
-  earlyBird: '7 LEFT',
+  earlyBird: '6 LEFT',
   earlyBirdSoldOut: false,
 };
 
