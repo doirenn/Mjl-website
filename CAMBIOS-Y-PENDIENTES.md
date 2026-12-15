@@ -408,7 +408,7 @@ Pagina nueva, solo en esta rama. No esta en el menu del encabezado, ni en el pie
 Pendiente en esta pagina:
 
 1. Al cargar solo se ve el formulario. Despues de un envio valido el formulario se oculta y se carga el video de Loom "Healing Your Money Wound in 30 Minutes" (16:9, el archivo mide 1280x720). El navegador recuerda el registro en localStorage. El iframe no se pide antes de ese paso.
-2. El formulario pide nombre y correo. El titulo sigue siendo `[placeholder] Form heading, e.g. get instant access` y el boton `[placeholder] Watch now`. Kit todavia no esta conectado: el envio pasa por `submitWebinarRegistrationToKit`, con un TODO en el codigo.
+2. El formulario pide nombre, correo, red social opcional y el consentimiento. El envio va a `/api/webinar-register`. Las variables `WEBINAR_SHEET_WEBHOOK_URL` y `WEBINAR_SHEET_SECRET` todavia no estan en Vercel: sin ellas el endpoint acepta el registro y no reenvia la hoja.
 3. La seccion "Why This Works" muestra el grafico 3D Fear, 4D Questioning Your Reality y 5D Manifesting.
 4. "Start My 2-Week Free Trial" y "Join Manifesting Miracles Academy" abren el checkout de Thinkific (`/enroll/3201156?price_id=4087622`). Los otros precios del sitio siguen en `#placeholder`.
 5. El video del webinar es el embed de Loom.

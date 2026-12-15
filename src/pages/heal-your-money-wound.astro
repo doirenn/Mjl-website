@@ -125,31 +125,48 @@ import levels from '../assets/webinar/money-wound-levels.png';
         <div id="webinar-loom" class="relative aspect-video overflow-hidden rounded-2xl"></div>
       </div>
 
-      <form id="webinar-form" class="webinar-step-form glass-card mx-auto mt-8 w-full max-w-3xl rounded-3xl px-5 py-5 sm:px-6 text-left" action="#webinar-video" method="post" novalidate>
-        <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-sunsetPeach mb-3">[placeholder] Form heading, e.g. get instant access</p>
+      <form id="webinar-form" class="webinar-step-form relative glass-card mx-auto mt-8 w-full max-w-3xl rounded-3xl px-5 py-5 sm:px-6 text-left" action="#webinar-video" method="post" novalidate>
+        <p class="text-base sm:text-lg font-semibold text-brand-deepPurple mb-4">Ready to heal your money wound? Watch it free.</p>
         <p id="webinar-form-error" class="hidden text-sm text-red-800 mb-3" role="alert"></p>
-        <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500 mb-1.5" for="webinar-name">Name</label>
-            <input id="webinar-name" name="name" type="text" autocomplete="name" placeholder="Your name" required class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-800 placeholder:text-gray-400" />
+            <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500 mb-1.5" for="webinar-name">First name</label>
+            <input id="webinar-name" name="name" type="text" autocomplete="given-name" placeholder="Your first name" required class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-800 placeholder:text-gray-400" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500 mb-1.5" for="webinar-email">Email</label>
             <input id="webinar-email" name="email" type="email" autocomplete="email" placeholder="Your email" required class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-800 placeholder:text-gray-400" />
           </div>
-          <button type="submit" class="h-[50px] px-6 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-md">
-            [placeholder] Watch now
-          </button>
         </div>
+        <div class="mt-3">
+          <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500 mb-1.5" for="webinar-social">Instagram or social media handle (optional)</label>
+          <input id="webinar-social" name="socialHandle" type="text" autocomplete="off" placeholder="@yourhandle" class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-800 placeholder:text-gray-400" />
+        </div>
+        <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+          <label for="webinar-company">Company</label>
+          <input id="webinar-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="mt-4 flex items-start gap-3 text-sm leading-snug text-gray-700" for="webinar-consent">
+          <input id="webinar-consent" name="consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-brand-amethyst" />
+          <span>I agree to the <a href="https://michellejlamont.com/privacy-policy" target="_blank" rel="noopener noreferrer" class="underline text-brand-amethyst">Privacy Policy</a> and consent to receive emails from Michelle J. Lamont about this webinar. I can unsubscribe anytime.</span>
+        </label>
+        <button type="submit" class="mt-4 h-[50px] w-full sm:w-auto px-6 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-md">
+          Start Watching Now
+        </button>
       </form>
       <script is:inline>
         (function () {
           var form = document.getElementById('webinar-form');
           var nameInput = document.getElementById('webinar-name');
           var emailInput = document.getElementById('webinar-email');
+          var socialInput = document.getElementById('webinar-social');
+          var consentInput = document.getElementById('webinar-consent');
+          var companyInput = document.getElementById('webinar-company');
           var error = document.getElementById('webinar-form-error');
+          var submitButton = form ? form.querySelector('button[type="submit"]') : null;
           var storageKey = 'mjl-heal-your-money-wound-registered';
-          if (!form || !nameInput || !emailInput) return;
+          var startedAt = Date.now();
+          if (!form || !nameInput || !emailInput || !consentInput) return;
 
           function isEmail(value) {
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -158,12 +175,6 @@ import levels from '../assets/webinar/money-wound-levels.png';
           function showError(message) {
             error.textContent = message;
             error.classList.remove('hidden');
-          }
-
-          // TODO: Send { name, email } to Kit when the webinar form is connected.
-          // Return a rejected promise if Kit fails so the video stays hidden.
-          function submitWebinarRegistrationToKit(details) {
-            return Promise.resolve(details);
           }
 
           function mountLoom() {
@@ -194,10 +205,12 @@ import levels from '../assets/webinar/money-wound-levels.png';
             event.preventDefault();
             var name = nameInput.value.trim();
             var email = emailInput.value.trim();
+            var socialHandle = socialInput ? socialInput.value.trim() : '';
             nameInput.setAttribute('aria-invalid', name ? 'false' : 'true');
             emailInput.setAttribute('aria-invalid', isEmail(email) ? 'false' : 'true');
+            consentInput.setAttribute('aria-invalid', consentInput.checked ? 'false' : 'true');
             if (!name) {
-              showError('Please enter your name.');
+              showError('Please enter your first name.');
               nameInput.focus();
               return;
             }
@@ -206,13 +219,44 @@ import levels from '../assets/webinar/money-wound-levels.png';
               emailInput.focus();
               return;
             }
+            if (!consentInput.checked) {
+              showError('Please agree to the Privacy Policy to continue.');
+              consentInput.focus();
+              return;
+            }
             error.textContent = '';
             error.classList.add('hidden');
-            submitWebinarRegistrationToKit({ name: name, email: email }).then(function () {
-              try {
-                localStorage.setItem(storageKey, '1');
-              } catch (storageError) {}
-              revealVideo();
+            if (submitButton) submitButton.disabled = true;
+            fetch('/api/webinar-register', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                socialHandle: socialHandle,
+                consent: true,
+                company: companyInput ? companyInput.value : '',
+                startedAt: startedAt
+              })
+            }).then(function (response) {
+              return response.json().catch(function () { return {}; }).then(function (data) {
+                if (!response.ok || !data.ok) {
+                  var message = 'Something went wrong. Please try again.';
+                  if (data.error === 'slow_down') message = 'Please wait a moment and try again.';
+                  if (data.error === 'rate_limit') message = 'Too many attempts. Please try again in a few minutes.';
+                  if (data.error === 'consent') message = 'Please agree to the Privacy Policy to continue.';
+                  showError(message);
+                  if (submitButton) submitButton.disabled = false;
+                  return;
+                }
+                try {
+                  localStorage.setItem(storageKey, '1');
+                } catch (storageError) {}
+                revealVideo();
+              });
+            }).catch(function () {
+              showError('Something went wrong. Please try again.');
+              if (submitButton) submitButton.disabled = false;
             });
           });
         })();
