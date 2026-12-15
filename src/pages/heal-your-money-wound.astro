@@ -120,15 +120,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
 
       <div id="webinar-video" class="webinar-step-video mt-8 sm:mt-10 scroll-mt-28 rounded-2xl border-4 border-white bg-white p-2 shadow-2xl">
-        <div class="relative aspect-video rounded-2xl spiritual-gradient flex flex-col items-center justify-center gap-4 overflow-hidden px-6">
-          <div class="absolute w-80 h-80 rounded-full bg-brand-sunsetPeach/30 blur-3xl -right-16 -bottom-20"></div>
-          <div class="relative z-10 w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose flex items-center justify-center shadow-lg" aria-hidden="true">
-            <span class="ml-1 w-0 h-0 border-y-[10px] sm:border-y-[18px] border-y-transparent border-l-[16px] sm:border-l-[28px] border-l-brand-deepPurple"></span>
-          </div>
-          <p class="relative z-10 text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] text-white px-4 py-2 rounded-full border border-dashed border-white/60 bg-white/10 text-center">
-            [Video del webinar aquí]
-          </p>
-        </div>
+        <div id="webinar-loom" class="relative aspect-[4/3] overflow-hidden rounded-2xl"></div>
       </div>
 
       <form id="webinar-form" class="webinar-step-form glass-card mx-auto mt-8 w-full max-w-3xl rounded-3xl px-5 py-5 sm:px-6 text-left" action="#webinar-video" method="post" novalidate>
@@ -172,11 +164,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             return Promise.resolve(details);
           }
 
+          function mountLoom() {
+            var slot = document.getElementById('webinar-loom');
+            if (!slot || slot.querySelector('iframe')) return;
+            var frame = document.createElement('iframe');
+            frame.src = 'https://www.loom.com/embed/187499d10828455597b7f622f512afa5?hideEmbedTopBar=true';
+            frame.title = 'Healing Your Money Wound in 30 Minutes';
+            frame.setAttribute('frameborder', '0');
+            frame.setAttribute('allowfullscreen', '');
+            frame.setAttribute('webkitallowfullscreen', '');
+            frame.setAttribute('mozallowfullscreen', '');
+            frame.loading = 'lazy';
+            frame.className = 'absolute inset-0 h-full w-full';
+            slot.appendChild(frame);
+          }
+
           function revealVideo() {
             document.documentElement.classList.add('webinar-registered');
+            mountLoom();
             var video = document.getElementById('webinar-video');
             if (video) video.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
+
+          if (document.documentElement.classList.contains('webinar-registered')) mountLoom();
 
           form.addEventListener('submit', function (event) {
             event.preventDefault();
