@@ -81,7 +81,9 @@ const faqs = [
     a: 'It’s my online membership community for people ready to manifest money, love, and purpose with live weekly workshops, hypnosis, nervous system tools, and full replays. It’s $22.22 a month with a free two-week trial.',
   },
 ];
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import levels from '../assets/webinar/money-wound-levels.png';
 ---
 
 <BaseLayout
@@ -280,12 +282,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-deepPurple mb-6">Why This Works When Affirmations Alone Didn’t</h2>
         <p class="text-lg text-gray-600">Money affirmations are powerful, but you can’t out-affirm a nervous system that thinks money equals danger. Healing your relationship with money means working where the wound actually lives: in your body, your brain, and your beliefs. That’s why this webinar blends neuroscience, nervous system regulation, hypnosis, and manifestation. You don’t just understand your money blocks. You feel them release.</p>
       </div>
-      <div class="md:col-span-5 aspect-[4/3] rounded-3xl border-2 border-dashed border-purple-300 bg-purple-50/80 flex items-center justify-center text-center px-8 text-sm font-semibold text-gray-600">
-        <div>
-          <b class="block text-xs tracking-[0.15em] uppercase text-brand-amethyst mb-2">[placeholder] Image</b>
-          Michelle at the whiteboard, 3D / 4D / 5D board visible
-        </div>
-      </div>
+      <Image
+        src={levels}
+        alt="3D fear, 4D questioning your reality, 5D manifesting: three levels of the money wound"
+        format="webp"
+        quality={82}
+        widths={[480, 768, 1235]}
+        sizes="(min-width: 768px) 42vw, 100vw"
+        class="md:col-span-5 w-full h-auto rounded-3xl object-contain"
+      />
     </div>
   </section>
 
