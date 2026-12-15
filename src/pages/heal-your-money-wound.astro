@@ -175,14 +175,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section class="bg-white py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-brand-deepPurple text-center">This Is for You If</h2>
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <img src="/images/webinar/hand-on-heart.webp" alt="Woman with her hand on her heart, eyes closed" width="1400" height="1867" class="md:col-span-4 w-full aspect-[4/3] md:aspect-[4/5] object-cover object-[50%_35%] rounded-2xl border-4 border-white shadow-xl" />
-        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="mt-8 flex flex-col lg:flex-row gap-8 lg:gap-10 items-center">
+        <img src="/images/webinar/hand-on-heart.webp" alt="Woman with her hand on her heart, eyes closed" width="1400" height="1867" class="w-full max-w-xs lg:w-56 lg:max-w-none shrink-0 aspect-[4/3] lg:aspect-[4/5] object-cover object-[50%_35%] rounded-2xl border-4 border-white shadow-xl" />
+        <div class="w-full flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start self-center h-fit">
           {fit.map((line) => (
-            <div class="flex gap-3 items-start p-4 rounded-3xl bg-[#faf6ff] border border-purple-100 text-gray-700">
-              <svg class="w-6 h-6 shrink-0 mt-0.5" viewBox="0 0 20 20" aria-hidden="true">
+            <div class="flex gap-2.5 items-center h-auto min-h-0 rounded-2xl bg-[#faf6ff] border border-purple-100 px-3.5 py-2.5 text-[15px] leading-snug text-gray-700">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="10" cy="10" r="10" fill="#efe6f7"></circle>
                 <path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#4a2574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
@@ -227,18 +227,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="spiritual-gradient relative overflow-hidden py-16 sm:py-24">
     <div class="absolute w-[30rem] h-[30rem] rounded-full bg-brand-sunsetPeach/35 blur-3xl -top-40 -right-24 pointer-events-none"></div>
     <div class="absolute w-80 h-80 rounded-full bg-brand-gold/20 blur-3xl -bottom-32 -left-16 pointer-events-none"></div>
-    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center">
-      <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Keep Going Inside Manifesting Miracles Academy</h2>
-      <p class="mt-5 text-lg text-purple-100">This webinar opens the door. Inside Manifesting Miracles Academy, we walk through it together every single week.</p>
-      <p class="mt-3 text-lg text-purple-100">You didn’t get this wound in one night, and you won’t heal it in one either. One hour a week makes you one percent better. Stay with it for a year, and you’re a different person.</p>
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 text-center">
+      <h2 class="font-serif text-[1.7rem] sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.15] max-w-[16em] mx-auto">
+        <span class="block">Keep Going Inside</span>
+        <span class="block text-balance">Manifesting Miracles Academy</span>
+      </h2>
+      <p class="mt-5 text-lg text-purple-100 text-pretty max-w-[34rem] mx-auto leading-relaxed">This webinar opens the door. Inside Manifesting Miracles Academy, we walk through it together every single week.</p>
+      <p class="mt-3 text-lg text-purple-100 text-pretty max-w-[34rem] mx-auto leading-relaxed">You didn’t get this wound in one night, and you won’t heal it in one either. One hour a week makes you one percent better. Stay with it for a year, and you’re a different person.</p>
       <div class="mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-left">
-        <img src="/images/webinar/women-community.webp" alt="Group of smiling women together" width="1400" height="933" class="md:col-span-5 w-full aspect-[3/2] object-cover object-[50%_40%] rounded-2xl border-4 border-white/80 shadow-xl" />
-        <div class="md:col-span-7">
+        <img src="/images/webinar/women-community.webp" alt="Group of smiling women together" width="1400" height="933" class="md:col-span-4 w-full aspect-[3/2] object-cover object-[50%_40%] rounded-2xl border-4 border-white/80 shadow-xl" />
+        <div class="md:col-span-8 self-center h-fit">
           <p class="font-serif text-2xl font-semibold text-white">Here’s what you get:</p>
-          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 content-start">
             {gets.map((item) => (
-              <div class="flex gap-3 items-start rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-white text-sm">
-                <i class="mt-1.5 w-2.5 h-2.5 rounded-full bg-brand-sunsetPeach shrink-0"></i>
+              <div class="flex gap-2.5 items-center h-auto min-h-0 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-white text-sm leading-snug">
+                <i class="w-2.5 h-2.5 rounded-full bg-brand-sunsetPeach shrink-0"></i>
                 <span>{item}</span>
               </div>
             ))}
@@ -250,8 +253,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p class="font-serif italic text-xl sm:text-2xl text-white">And when you join, I write your name on a candle and speak abundance over it. Personally.</p>
       </div>
       <p class="mt-6 font-serif text-2xl sm:text-[28px] font-semibold text-brand-gold">All of this for $22.22 a month, and you can try it free for two weeks.</p>
-      <a href="#placeholder" class="mt-7 inline-flex items-center justify-center px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-lg">Start My 2-Week Free Trial</a>
-      <p class="mt-2 text-[10px] font-bold uppercase tracking-[0.08em] text-brand-sunsetPeach">[placeholder] button link (Thinkific trial)</p>
+      <a href="https://manifestingmiracles.thinkific.com/enroll/3201156?price_id=4087622" class="mt-7 inline-flex items-center justify-center px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-lg">Start My 2-Week Free Trial</a>
       <p class="mt-8 font-serif italic text-xl sm:text-[22px] text-purple-100">You just invested thirty minutes in your money. Don’t stop here.</p>
     </div>
   </section>
@@ -276,8 +278,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="sunset-gradient py-16 sm:py-24 text-center">
     <div class="max-w-4xl mx-auto px-5">
       <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl italic font-medium text-brand-deepPurple">Everything is always working out for you.</h2>
-      <a href="#placeholder" class="mt-8 inline-flex items-center justify-center px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-lg">Join Manifesting Miracles Academy</a>
-      <p class="mt-2 text-[10px] font-bold uppercase tracking-[0.08em] text-brand-sunsetPeach">[placeholder] button link (Academy)</p>
+      <a href="https://manifestingmiracles.thinkific.com/enroll/3201156?price_id=4087622" class="mt-8 inline-flex items-center justify-center px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-lg">Join Manifesting Miracles Academy</a>
     </div>
   </section>
 </BaseLayout>

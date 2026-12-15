@@ -410,5 +410,5 @@ Pendiente en esta pagina:
 1. El video sigue como caja 16:9 con el texto `[Video del webinar aquí]`.
 2. El formulario es visual: nombre, correo y el boton `[placeholder] Watch now`. El titulo del formulario es `[placeholder] Form heading, e.g. get instant access`. No envia datos.
 3. La foto de Michelle en la pizarra es un recuadro con `[placeholder] Image` y el texto "Michelle at the whiteboard, 3D / 4D / 5D board visible".
-4. "Start My 2-Week Free Trial" apunta a `#placeholder` y muestra `[placeholder] button link (Thinkific trial)`.
-5. "Join Manifesting Miracles Academy" apunta a `#placeholder` y muestra `[placeholder] button link (Academy)`.
+4. "Start My 2-Week Free Trial" y "Join Manifesting Miracles Academy" abren el checkout de Thinkific (`/enroll/3201156?price_id=4087622`). Los otros precios del sitio siguen en `#placeholder`.
+5. El video, el formulario y la foto de la pizarra siguen como placeholders.
