@@ -90,6 +90,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   ogImage="/images/webinar/michelle-hero.webp"
   ogAlt="Michelle J. Lamont"
 >
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    try {
+      if (localStorage.getItem('mjl-heal-your-money-wound-registered') === '1') {
+        document.documentElement.classList.add('webinar-registered');
+      }
+    } catch (error) {}
+  </script>
+  <style is:global>
+    html.js:not(.webinar-registered) #webinar-video { display: none; }
+    html.js.webinar-registered #webinar-form { display: none; }
+  </style>
   <section class="relative overflow-hidden bg-[#faf6ff] py-14 sm:py-20">
     <div class="aurora-glow w-[32rem] h-[32rem] bg-brand-sunsetPeach/30 top-1/4 left-1/2 -translate-x-1/2"></div>
     <div class="aurora-glow w-80 h-80 bg-brand-amethyst/35 top-8 left-8"></div>
@@ -107,7 +119,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         A free 30-minute webinar on where your money blocks came from, how to catch them in real time, and how to become the signal abundance finds.
       </p>
 
-      <div id="video" class="mt-8 sm:mt-10 rounded-2xl border-4 border-white bg-white p-2 shadow-2xl">
+      <div id="webinar-video" class="webinar-step-video mt-8 sm:mt-10 scroll-mt-28 rounded-2xl border-4 border-white bg-white p-2 shadow-2xl">
         <div class="relative aspect-video rounded-2xl spiritual-gradient flex flex-col items-center justify-center gap-4 overflow-hidden px-6">
           <div class="absolute w-80 h-80 rounded-full bg-brand-sunsetPeach/30 blur-3xl -right-16 -bottom-20"></div>
           <div class="relative z-10 w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose flex items-center justify-center shadow-lg" aria-hidden="true">
@@ -119,22 +131,80 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
 
-      <form class="glass-card mx-auto mt-8 w-full max-w-3xl rounded-3xl px-5 py-5 sm:px-6 text-left" onsubmit="return false">
+      <form id="webinar-form" class="webinar-step-form glass-card mx-auto mt-8 w-full max-w-3xl rounded-3xl px-5 py-5 sm:px-6 text-left" action="#webinar-video" method="post" novalidate>
         <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-sunsetPeach mb-3">[placeholder] Form heading, e.g. get instant access</p>
+        <p id="webinar-form-error" class="hidden text-sm text-red-800 mb-3" role="alert"></p>
         <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500 mb-1.5" for="webinar-name">Name</label>
-            <input id="webinar-name" type="text" placeholder="Your name" disabled class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-500" />
+            <input id="webinar-name" name="name" type="text" autocomplete="name" placeholder="Your name" required class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-800 placeholder:text-gray-400" />
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500 mb-1.5" for="webinar-email">Email</label>
-            <input id="webinar-email" type="email" placeholder="Your email" disabled class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-500" />
+            <input id="webinar-email" name="email" type="email" autocomplete="email" placeholder="Your email" required class="w-full px-4 py-3.5 rounded-full border border-purple-200 bg-white text-sm text-gray-800 placeholder:text-gray-400" />
           </div>
-          <button type="button" class="h-[50px] px-6 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-md">
+          <button type="submit" class="h-[50px] px-6 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-sunsetPeach to-brand-warmRose text-brand-deepPurple shadow-md">
             [placeholder] Watch now
           </button>
         </div>
       </form>
+      <script is:inline>
+        (function () {
+          var form = document.getElementById('webinar-form');
+          var nameInput = document.getElementById('webinar-name');
+          var emailInput = document.getElementById('webinar-email');
+          var error = document.getElementById('webinar-form-error');
+          var storageKey = 'mjl-heal-your-money-wound-registered';
+          if (!form || !nameInput || !emailInput) return;
+
+          function isEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+          }
+
+          function showError(message) {
+            error.textContent = message;
+            error.classList.remove('hidden');
+          }
+
+          // TODO: Send { name, email } to Kit when the webinar form is connected.
+          // Return a rejected promise if Kit fails so the video stays hidden.
+          function submitWebinarRegistrationToKit(details) {
+            return Promise.resolve(details);
+          }
+
+          function revealVideo() {
+            document.documentElement.classList.add('webinar-registered');
+            var video = document.getElementById('webinar-video');
+            if (video) video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var name = nameInput.value.trim();
+            var email = emailInput.value.trim();
+            nameInput.setAttribute('aria-invalid', name ? 'false' : 'true');
+            emailInput.setAttribute('aria-invalid', isEmail(email) ? 'false' : 'true');
+            if (!name) {
+              showError('Please enter your name.');
+              nameInput.focus();
+              return;
+            }
+            if (!isEmail(email)) {
+              showError('Please enter a valid email.');
+              emailInput.focus();
+              return;
+            }
+            error.textContent = '';
+            error.classList.add('hidden');
+            submitWebinarRegistrationToKit({ name: name, email: email }).then(function () {
+              try {
+                localStorage.setItem(storageKey, '1');
+              } catch (storageError) {}
+              revealVideo();
+            });
+          });
+        })();
+      </script>
     </div>
   </section>
 
