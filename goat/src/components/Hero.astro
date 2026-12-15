@@ -163,11 +163,11 @@ const backgroundReady = imageIsReady(copy.background);
                     {copy.bonusLabel}
                   </p>
                   <p class="mt-3 text-sm leading-relaxed text-navy-950">
-                    {copy.bonusBody.includes('(Only 4 left)') ? (
+                    {copy.bonusBody.includes('(Only 3 left)') ? (
                       <>
-                        {copy.bonusBody.split('(Only 4 left)')[0]}
-                        <strong class="font-bold">(Only 4 left)</strong>
-                        {copy.bonusBody.split('(Only 4 left)')[1]}
+                        {copy.bonusBody.split('(Only 3 left)')[0]}
+                        <strong class="font-bold">(Only 3 left)</strong>
+                        {copy.bonusBody.split('(Only 3 left)')[1]}
                       </>
                     ) : (
                       copy.bonusBody

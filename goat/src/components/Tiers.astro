@@ -122,11 +122,11 @@ const ribbonById: Record<string, string> = copy.ribbons
                     </p>
                     {tier.bonusBody && (
                       <p class="mt-3 text-sm leading-relaxed">
-                        {tier.bonusBody.includes('(Only 4 left)') ? (
+                        {tier.bonusBody.includes('(Only 3 left)') ? (
                           <>
-                            {tier.bonusBody.split('(Only 4 left)')[0]}
-                            <strong class="font-bold">(Only 4 left)</strong>
-                            {tier.bonusBody.split('(Only 4 left)')[1]}
+                            {tier.bonusBody.split('(Only 3 left)')[0]}
+                            <strong class="font-bold">(Only 3 left)</strong>
+                            {tier.bonusBody.split('(Only 3 left)')[1]}
                           </>
                         ) : (
                           tier.bonusBody
@@ -160,11 +160,11 @@ const ribbonById: Record<string, string> = copy.ribbons
                     </p>
                     {tier.earlyBirdBox.bonusBody && (
                       <p class="mt-3 text-sm leading-relaxed">
-                        {tier.earlyBirdBox.bonusBody.includes('(Only 4 left)') ? (
+                        {tier.earlyBirdBox.bonusBody.includes('(Only 3 left)') ? (
                           <>
-                            {tier.earlyBirdBox.bonusBody.split('(Only 4 left)')[0]}
-                            <strong class="font-bold">(Only 4 left)</strong>
-                            {tier.earlyBirdBox.bonusBody.split('(Only 4 left)')[1]}
+                            {tier.earlyBirdBox.bonusBody.split('(Only 3 left)')[0]}
+                            <strong class="font-bold">(Only 3 left)</strong>
+                            {tier.earlyBirdBox.bonusBody.split('(Only 3 left)')[1]}
                           </>
                         ) : (
                           tier.earlyBirdBox.bonusBody
