@@ -91,7 +91,7 @@ export const hero = {
   accentClass: 'text-3xl sm:text-4xl lg:text-5xl',
   intro: [
     {
-      text: "G.O.A.T. Your 2027 is a live transformation. When you join, you're not signing up for a course, you're stepping into an experience. G.O.A.T. Your Greatest Year Ever is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
+      text: "G.O.A.T. Your 2027 is a live transformation. When you join, you're not signing up for a course, you're stepping into an experience. G.O.A.T. Your 2027: Make the Spotlight Find You is where you retire the version of you that keeps playing small and become the person opportunities can't stop finding. ",
     },
   ],
   tagline: 'Not for a year. For the rest of your life.',
@@ -116,8 +116,8 @@ export const hero = {
   cardKicker: '2027 IS YOUR YEAR',
   cardStatus: 'Enrollment Open',
   cardStart: 'Starts January 10, 2027 · 7 PM ET',
-  cardTitleLines: ['G.O.A.T.', 'Your Greatest Year Ever'],
-  cardTitle: 'G.O.A.T. Your Greatest Year Ever',
+  cardTitleLines: ['G.O.A.T. Your 2027:', 'Make the Spotlight Find You'],
+  cardTitle: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
   cardBodyLines: [
     'Enrollment is $777 through January 7, 2027 at 11:59 PM ET.',
     'Starting January 8, the price is $888.',
@@ -166,8 +166,8 @@ export const pillars = {
       image: {
         src: '/images/michelle-hero-full.webp',
         suggestedSrc: '/images/michelle-hero-full.webp',
-        alt: 'Michelle J. Lamont, G.O.A.T. 2027 Your Greatest Year Ever, Make the Spotlight Find You, 25 Seats, Kickoff January 10, 2027',
-        placeholder: 'Michelle J. Lamont, G.O.A.T. 2027 Your Greatest Year Ever, Make the Spotlight Find You, 25 Seats, Kickoff January 10, 2027',
+        alt: 'Michelle J. Lamont, G.O.A.T. Your 2027: Make the Spotlight Find You, 25 Seats, Kickoff January 10, 2027',
+        placeholder: 'Michelle J. Lamont, G.O.A.T. Your 2027: Make the Spotlight Find You, 25 Seats, Kickoff January 10, 2027',
         sourceUrl: '',
       },
       poster: true,
@@ -381,7 +381,7 @@ export const tiers = {
       featured: true,
       badge: 'Only 25 seats',
       level: 'Level 01',
-      title: 'G.O.A.T. Your Greatest Year Ever',
+      title: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
       price: '$777',
       priceSuffix: 'after',
       struck: '$888',
@@ -478,7 +478,7 @@ export const schedule = {
     { label: 'Private group chat:', text: ' January through April.' },
     {
       label: 'After G.O.A.T.:',
-      text: ' Next Level keeps a quarterly Spotlight Circle (one day, four times a year) and a private 30-minute check-in every quarter, February through December. Legend includes two private sessions each month, the Legend Mastermind Circle quarterly, private Voxer, and a two-day intensive (frequency to confirm). 10 Next Level seats. 4 Legend seats.',
+      text: ' Next Level keeps a quarterly Spotlight Circle (one day, four times a year) and a private 30-minute check-in every quarter, February through December. Legend includes two private sessions each month, the Legend Mastermind Circle quarterly, private Voxer, and a two-day intensive. 10 Next Level seats. 4 Legend seats.',
     },
   ],
 };
@@ -524,7 +524,7 @@ export const finalCta = {
   title: 'Two versions of you\nwill walk into 2027.',
   lead: 'Your G.O.A.T. year starts January 10.',
   closing:
-    'One waits for permission. One takes up space and is ready to G.O.A.T. their year. Enrollment is $777, or 6 payments of $129.',
+    'One waits for permission. One takes up space and is ready to G.O.A.T. their year. Enrollment is $777, or 6 payments of $129.50.',
   bonusLabel: '',
   bonusBody: '',
   quote: 'Everything is always working out for you.',

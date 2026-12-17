@@ -1,6 +1,6 @@
 # GOAT 2027
 
-Landing del curso **GOAT 2027: Your Greatest Year Ever**, hecha con Astro. El texto publicado esta en ingles, como en el sample de Marian. Esta carpeta es un proyecto aparte: no forma parte del sitio HTML de la raiz.
+Landing del curso **G.O.A.T. Your 2027: Make the Spotlight Find You**, hecha con Astro. El texto publicado esta en ingles, como en el sample de Marian. Esta carpeta es un proyecto aparte: no forma parte del sitio HTML de la raiz.
 
 ## Como correr el proyecto
 

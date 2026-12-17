@@ -117,7 +117,7 @@ const backgroundReady = imageIsReady(copy.background);
           <h2 class="mt-3 font-serif text-3xl font-medium leading-tight text-navy-950 sm:text-4xl">
             {copy.cardTitleLines?.length ? (
               copy.cardTitleLines.map((line, index) => (
-                <span class:list={['block', index > 0 && 'whitespace-nowrap text-[1.55rem] sm:text-[1.85rem] xl:text-4xl']}>{line}</span>
+                <span class:list={['block', index > 0 && 'text-[1.55rem] sm:text-[1.85rem] xl:text-4xl']}>{line}</span>
               ))
             ) : (
               copy.cardTitle

@@ -69,7 +69,7 @@ const bonusGet = `The first ${offer.bonusSeats} to join get a free ${offer.bonus
 const bonusReceive = `The first ${offer.bonusSeats} to join receive a free ${offer.bonusLength} private session with Michelle (${offer.bonusValue} value).`;
 
 export const seo = {
-  title: 'GOAT 2027: Your Greatest Year Ever \u2014 Michelle J. Lamont',
+  title: 'G.O.A.T. Your 2027: Make the Spotlight Find You | Michelle J. Lamont',
   description: `GOAT means Greatest Of All Time. Step into the spotlight, take up space, and claim your biggest year with Michelle J. Lamont. ${offer.seats} seats. Kickoff ${kickoffLong}.`,
   canonical: 'https://goat.michellejlamont.com/',
   ogImage: '/og.png',
@@ -146,8 +146,8 @@ export const topBar = {
 export const hero = {
   eyebrow: '2027 Lock-In Container',
   season: offer.season,
-  titleLead: 'GOAT 2027:',
-  titleAccent: 'Your Greatest Year Ever',
+  titleLead: 'G.O.A.T. Your 2027:',
+  titleAccent: 'Make the Spotlight Find You',
   intro: [
     {
       text: 'This is the year you put yourself on display. Stop waiting for permission. Stop playing small. ',
@@ -165,7 +165,7 @@ export const hero = {
   ],
   cardKicker: '2027 IS YOUR YEAR',
   cardStatus: 'Enrollment Open',
-  cardTitle: 'GOAT 2027: Your Greatest Year Ever',
+  cardTitle: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
   cardBody:
     '6 live weeks with Michelle J. Lamont, recorded teachings & workbooks in February and March, plus a private Voxer container from January through April.',
   priceLabel: 'Enrollment',
@@ -236,7 +236,7 @@ export const about = {
     ],
     [
       {
-        text: 'GOAT Your Greatest Year Ever is 6 live weeks: 4 weeks from January into February, including ',
+        text: 'G.O.A.T. Your 2027: Make the Spotlight Find You is 6 live weeks: 4 weeks from January into February, including ',
       },
       {
         text: `The GOAT Gate on ${offer.goatGateDate} (Lunar New Year)`,
@@ -335,7 +335,7 @@ export const tiers = {
       featured: true,
       badge: `${offer.seats} Seats \u00b7 Enrollment Open`,
       level: 'Level 01',
-      title: 'GOAT Your Greatest Year Ever',
+      title: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
       price: offer.offerPrice,
       priceSuffix: 'after',
       struck: offer.standardPrice,
@@ -374,7 +374,7 @@ export const tiers = {
       priceNote: '',
       checkoutUrl: checkout.tier2,
       inclusions: [
-        { strong: 'Everything in GOAT Your Greatest Year Ever', rest: '' },
+        { strong: 'Everything in G.O.A.T. Your 2027: Make the Spotlight Find You', rest: '' },
         { strong: '', rest: 'One group coaching call a month from February to December' },
         { strong: '', rest: 'A small 2-day reset workshop each quarter' },
         { strong: '', rest: 'A short private check-in with Michelle each quarter' },
@@ -519,7 +519,7 @@ export const faq = {
     },
     {
       question: 'How many seats are there?',
-      answer: `${offer.seats} seats in GOAT Your Greatest Year Ever. GOAT Legend is limited to about ${offer.legendCapacity} people.`,
+      answer: `${offer.seats} seats in G.O.A.T. Your 2027: Make the Spotlight Find You. GOAT Legend is limited to about ${offer.legendCapacity} people.`,
     },
     {
       question: 'What is the difference between the three levels?',
@@ -549,5 +549,5 @@ export const finalCta = {
 };
 
 export const footer = {
-  line: '\u00a9 2027 Michelle J. Lamont \u00b7 GOAT 2027: Your Greatest Year Ever',
+  line: '\u00a9 2027 Michelle J. Lamont \u00b7 G.O.A.T. Your 2027: Make the Spotlight Find You',
 };
