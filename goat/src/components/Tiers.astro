@@ -57,8 +57,7 @@ const ribbonById: Record<string, string> = copy.ribbons
             <article
               id={tier.anchor}
               class:list={[
-                'relative flex scroll-mt-28 flex-col rounded-2xl p-8 sm:p-9',
-                tier.earlyBirdBox ? 'self-start' : 'lg:h-full',
+                'relative flex scroll-mt-28 flex-col rounded-2xl p-8 sm:p-9 lg:h-full',
                 dark
                   ? 'border-2 border-gold-500 bg-navy-950 text-ivory shadow-card'
                   : 'border border-gold-500/30 bg-ivory text-ink shadow-card',
@@ -77,7 +76,7 @@ const ribbonById: Record<string, string> = copy.ribbons
                 </p>
               )}
 
-              <div class:list={[!tier.earlyBirdBox && 'lg:flex-1']}>
+              <div class="lg:flex-1">
                 <p class:list={['mt-2 block text-xs font-semibold uppercase tracking-[0.18em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
                   {tier.level}
                 </p>
@@ -112,12 +111,12 @@ const ribbonById: Record<string, string> = copy.ribbons
                   ))}
                 </ul>
 
-                {tier.bonusHighlight && tier.bonusLabel ? (
-                  <div class:list={['mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950', tier.bonusLabel === 'Early-Bird Bonus' && 'mk-eb-rel']}>
-                    {copy.ribbons && tier.bonusLabel === 'Early-Bird Bonus' && (
-                      <SeatRibbon uid={`${tier.id}eb`} kind="early" label={copy.ribbons.earlyBird} soldOut={copy.ribbons.earlyBirdSoldOut} />
-                    )}
-                    <div class={tier.bonusLabel === 'Early-Bird Bonus' ? 'mk-eb-copy' : undefined}>
+                {tier.bonusLabel === 'Early-Bird Bonus' && tier.bonusHighlight ? (
+                  <p class="mt-6 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed text-navy-950">
+                    {tier.bonusHighlight}
+                  </p>
+                ) : tier.bonusHighlight && tier.bonusLabel ? (
+                  <div class="mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.bonusLabel}
                     </p>
@@ -125,7 +124,6 @@ const ribbonById: Record<string, string> = copy.ribbons
                     <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed">
                       {tier.bonusHighlight}
                     </p>
-                    </div>
                   </div>
                 ) : (
                   tier.bonusLabel && (
@@ -137,25 +135,7 @@ const ribbonById: Record<string, string> = copy.ribbons
                 )}
               </div>
 
-              <div class:list={[!tier.earlyBirdBox && 'mt-6']}>
-                {tier.earlyBirdBox && (
-                  <div class="mk-eb-rel mb-4 mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
-                    {copy.ribbons && (
-                      <SeatRibbon uid={`${tier.id}box`} kind="early" label={copy.ribbons.earlyBird} soldOut={copy.ribbons.earlyBirdSoldOut} />
-                    )}
-                    <div class="mk-eb-copy">
-                    <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
-                      {tier.earlyBirdBox.bonusLabel}
-                    </p>
-                    {tier.earlyBirdBox.bonusBody && <p class="mt-3 text-sm leading-relaxed">{tier.earlyBirdBox.bonusBody}</p>}
-                    {tier.earlyBirdBox.bonusHighlight && (
-                      <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed">
-                        {tier.earlyBirdBox.bonusHighlight}
-                      </p>
-                    )}
-                    </div>
-                  </div>
-                )}
+              <div class="mt-6">
                 {tier.bonusHighlight && !tier.bonusLabel && (
                   <div class="mb-4 rounded-xl border border-gold-500 bg-cream p-4 text-sm font-semibold leading-relaxed text-navy-950">
                     {tier.bonusHighlight}
@@ -201,6 +181,14 @@ const ribbonById: Record<string, string> = copy.ribbons
         })
       }
     </div>
+    <aside class="mk-eb-claim" aria-label="Early-Bird Bonus">
+      <div class="mk-eb-claim-row">
+        <p class="mk-eb-claim-pill">Early-Bird Bonus</p>
+        <p class="mk-eb-claim-sold">Sold out</p>
+      </div>
+      <p>First 10 buyers received a free 30-minute 1:1 session with Michelle ($111 Value).</p>
+      <p>All 10 spots claimed.</p>
+    </aside>
     {copy.between && (
       <p class="mx-auto mt-12 max-w-2xl text-center text-base leading-relaxed text-ivory sm:text-lg">
         {copy.between}

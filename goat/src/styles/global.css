@@ -381,3 +381,49 @@ body.mk-f .v2-motion #checkout-tier3 > p.absolute {
   text-transform: uppercase;
   cursor: not-allowed;
 }
+
+.mk-eb-claim {
+  max-width: 640px;
+  margin: 28px auto 0;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: #fbf7ec;
+  color: #0b1a33;
+  text-align: center;
+}
+
+.mk-eb-claim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.mk-eb-claim-pill,
+.mk-eb-claim-sold {
+  margin: 0;
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.mk-eb-claim-pill {
+  background: #f3c969;
+  color: #0b1a33;
+}
+
+.mk-eb-claim-sold {
+  background: #d92d30;
+  color: #fff;
+}
+
+.mk-eb-claim p:not(.mk-eb-claim-pill):not(.mk-eb-claim-sold) {
+  margin: 0.7rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
