@@ -364,3 +364,20 @@ body.mk-f .v2-motion #checkout-tier3 > p.absolute {
   width: 100%;
   height: auto;
 }
+
+.mk-sold-cta {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: #c9a227;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: not-allowed;
+}

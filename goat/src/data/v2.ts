@@ -58,19 +58,19 @@ const shot = (file: string, alt: string) => ({
 
 const earlyBird = {
   bonusLabel: 'Early-Bird Bonus',
-  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. (Only 2 left) ($111 Value)',
+  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. ($111 Value)',
   bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
 };
 
 // Ribbon counts. Change the labels here. This is the only place those numbers are set.
 // earlyBirdSoldOut: set to true when the 10 bonus spots are gone.
-// That adds the class mk-eb-sold, which hides the "2 LEFT" ribbon and shows the two-line SOLD / OUT ribbon.
+// That adds the class mk-eb-sold, which hides the countdown ribbon and shows the two-line SOLD / OUT ribbon.
 export const seatMarks = {
   goat: '21 LEFT',
-  nextLevel: '8 LEFT',
-  legend: '2 LEFT',
-  earlyBird: '2 LEFT',
-  earlyBirdSoldOut: false,
+  nextLevel: '7 LEFT',
+  legend: 'SOLD OUT',
+  earlyBird: '',
+  earlyBirdSoldOut: true,
 };
 
 export const showMediaCards = false;
@@ -110,7 +110,7 @@ export const hero = {
     {
       image: shot('hero-card-legend.webp', 'Michelle in a blue dress beside a gold mirror on the beach, with the word Legend'),
       caption: 'Legend',
-      href: checkoutLinks.legend.full,
+      href: '#checkout-tier3',
     },
   ],
   cardKicker: '2027 IS YOUR YEAR',
@@ -455,6 +455,7 @@ export const tiers = {
       bonusBody: '',
       bonusHighlight: 'Once you enroll you will have a welcome 1-on-1 zoom with Michelle to go over the details of Legend',
       cta: 'CLAIM MY LEGEND SEAT',
+      soldOut: true,
     },
   ],
 };

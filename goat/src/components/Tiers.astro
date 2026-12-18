@@ -8,6 +8,7 @@ type PayOption = { label: string; url: string };
 type TierItem = (typeof tiers.items)[number] & {
   plans?: PayOption[];
   bonusHighlight?: string;
+  soldOut?: boolean;
   earlyBirdBox?: {
     bonusLabel: string;
     bonusBody: string;
@@ -120,19 +121,7 @@ const ribbonById: Record<string, string> = copy.ribbons
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.bonusLabel}
                     </p>
-                    {tier.bonusBody && (
-                      <p class="mt-3 text-sm leading-relaxed">
-                        {tier.bonusBody.includes('(Only 2 left)') ? (
-                          <>
-                            {tier.bonusBody.split('(Only 2 left)')[0]}
-                            <strong class="font-bold">(Only 2 left)</strong>
-                            {tier.bonusBody.split('(Only 2 left)')[1]}
-                          </>
-                        ) : (
-                          tier.bonusBody
-                        )}
-                      </p>
-                    )}
+                    {tier.bonusBody && <p class="mt-3 text-sm leading-relaxed">{tier.bonusBody}</p>}
                     <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed">
                       {tier.bonusHighlight}
                     </p>
@@ -158,19 +147,7 @@ const ribbonById: Record<string, string> = copy.ribbons
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.earlyBirdBox.bonusLabel}
                     </p>
-                    {tier.earlyBirdBox.bonusBody && (
-                      <p class="mt-3 text-sm leading-relaxed">
-                        {tier.earlyBirdBox.bonusBody.includes('(Only 2 left)') ? (
-                          <>
-                            {tier.earlyBirdBox.bonusBody.split('(Only 2 left)')[0]}
-                            <strong class="font-bold">(Only 2 left)</strong>
-                            {tier.earlyBirdBox.bonusBody.split('(Only 2 left)')[1]}
-                          </>
-                        ) : (
-                          tier.earlyBirdBox.bonusBody
-                        )}
-                      </p>
-                    )}
+                    {tier.earlyBirdBox.bonusBody && <p class="mt-3 text-sm leading-relaxed">{tier.earlyBirdBox.bonusBody}</p>}
                     {tier.earlyBirdBox.bonusHighlight && (
                       <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed">
                         {tier.earlyBirdBox.bonusHighlight}
@@ -184,6 +161,12 @@ const ribbonById: Record<string, string> = copy.ribbons
                     {tier.bonusHighlight}
                   </div>
                 )}
+                {tier.soldOut ? (
+                  <button type="button" class="mk-sold-cta" disabled aria-disabled="true">
+                    Sold out
+                  </button>
+                ) : (
+                  <>
                 {tier.plans && tier.plans.length > 0 && (
                   <label class="mb-4 block" for={`${tier.id}-pay`}>
                     <span class:list={['mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em]', dark ? 'text-gold-300' : 'text-gold-ink']}>
@@ -210,6 +193,8 @@ const ribbonById: Record<string, string> = copy.ribbons
                 >
                   {tier.cta}
                 </CtaLink>
+                  </>
+                )}
               </div>
             </article>
           );
