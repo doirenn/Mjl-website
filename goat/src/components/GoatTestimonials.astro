@@ -1,0 +1,78 @@
+---
+const items = [
+  {
+    name: 'Laura',
+    result: '✦ $110,000 of debt wiped out + an international company reached out',
+    quote:
+      'I had not 1, but 2 life changing miracles happen to me\u2026 $110,000 of debt was completely wiped out and an international company reached out, wanting the educational platform I co-founded to be taught under their umbrella at a 50/50 split!',
+  },
+  {
+    name: 'Monica T.',
+    result: '✦ Changed careers after 25 years \u00b7 passed state exam with 98%',
+    quote:
+      'Because of her teachings, my mind is clearer, my anxiety is calmer, and I trusted myself enough to change careers after 25 years in the medical field. I became a licensed RCFE Administrator and passed my state exam with a 98%.',
+  },
+  {
+    name: 'Sully',
+    result: '✦ Substantial salary increase + unshakable confidence',
+    quote:
+      'Six weeks later, I\'ve not only secured a substantial salary increase but more importantly \u2013 I now recognize and advocate for my worth with unshakable confidence. \u2026 Now I approach opportunities thinking \u201cI deserve this\u201d instead of \u201cAm I good enough?\u201d',
+  },
+  {
+    name: 'Andrea B.',
+    result: '✦ Completely shifted my identity',
+    quote:
+      'Six months ago I identified with and maybe even as my anxiety, this community and these classes have really helped me completely shift my identity. I went from constantly worrying about worst case scenarios to truly believing that everything is working out for me.',
+  },
+  {
+    name: 'Jessica',
+    result: '✦ $40,000 in forgiven student loans',
+    quote:
+      'My life is a complete 180 since we first met last Spring. I am more peaceful, with better relationships with my children, a new partner and now $40,000 in forgiven student loans.',
+  },
+  {
+    name: 'Zauhra N.',
+    result: '✦ The fearless, eternal, amazing version of YOU',
+    quote:
+      'I almost do not recognize who I am in the mirror when I look back at myself 6 weeks ago before the program. \u2026 You also get to see YOU, the actual, fearless, eternal, amazing version of YOU.',
+  },
+  {
+    name: 'Castillian M.',
+    result: '✦ First very own place in Amsterdam \u00b7 paid doing what I love',
+    quote:
+      'As crazy as it is, as I\'m writing this I just turned 20, am moving into my first very own place in Amsterdam and get paid doing what I love.',
+  },
+  {
+    name: 'Stephanie S.',
+    result: '✦ I look like a different person now',
+    quote:
+      'I went back and watched part of my first session. I look like a different person now. \u2026 I have learned how to hold my boundaries and not to accept anything less than what I deserve.',
+  },
+];
+---
+
+<section id="testimonials" class="mk-t" aria-labelledby="testimonials-title">
+  <div class="shell">
+    <div class="mk-t-head">
+      <p class="mk-t-eye">Testimonials</p>
+      <h2 id="testimonials-title" class="mk-t-title">What happens when people work with me</h2>
+    </div>
+    <div class="mk-t-grid">
+      {
+        items.map((item) => (
+          <figure class="mk-t-card">
+            <div class="mk-t-qm" aria-hidden="true"></div>
+            <blockquote>
+              <p>{item.quote}</p>
+            </blockquote>
+            <figcaption class="mk-t-cap">
+              <span class="mk-t-rule" aria-hidden="true"></span>
+              <cite class="mk-t-name">{item.name}</cite>
+              <p class="mk-t-result">{item.result}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
