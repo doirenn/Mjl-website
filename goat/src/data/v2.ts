@@ -263,7 +263,7 @@ export const michelle = {
   name: 'Michelle J. Lamont',
   image: shot('meet-michelle-arm-up.webp', 'Michelle J. Lamont on the beach in a blue dress, one arm raised in the sunlight'),
   imagePosition: 'top' as const,
-  lead: 'I\u2019m Michelle J. Lamont: TEDx speaker, author, former red carpet TV publicist, and creator of Manifesting Miracles Academy. My award-winning podcast, Manifesting Miracles, has 1.3 million downloads and ranks in the top 0.5% of podcasts. And every hurricane season, national TV finds me.',
+  lead: 'I\u2019m Michelle J. Lamont: TEDx speaker, author, former red carpet TV publicist, and creator of Manifesting Miracles Academy. My award-winning podcast, Manifesting Miracles, has 1.3 million downloads and ranks in the top 0.5% of podcasts.',
   paragraphs: [
     [
       {
