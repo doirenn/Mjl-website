@@ -67,7 +67,7 @@ const earlyBird = {
 // That adds the class mk-eb-sold, which hides the countdown ribbon and shows the two-line SOLD / OUT ribbon.
 export const seatMarks = {
   goat: '21 LEFT',
-  nextLevel: '7 LEFT',
+  nextLevel: '6 LEFT',
   legend: 'SOLD OUT',
   earlyBird: '',
   earlyBirdSoldOut: true,
