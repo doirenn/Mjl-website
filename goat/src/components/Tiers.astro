@@ -27,8 +27,6 @@ const copy = (Astro.props.data ?? tiers) as Omit<typeof tiers, 'items'> & {
     goat: string;
     nextLevel: string;
     legend: string;
-    earlyBird: string;
-    earlyBirdSoldOut: boolean;
   };
 };
 
@@ -111,11 +109,7 @@ const ribbonById: Record<string, string> = copy.ribbons
                   ))}
                 </ul>
 
-                {tier.bonusLabel === 'Early-Bird Bonus' && tier.bonusHighlight ? (
-                  <p class="mt-6 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed text-navy-950">
-                    {tier.bonusHighlight}
-                  </p>
-                ) : tier.bonusHighlight && tier.bonusLabel ? (
+                {tier.bonusHighlight && tier.bonusLabel ? (
                   <div class="mt-6 rounded-xl border border-gold-500 bg-cream p-4 text-navy-950">
                     <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
                       {tier.bonusLabel}
@@ -181,14 +175,6 @@ const ribbonById: Record<string, string> = copy.ribbons
         })
       }
     </div>
-    <aside class="mk-eb-claim" aria-label="Early-Bird Bonus">
-      <div class="mk-eb-claim-row">
-        <p class="mk-eb-claim-pill">Early-Bird Bonus</p>
-        <p class="mk-eb-claim-sold">Sold out</p>
-      </div>
-      <p>First 10 buyers received a free 30-minute 1:1 session with Michelle ($111 Value).</p>
-      <p>All 10 spots claimed.</p>
-    </aside>
     {copy.between && (
       <p class="mx-auto mt-12 max-w-2xl text-center text-base leading-relaxed text-ivory sm:text-lg">
         {copy.between}

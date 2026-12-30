@@ -29,11 +29,11 @@ Todo esta en un solo archivo: `src/data/goat.ts`.
 
 Al inicio del archivo esta el objeto `offer`. Los precios confirmados son:
 
-- preventa `$777`, con el precio regular `$888` tachado
+- G.O.A.T. `$777`
 - GOAT Spotlight `$2,222`
 - GOAT Legend `$5,555`
 
-La preventa sigue hasta las primeras 15 plazas o hasta el 7 de enero, lo que ocurra primero. Despues el precio es `$888`.
+El precio de G.O.A.T. es `$777`.
 
 Las cuotas y el deposito de `$1,000` no se muestran. Los pagos se van a revisar a mano mas adelante.
 

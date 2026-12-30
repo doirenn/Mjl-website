@@ -56,21 +56,11 @@ const shot = (file: string, alt: string) => ({
   sourceUrl: '',
 });
 
-const earlyBird = {
-  bonusLabel: 'Early-Bird Bonus',
-  bonusBody: 'The first 10 people to enroll get a free 30 minutes 1:1 session with Michelle. ($111 Value)',
-  bonusHighlight: '$777 instead of $888. Save $111 when you enroll by January 7, 2027 at 11:59 PM ET.',
-};
-
 // Ribbon counts. Change the labels here. This is the only place those numbers are set.
-// earlyBirdSoldOut: set to true when the 10 bonus spots are gone.
-// That adds the class mk-eb-sold, which hides the countdown ribbon and shows the two-line SOLD / OUT ribbon.
 export const seatMarks = {
   goat: '20 LEFT',
   nextLevel: '6 LEFT',
   legend: 'SOLD OUT',
-  earlyBird: '',
-  earlyBirdSoldOut: true,
 };
 
 export const showMediaCards = false;
@@ -86,8 +76,10 @@ export const topBar = {
 export const hero = {
   eyebrow: 'A live transformation starting January 10th',
   season: 'Starts January 10, 2027',
-  titleLead: 'G.O.A.T. 2027:',
-  titleAccent: 'You Were Never Meant to Be the Best-Kept Secret in the Room.',
+  headlineLabel: 'G.O.A.T. 2027',
+  headline: "You don't have to want the spotlight to want a better life.",
+  titleLead: 'G.O.A.T. 2027',
+  titleAccent: "You don't have to want the spotlight to want a better life.",
   accentClass: 'text-3xl sm:text-4xl lg:text-5xl',
   intro: [
     {
@@ -118,18 +110,17 @@ export const hero = {
   cardStart: 'Starts January 10, 2027 · 7 PM ET',
   cardTitleLines: ['G.O.A.T. Your 2027:', 'Make the Spotlight Find You'],
   cardTitle: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
-  cardBodyLines: [
-    'Enrollment is $777 through January 7, 2027 at 11:59 PM ET.',
-    'Starting January 8, the price is $888.',
-  ],
-  cardBody: 'Enrollment is $777 through January 7, 2027 at 11:59 PM ET. Starting January 8, the price is $888.',
+  cardBodyLines: [],
+  cardBody: '',
   priceLabel: 'Enrollment',
   price: '$777',
-  priceAfter: '$888 after',
-  priceWindow: 'Through Jan 7, 11:59 PM ET',
+  priceAfter: '',
+  priceWindow: '',
   payFull: '',
   plans: goatPlans,
-  ...earlyBird,
+  bonusLabel: '',
+  bonusBody: '',
+  bonusHighlight: '',
   cta: 'CLAIM MY G.O.A.T. SEAT',
   checkoutUrl: checkoutLinks.goat.full,
   footnote: '25 seats. Kickoff January 10, 2027, 7 PM EST.',
@@ -383,8 +374,8 @@ export const tiers = {
       level: 'Level 01',
       title: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
       price: '$777',
-      priceSuffix: 'after',
-      struck: '$888',
+      priceSuffix: '',
+      struck: '',
       priceNote: '',
       plans: goatPlans,
       checkoutUrl: checkoutLinks.goat.full,
@@ -395,7 +386,9 @@ export const tiers = {
         got('', 'Four months in a private group chat with me, January through April.'),
         got('', 'An accountability buddy from your G.O.A.T. group'),
       ],
-      ...earlyBird,
+      bonusLabel: '',
+      bonusBody: '',
+      bonusHighlight: '',
       cta: 'CLAIM MY G.O.A.T. SEAT',
     },
     {

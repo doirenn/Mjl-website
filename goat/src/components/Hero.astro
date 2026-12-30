@@ -2,7 +2,6 @@
 import { hero } from '../data/goat';
 import { imageIsReady } from '../lib/image';
 import CtaLink from './CtaLink.astro';
-import SeatRibbon from './SeatRibbon.astro';
 import ImageSlot from './ImageSlot.astro';
 import RichText from './RichText.astro';
 
@@ -16,10 +15,8 @@ type HeroCopy = typeof hero & {
   cardStart?: string;
   cardTitleLines?: string[];
   cardBodyLines?: string[];
-  ribbons?: {
-    earlyBird: string;
-    earlyBirdSoldOut: boolean;
-  };
+  headline?: string;
+  headlineLabel?: string;
 };
 
 interface Props {
@@ -52,10 +49,21 @@ const backgroundReady = imageIsReady(copy.background);
           <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-ivory">{copy.season}</span>
         </p>
 
-        <h1 id="hero-title" class="text-5xl font-medium leading-[1.02] tracking-tight text-ivory sm:text-6xl lg:text-7xl">
-          {copy.titleLead}
-          <span class:list={['mt-1 block text-balance font-normal italic text-gold-300', 'accentClass' in copy && copy.accentClass]}>{copy.titleAccent}</span>
-        </h1>
+        {copy.headline ? (
+          <>
+            {copy.headlineLabel && (
+              <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">{copy.headlineLabel}</p>
+            )}
+            <h1 id="hero-title" class="text-balance font-serif text-4xl font-medium leading-[1.12] tracking-tight text-ivory sm:text-5xl lg:text-6xl">
+              {copy.headline}
+            </h1>
+          </>
+        ) : (
+          <h1 id="hero-title" class="text-5xl font-medium leading-[1.02] tracking-tight text-ivory sm:text-6xl lg:text-7xl">
+            {copy.titleLead}
+            <span class:list={['mt-1 block text-balance font-normal italic text-gold-300', 'accentClass' in copy && copy.accentClass]}>{copy.titleAccent}</span>
+          </h1>
+        )}
 
         <RichText parts={copy.intro} surface="dark" class="max-w-2xl text-base leading-relaxed text-ivory sm:text-lg" />
 
@@ -130,7 +138,7 @@ const backgroundReady = imageIsReady(copy.background);
               ))}
             </div>
           ) : (
-            <p class="mt-4 text-sm leading-relaxed text-pretty text-ink">{copy.cardBody}</p>
+            copy.cardBody && <p class="mt-4 text-sm leading-relaxed text-pretty text-ink">{copy.cardBody}</p>
           )}
 
           <div class="mt-6 space-y-3 rounded-xl border border-gold-500/60 bg-cream p-5">
@@ -139,44 +147,27 @@ const backgroundReady = imageIsReady(copy.background);
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">{copy.priceLabel}</p>
                 <p class="mt-1 flex flex-wrap items-baseline gap-2.5">
                   <span class="font-serif text-5xl font-medium text-navy-950">{copy.price}</span>
-                  <span class="text-sm text-ink-soft line-through">{copy.priceAfter}</span>
+                  {copy.priceAfter && <span class="text-sm text-ink-soft line-through">{copy.priceAfter}</span>}
                 </p>
               </div>
-              <p class="rounded-lg border border-gold-500/40 bg-ivory px-2.5 py-1 text-xs font-medium text-navy-950">
-                {copy.priceWindow}
-              </p>
+              {copy.priceWindow && (
+                <p class="rounded-lg border border-gold-500/40 bg-ivory px-2.5 py-1 text-xs font-medium text-navy-950">
+                  {copy.priceWindow}
+                </p>
+              )}
             </div>
             {copy.payFull && <p class="border-t border-gold-500/40 pt-3 text-xs font-semibold text-navy-950">{copy.payFull}</p>}
           </div>
 
-          {bonusHighlight ? (
-            <div class="mk-eb-rel mt-6 rounded-xl border border-gold-500 bg-cream p-4">
-              {copy.ribbons && (
-                <SeatRibbon uid="heroeb" kind="early" label={copy.ribbons.earlyBird} soldOut={copy.ribbons.earlyBirdSoldOut} />
-              )}
-              <div class="flex items-start gap-3">
-                <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
-                </svg>
-                <div class="mk-eb-copy">
-                  <p class="inline-block rounded-full bg-gold-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-950">
-                    {copy.bonusLabel}
-                  </p>
-                  <p class="mt-3 text-sm leading-relaxed text-navy-950">{copy.bonusBody}</p>
-                  <p class="mt-3 rounded-lg border border-gold-500/70 bg-gold-300/30 px-3 py-2 text-sm font-semibold leading-relaxed text-navy-950">
-                    {bonusHighlight}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : (
+          {(bonusHighlight || copy.bonusLabel || copy.bonusBody) && (
             <div class="mt-6 flex items-start gap-3 rounded-xl border border-gold-500/50 bg-ivory-deep p-4">
               <svg class="mt-0.5 h-5 w-5 shrink-0 text-gold-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
               </svg>
               <p class="text-xs leading-relaxed text-navy-950">
-                <strong class="font-semibold uppercase tracking-wider text-gold-ink">{copy.bonusLabel}</strong>{' '}
+                {copy.bonusLabel && <strong class="font-semibold uppercase tracking-wider text-gold-ink">{copy.bonusLabel}</strong>}{' '}
                 {copy.bonusBody}
+                {bonusHighlight && <span class="mt-2 block font-semibold">{bonusHighlight}</span>}
               </p>
             </div>
           )}

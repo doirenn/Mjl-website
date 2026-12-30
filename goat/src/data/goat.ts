@@ -27,7 +27,6 @@ export const offer = {
   bonusSeats: '15',
   legendCapacity: '4',
   offerPrice: '$777',
-  standardPrice: '$888',
   spotlightPrice: '$2,222',
   legendPrice: '$5,555',
   bonusLength: '30-minute',
@@ -39,8 +38,6 @@ export const offer = {
   kickoffShort: 'Jan 10, 2027',
   firstClassFull: 'Tuesday, January 12',
   firstClassMonthDay: 'January 12',
-  offerDeadline: 'January 7',
-  offerDeadlineShort: 'Jan 7',
   season: 'January \u2013 April 2027',
   liveTime: '7 PM ET',
   ecuadorJanFeb: '7 PM Ecuador',
@@ -170,8 +167,8 @@ export const hero = {
     '6 live weeks with Michelle J. Lamont, recorded teachings & workbooks in February and March, plus a private Voxer container from January through April.',
   priceLabel: 'Enrollment',
   price: offer.offerPrice,
-  priceAfter: `${offer.standardPrice} after`,
-  priceWindow: `First ${offer.bonusSeats} seats or ${offer.offerDeadlineShort}`,
+  priceAfter: '',
+  priceWindow: '',
   payFull: `Pay in full ${offer.offerPrice}`,
   bonusLabel: 'Enrollment bonus:',
   bonusBody: bonusReceive,
@@ -337,9 +334,9 @@ export const tiers = {
       level: 'Level 01',
       title: 'G.O.A.T. Your 2027: Make the Spotlight Find You',
       price: offer.offerPrice,
-      priceSuffix: 'after',
-      struck: offer.standardPrice,
-      priceNote: `Enrollment is ${offer.offerPrice} for the first ${offer.bonusSeats} seats or until ${offer.offerDeadline}, whichever comes first. Then ${offer.standardPrice}.`,
+      priceSuffix: '',
+      struck: '',
+      priceNote: '',
       checkoutUrl: checkout.tier1,
       inclusions: [
         {
@@ -511,7 +508,7 @@ export const faq = {
     },
     {
       question: 'How much is it?',
-      answer: `Enrollment is ${offer.offerPrice} until the first ${offer.bonusSeats} seats are filled, or until ${offer.offerDeadline}, whichever comes first. After that, the price is ${offer.standardPrice}. GOAT Spotlight is ${offer.spotlightPrice}. GOAT Legend is ${offer.legendPrice}.`,
+      answer: `Enrollment is ${offer.offerPrice}. GOAT Spotlight is ${offer.spotlightPrice}. GOAT Legend is ${offer.legendPrice}.`,
     },
     {
       question: 'Is there a bonus for joining early?',
@@ -537,7 +534,7 @@ export const finalCta = {
   eyebrow: '2027 Is Your Year',
   title: 'Claim your seat for your greatest year',
   lead: `${offer.seats} seats. Kickoff ${kickoffLong}.`,
-  closing: `Enrollment is ${offer.offerPrice} until the first ${offer.bonusSeats} seats are filled, or until ${offer.offerDeadline}, whichever comes first. After that, the price is ${offer.standardPrice}.`,
+  closing: `Enrollment is ${offer.offerPrice}.`,
   bonusLabel: 'Enrollment bonus:',
   bonusBody: bonusGet,
   quote:
