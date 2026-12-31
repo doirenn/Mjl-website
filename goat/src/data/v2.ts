@@ -58,7 +58,7 @@ const shot = (file: string, alt: string) => ({
 
 // Ribbon counts. Change the labels here. This is the only place those numbers are set.
 export const seatMarks = {
-  goat: '20 LEFT',
+  goat: '19 LEFT',
   nextLevel: '6 LEFT',
   legend: 'SOLD OUT',
 };
