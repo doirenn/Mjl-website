@@ -8,21 +8,21 @@ import { images, schedule as liveSchedule } from './goat';
  */
 export const checkoutLinks = {
   goat: {
-    full: 'https://manifestingmiracles.thinkific.com/enroll/3949598?price_id=4926493', // Pay in full $777
-    three: 'https://manifestingmiracles.thinkific.com/enroll/3949598?price_id=4926496', // 3 monthly payments of $259
-    six: 'https://manifestingmiracles.thinkific.com/enroll/3949598?price_id=4926495', // 6 monthly payments of $129.50
+    full: 'https://manifestingmiracles.michellejlamont.com/enroll/3949598?price_id=4926493', // Pay in full $777
+    three: 'https://manifestingmiracles.michellejlamont.com/enroll/3949598?price_id=4926496', // 3 monthly payments of $259
+    six: 'https://manifestingmiracles.michellejlamont.com/enroll/3949598?price_id=4926495', // 6 monthly payments of $129.50
   },
   spotlight: {
-    full: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942291', // Pay in full $2,222
-    six: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942297', // 6 monthly payments of $370.33
-    twelve: 'https://manifestingmiracles.thinkific.com/enroll/3963351?price_id=4942298', // 12 monthly payments of $185.17
+    full: 'https://manifestingmiracles.michellejlamont.com/enroll/3963351?price_id=4942291', // Pay in full $2,222
+    six: 'https://manifestingmiracles.michellejlamont.com/enroll/3963351?price_id=4942297', // 6 monthly payments of $370.33
+    twelve: 'https://manifestingmiracles.michellejlamont.com/enroll/3963351?price_id=4942298', // 12 monthly payments of $185.17
   },
   legend: {
-    full: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942301', // Pay in full $5,555
-    six: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942307', // 6 monthly payments of $925.83
-    nine: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942308', // 9 monthly payments of $617.22
-    twelve: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942309', // 12 monthly payments of $462.92
-    eighteen: 'https://manifestingmiracles.thinkific.com/enroll/3963356?price_id=4942310', // 18 monthly payments of $308.61
+    full: 'https://manifestingmiracles.michellejlamont.com/enroll/3963356?price_id=4942301', // Pay in full $5,555
+    six: 'https://manifestingmiracles.michellejlamont.com/enroll/3963356?price_id=4942307', // 6 monthly payments of $925.83
+    nine: 'https://manifestingmiracles.michellejlamont.com/enroll/3963356?price_id=4942308', // 9 monthly payments of $617.22
+    twelve: 'https://manifestingmiracles.michellejlamont.com/enroll/3963356?price_id=4942309', // 12 monthly payments of $462.92
+    eighteen: 'https://manifestingmiracles.michellejlamont.com/enroll/3963356?price_id=4942310', // 18 monthly payments of $308.61
   },
 };
 
